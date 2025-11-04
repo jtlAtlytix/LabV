@@ -1,0 +1,334 @@
+{
+  "Name": "LV948",
+  "Adress": 180,
+  "Setup": [
+    {
+      "Name": "Speed",
+      "Unit": "",
+      "RegisterId": 0,
+      "Value": 90,
+      "MinValue": 10,
+      "MaxValue": 1000,
+      "HelpText": "Speed (Funktion nr 0.1)\r\nHastigheden lugen lukker med ved automatisk lugeluk. \t\t\r\n\r\nTastetryk (P) første step\t\t\r\nDefault 90\r\nVærdi 10-1000\r\nstep 10\r\n\t\t\r\nLavere tal så køre den hurtigere"
+    },
+    {
+      "Name": "Delta Ain",
+      "Unit": "",
+      "RegisterId": 1,
+      "Value": 7,
+      "MinValue": 1,
+      "MaxValue": 100,
+      "HelpText": "#1 Delta Ain (Funktion nr 2.1)\r\nStyringen kigger på hvormeget lugen har flyttet sig siden sidst. \r\nHvis den har flyttet sig mindre end det som er indstillet i registeret stoppe lugen med at køre (blocked) \t\t\r\n\r\nHvis lugen stopper uden grund er forsøg og gør tallet i #1 mindre \r\nDet kan også være en fordel og sætte antal fejl op i register #3\r\n\r\nHUSK lugen starter ikke i samme position igen før den er flyttet 10% (% indstilles i register #7)\r\n\t\t\r\nTastetryk (OP+P) første step\r\nDefault 7\r\nVærdi 1-200\r\nstep 1\r\n\t\t\r\nHøjere tal mere følsom \r\n(normalt mellem 4-12)"
+    },
+    {
+      "Name": "Delta Ain Delta Ain weak ",
+      "Unit": "",
+      "RegisterId": 2,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 200,
+      "HelpText": "#2 Delta Ain Delta Ain weak (Funktion nr 3.1)\r\nTastetryk (OP+MAX+P) første step \r\nDefault 0\r\nVærdi 0-200\r\nstep 1"
+    },
+    {
+      "Name": "Max Error",
+      "Unit": "",
+      "RegisterId": 3,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 100,
+      "HelpText": "#3 Max Error Funktion nr 4.1\r\nAntal fejl der accepteres inden den stopper normalt 0-1\r\nHvis lugen stopper uden grund er forsøg og gør tallet i #3 større \r\nDet er i samspil med register #1\r\n\r\nTastetryk (Ned+P) første step\r\nDefault 0\r\nVærdi 0-100\r\nstep 1\r\nNormalt 0-2"
+    },
+    {
+      "Name": "Min Hatch Setpoint",
+      "Unit": "adc",
+      "RegisterId": 4,
+      "Value": 1067,
+      "MinValue": 0,
+      "MaxValue": 32767,
+      "HelpText": "#4 Min lugeindstilling (Funktion nr 1.1)\r\nKan med fordel sættes med (SET MIN SUM)\r\n\r\nTastetryk (MAX+P) første step\r\nHUSK at potmeter indgangen er begrænset til 0-3V\r\nDefault 1067\r\nLæser ADC"
+    },
+    {
+      "Name": "Max Hatch Setpoint",
+      "Unit": "adc",
+      "RegisterId": 5,
+      "Value": 31500,
+      "MinValue": 0,
+      "MaxValue": 32768,
+      "HelpText": "#5 Max lugeindstilling (Funktion nr 1.2)\r\nKan med fordel sættes med (SET MAX SUM)\r\n\r\nTastetryk (MAX+P) andet step\r\nHUSK at potmeter indgangen er begrænset til 0-3V\r\nDefault 31500\r\nLæser ADC"
+    },
+    {
+      "Name": "PIR Inverted",
+      "Unit": "b",
+      "RegisterId": 6,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1,
+      "HelpText": "#6 PIR indgang Inviteret (Funktion nr 5.1)\r\nTastetryk (NED+MAX+P) første step\r\n0=NC Default \r\n1=NO\r\n\r\n"
+    },
+    {
+      "Name": "Minimum hatch movement after blockage",
+      "Unit": "%",
+      "RegisterId": 7,
+      "Value": 10,
+      "MinValue": 0,
+      "MaxValue": 100,
+      "HelpText": "#7 Hvor mange % luge skal flytte sig  (Funktion nr 6.1)\r\nmanuelt efter en blokade før den igen vil starte med at lukke automatisk.\r\n\r\nTastetryk (NED+OP+P) første step\r\nDefault 10\r\nVærdi 0-100\r\nstep 1\r\n"
+    },
+    {
+      "Name": "PIR Delay",
+      "Unit": "minut",
+      "RegisterId": 8,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 120,
+      "HelpText": "#8 Pir forsinkelse (Funktion nr 7.1)\r\nHvor mange minutter skal der gå før lugen lukker automatisk efter PIR indgangen er aktiveret\r\n\r\nTastetryk (NED+OP+MAX+P) første step\r\nDefault 0\r\nVærdi 0-120\r\nstep 1"
+    },
+    {
+      "Name": "Blok Invert",
+      "Unit": "",
+      "RegisterId": 9,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1,
+      "HelpText": "#9 Blok Invert (Funktion nr 5.2)\r\nTastetryk (OP+MAX+P) andet step\r\nDefault 0\r\nVærdi 0/1"
+    },
+    {
+      "Name": "RS485 Address",
+      "Unit": "",
+      "RegisterId": 10,
+      "Value": 180,
+      "MinValue": 26,
+      "MaxValue": 200,
+      "HelpText": "#10 RS485 adresse\r\nDefault 180"
+    },
+    {
+      "Name": "Motor Force",
+      "Unit": "% PWM",
+      "RegisterId": 11,
+      "Value": 100,
+      "MinValue": 0,
+      "MaxValue": 100,
+      "HelpText": "#11 Motor Force (Funktion nr 0.2)\r\nTastetryk (P) andet step\t\t\r\nDefault 90\r\nDefault 100\r\nVærdi 0-100\r\nstep 1"
+    },
+    {
+      "Name": "Full Step",
+      "Unit": "",
+      "RegisterId": 12,
+      "Value": 1,
+      "MinValue": 0,
+      "MaxValue": 1,
+      "HelpText": "#12 Full Step (Funktion nr 4.2)\r\nTastetryk (OP+P) andet step\r\nDefault 1\r\nVærdi 0/1"
+    },
+    {
+      "Name": "Motor Force Weak",
+      "Unit": "% PWM",
+      "RegisterId": 13,
+      "Value": 100,
+      "MinValue": 0,
+      "MaxValue": 100,
+      "HelpText": "#13 Motor Force Weak (Funktion nr 7.2)\r\nTastetryk (OP+NED+MAX+P) andet step\r\nDefault 100\r\nVærdi 0-100\r\nstep 1"
+    },
+    {
+      "Name": "Up Speed",
+      "Unit": "",
+      "RegisterId": 14,
+      "Value": 700,
+      "MinValue": 10,
+      "MaxValue": 1000,
+      "HelpText": "#14 Up Speed (Funktion nr 2.2)\r\nTastetryk (OP+P) andet step\r\nDefault 700\r\nVærdi 10-1000\r\nstep 10"
+    },
+    {
+      "Name": "Auto Open Time",
+      "Unit": "minut",
+      "RegisterId": 15,
+      "Value": 2,
+      "MinValue": 0,
+      "MaxValue": 120,
+      "HelpText": "#15 Auto Open Time (Funktion nr 3.2)\r\nTastetryk (OP+MAX+P) andet step\r\nDefault 2\r\nVærdi 0-120\r\nstep 1"
+    },
+    {
+      "Name": "Auto Up/Close Din",
+      "Unit": "",
+      "RegisterId": 16,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1,
+      "HelpText": "#16 Auto Up/Close Din (Funktion i 2.70)\r\nHer kan vælges atlugen kan køre op/ned manuelt ved indgang på klemme 12/13\r\nHUSK der skal bruges en 2Amp motor og større strømforsyning 2A.\r\nKan ikke bruges med wire træk.\r\n\r\n0 = automatisk luk  efter tid - det normale lugeluk/enegsaver (Default) \r\n1 = kan åbne og lukke lugen med indgang på klemme 12-13\r\nHvis lugen skal køre lidt retur ved blokering skal register 18=1"
+    },
+    {
+      "Name": "Ramp Time",
+      "Unit": "",
+      "RegisterId": 17,
+      "Value": 500,
+      "MinValue": 0,
+      "MaxValue": 2000,
+      "HelpText": "#17 Ramp Time\r\nInternt værdi\r\nDefault 500\r\nVærdi har ligget mellem 400-1000"
+    },
+    {
+      "Name": "Reverse mode",
+      "Unit": "",
+      "RegisterId": 18,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1,
+      "HelpText": "#18 Reverse mode\r\nInternt værdi\r\nDefault 0\r\n0=køre ikke 2 cm retur ved blokering\r\n1=Køre 2 cm retur ved blokering (I v2.60 ligges lus til klemme 11 ved opstart"
+    },
+    {
+      "Name": "SW Version",
+      "Unit": "",
+      "RegisterId": 25,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 65535,
+      "HelpText": "Min ver 3.00"
+    }
+  ],
+  "InfoWindow1": {
+    "Name": "AIN",
+    "Setup": [
+      {
+        "Name": "Hatch position 0-100%",
+        "RegisterId": 0,
+        "Value": 0,
+        "HelpText": "Percentage range 0-100%  where the hatch is in the normal area. \r\nOutside the maximum area, the LV948 energy saver will not check if the hatch is blocked. \r\nThe hatch will stop closing at 0%.\r\n\r\nThe minimum and maximum positions can be set using the buttons (SET MIN SUM) & (SET MAX SUM). It will load the current position for min/max.\r\n\t\t\r\nOmråde i 0-100 procent hvor lugen er i normal område. \r\nUden for max området vil LV948 enegisaver ikke tjekke om luge er blokeret. \r\nLugen vil stoppe med at lukke ved 0%\r\n\r\nMin og maks position kan instilles på knapperne (SET MIN SUM) & (SET MAX SUM) Den vil indlæse den aktuelle position for min/maks.\r\nBemærk at der kun kan læses 0-3V på Ain (potmeter indgang)"
+      },
+      {
+        "Name": "PIR input (Terminal 8)",
+        "RegisterId": 1,
+        "Value": 0,
+        "HelpText": "Is the PIR input activated? \r\n1 = activated NC \r\n0 = not activated NO \r\nPlease note that the input may be inverted in register #6.\r\n\t\t\r\n\t\t\r\nEr PIR indgangen aktiveret\r\n1=aktiveret NC\r\n0=ikke aktiveret NO\r\nVær opmæksom på at Indgangan kan være inviteret i register #6"
+      },
+      {
+        "Name": "Possible hatch closing after Time-out",
+        "RegisterId": 2,
+        "Value": 0,
+        "HelpText": "Possible hatch closing after time-out. \r\nAfter the PIR input is activated, the timer starts at timeout. \r\n0 = timer still running or not started. \r\n1 = hatch can close if it is not blocked\r\nThe timer duration in minutes is set in register #8\r\n\t\t\r\n\t\t\r\nMulig lukning af lugen efter tidsudløb. \r\nEfter at PIR indgangen er aktiveret starter timeren ved timeout.\r\n0=timer stadig igang eller ikke startet. \r\n1=lugen har mulighed for at lukke hvis den ikke er blokkeret.\r\nTiden kan indstilles i minutter i register #8"
+      },
+      {
+        "Name": "Hatches are between 0-100%.",
+        "RegisterId": 3,
+        "Value": 0,
+        "HelpText": "Hatches are in the zone between 0-100%. \r\nNote that the LV948 Energy Saver does not check for any blockage in the area above 100%\r\nThat means if the hatches are more than 100% open and receive an automatic closing signal, they should start closing automatically.\r\n\r\n\r\nLuger er i zonen mellem 0-100%. \r\nBemærk at LV948 Enegisaver ikke kigger på evt. blokade i området over 100%\r\nDVS at hvis luger er mere en 100% åben og den får automatisk lukkesignal skal den starte med at lukke automatisk\r\n"
+      },
+      {
+        "Name": "Hatch blocked.",
+        "RegisterId": 4,
+        "Value": 0,
+        "HelpText": "Hatch blocked\r\n0 = The hatch can close automatically \r\n1 = The hatch will not close as it was previously blocked at this position\r\n\r\nHow much the hatch needs to be moved before it is released for a new start can be set as a percentage in register #7. \r\nThe update occurs only after the time-out and the hatch start\r\n\r\nIf it is desired that the hatch should open approximately 2 cm in case of a blockage, register #18 should be set to 1\r\n\r\n\r\n\r\nLugen blokeret \r\n0=Lugen kan lukke automatsk\r\n1=Lugen vil ikke lukke da den tidligere har været blokeret på denne position\r\n\r\nHvor meget lugen skal flyttes får den bliver frigivet \r\ntil en ny start kan indtiles i procent i register #7 \r\nOpdateringen sker først efter time-out og lugen starter.\r\n\r\nHvis det ønskes at lugen skal åbne ca 2 cm ved en blokering skal register #18=1\r\n\r\n\t\t"
+      },
+      {
+        "Name": "Disp.",
+        "RegisterId": 5,
+        "Value": 0,
+        "HelpText": ""
+      },
+      {
+        "Name": "Disp.",
+        "RegisterId": 6,
+        "Value": 0,
+        "HelpText": ""
+      },
+      {
+        "Name": "Disp.",
+        "RegisterId": 7,
+        "Value": 0,
+        "HelpText": ""
+      },
+      {
+        "Name": "Disp.",
+        "RegisterId": 8,
+        "Value": 0,
+        "HelpText": ""
+      },
+      {
+        "Name": "Software Version",
+        "RegisterId": 9,
+        "Value": 0,
+        "HelpText": ""
+      }
+    ]
+  },
+  "InfoWindow2": {
+    "Name": "AOUT",
+    "Setup": [
+      {
+        "Name": "Disp",
+        "RegisterId": 0,
+        "Value": 0,
+        "HelpText": ""
+      },
+      {
+        "Name": "Disp",
+        "RegisterId": 1,
+        "Value": 0,
+        "HelpText": ""
+      },
+      {
+        "Name": "Disp.",
+        "RegisterId": 2,
+        "Value": 0,
+        "HelpText": ""
+      },
+      {
+        "Name": "Disp.",
+        "RegisterId": 3,
+        "Value": 0,
+        "HelpText": ""
+      }
+    ]
+  },
+  "InfoWindow3": {
+    "Name": "FLOW",
+    "Setup": [
+      {
+        "Name": "#1 Delta Ain",
+        "RegisterId": 0,
+        "Value": 0,
+        "HelpText": "The value of register #1"
+      },
+      {
+        "Name": "#3 Max Error",
+        "RegisterId": 1,
+        "Value": 0,
+        "HelpText": "The value of register #3"
+      },
+      {
+        "Name": "#6 PIR inverted",
+        "RegisterId": 2,
+        "Value": 0,
+        "HelpText": "The value of register #6\r\nPir Inverted\r\n0=NC  \r\n1=NO"
+      },
+      {
+        "Name": "#7 Minimum hatch movement(%)",
+        "RegisterId": 3,
+        "Value": 0,
+        "HelpText": "The value of register #6"
+      },
+      {
+        "Name": "#8 PIR Delay (Min)",
+        "RegisterId": 4,
+        "Value": 0,
+        "HelpText": "The value of register #8"
+      },
+      {
+        "Name": "#16 Auto Up/Close Din.",
+        "RegisterId": 5,
+        "Value": 0,
+        "HelpText": "The value of register #16"
+      },
+      {
+        "Name": "#18 Reverse mode",
+        "RegisterId": 6,
+        "Value": 0,
+        "HelpText": "The value of register #18"
+      },
+      {
+        "Name": "Disp. - Connection diagram can be found under (Note).",
+        "RegisterId": 7,
+        "Value": 0,
+        "HelpText": ""
+      }
+    ]
+  },
+  "Note": "Klemmer\r\n1=Supply +5V DC\r\n2=Supply - 0V DC\r\n3=Motor (2A-Blue) (1A-Blue) \r\n4=Motor (2A-RED) (1A-Red)\r\n5=Motor (2A-Green) (1A wire-White) (1A REM-yellow) \r\n6=Motor (2A-Black) (1A wire-yellow) (1A REM-White)\r\n7=Pir Supply +12V\r\n8=Pir In\r\n9=Pir grd -\r\n10=Digtal Out\r\n11= Multi: Rs485,Din\r\n12= Multi: Rs485,Din\r\n13=Potentimeter Grd - \r\n14=Potentimeter IN\r\n15=Potentimeter +5V\r\n\r\n\r\n"
+}

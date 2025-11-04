@@ -1,0 +1,590 @@
+{
+  "Name": "LV950 Stinkskab",
+  "Adress": 1,
+  "Setup": [
+    {
+      "Name": "Rs485 Adr",
+      "Unit": "",
+      "RegisterId": 0,
+      "Value": 1,
+      "MinValue": 0,
+      "MaxValue": 25,
+      "SpecialCase": "Adress",
+      "HelpText": "RS485 address"
+    },
+    {
+      "Name": "Antal analog indgange",
+      "Unit": "",
+      "RegisterId": 1,
+      "Value": 1,
+      "MinValue": 0,
+      "MaxValue": 10,
+      "HelpText": "Antal analoge indgange. F.eks lugesensor og indgange fra andre stinkskabe 0-10V eller 0-20mA (Ved valg af mA skal der sættes jumpere i)\r\nValgmuligheder: 0-4 (Starter fra klemme 52)\r\n\t\r\nOmhandlende klemnumre: \tAnalog In kl.52-49"
+    },
+    {
+      "Name": "FlowNbr",
+      "Unit": "",
+      "RegisterId": 2,
+      "Value": 1,
+      "MinValue": 0,
+      "MaxValue": 2,
+      "HelpText": "Antal flowfølere (max 2)"
+    },
+    {
+      "Name": "OffsetA3",
+      "Unit": "",
+      "RegisterId": 3,
+      "Value": 50,
+      "MinValue": -1024,
+      "MaxValue": 1024,
+      "HelpText": "Offset på A3"
+    },
+    {
+      "Name": "AlarmDelay",
+      "Unit": "sec",
+      "RegisterId": 4,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 500,
+      "HelpText": "Tid som alarmerne kan udsættes"
+    },
+    {
+      "Name": "FlowLim_1",
+      "Unit": "",
+      "RegisterId": 5,
+      "Value": 320,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Alarm grænse føler 1"
+    },
+    {
+      "Name": "FlowLim_2",
+      "Unit": "",
+      "RegisterId": 6,
+      "Value": 320,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Alarmgrænse føler 2"
+    },
+    {
+      "Name": "FlowRampeTid",
+      "Unit": "",
+      "RegisterId": 21,
+      "Value": 1000,
+      "MinValue": 0,
+      "MaxValue": 4000,
+      "HelpText": "Rampetid i forbindelse med flow reg efter føleren\r\nLavere tal medføre hurtigere regulering"
+    },
+    {
+      "Name": "FlowSetpunkt",
+      "Unit": "",
+      "RegisterId": 22,
+      "Value": 540,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Setpunkt for flow regulering 500 = 0,50 m/s"
+    },
+    {
+      "Name": "FlowNeutralZone",
+      "Unit": "",
+      "RegisterId": 23,
+      "Value": 30,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Neutralzone for flowregulering \r\n30=0,03 på hverside af setpunktet"
+    },
+    {
+      "Name": "FlowRegEnable",
+      "Unit": "",
+      "RegisterId": 24,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 10,
+      "HelpText": "Flowregulering enable\r\n0 = ikke aktivt\r\n1 = aktivt\r\n2 = aktivt men kan ikke regulere ned\r\n\r\n\r\n#21: Rampetid\r\n#22: Setpunkt for reg.\r\n#23: Neutralzone for reg.\r\n#24: flowreg aktiv\r\n#26: Flowrampe størrelse (hvis der skal reguleres modsat sæt - før tallet)\r\n#34: A4 min\r\n#81: Maxflowreg på A4\r\n\r\n"
+    },
+    {
+      "Name": "PirEnable",
+      "Unit": "b",
+      "RegisterId": 25,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 10,
+      "HelpText": "REG 25 - Stinkskabs PIR\r\n0   // PIR ikke aktiv\r\n1   // PIR aktiv - reducer luftmængde og deaktiver DIO_X2_36.\r\n2   // PIR aktiv - reducer luftmængde, deaktiver DIO_X2_36 og sluk lys.\r\n3   // PIR aktiv - reducer luftmængde og tænd/sluk skab, sluk lys.\r\n4   // PIR aktiv - reducer luftmængde og tænd/sluk skab, tænd/sluk lys.\r\n* 5 // PIR aktiv - reducer luftmængde og tænd/sluk skab, lys slukkes ikke.\r\n\r\n11  // PIR aktiv - reducer luftmængde og deaktiver DIO_X2_36 + lyd.\r\n12  // PIR aktiv - reducer luftmængde, deaktiver DIO_X2_36 og sluk lys + lyd.\r\n13  // PIR aktiv - reducer luftmængde og tænd/sluk skab, sluk lys + lyd.\r\n14  // PIR aktiv - reducer luftmængde og tænd/sluk skab, tænd/sluk lys + lyd.\r\n* 15// PIR aktiv - reducer luftmængde og tænd/sluk skab, lys slukkes ikke.\r\n\r\nver. 1.49\r\nNye modes i register 'PirEnable' (25):\r\n1..9:   PIR modes uden autolukalarm\r\n11..19: PIR modes med autolukalarm med lyd\r\n21..29: PIR modes med autolukalarm uden lyd\r\n\r\nintern PIR i styrepanel : gul, grøn,brun,hvid\r\nekstern PIR : Rød, ikke i brug, gul, blå. (Bemærk at der skal 12V Zeniordiode i Pir) \r\nHUSK eksterne PIR skal inverteres \r\n\r\n#88 : Tid for hvor lang tid der går før funktionen er aktiv\r\n#89:  Størrelsen på reduktionen i luftmængde\r\n#58: PIR inverteret Fra NO til NC\r\n\r\n\r\nPlacering af jumpere"
+    },
+    {
+      "Name": "FlowRampePart",
+      "Unit": "",
+      "RegisterId": 26,
+      "Value": 3,
+      "MinValue": -5,
+      "MaxValue": 5,
+      "HelpText": "FlowRampePart\r\n\t  \r\n3= Count pr. opdatering - ændres til 1 ved flowreg på LVVU\r\nStørre tal = flytter sig hurtigere\r\nLavere tal = flytter sig langsommere\r\n\r\nSættes til negativt hvis der skal være omvendt regulering"
+    },
+    {
+      "Name": "????",
+      "Unit": "b",
+      "RegisterId": 32,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 10,
+      "HelpText": ""
+    },
+    {
+      "Name": "OffsetDinEnable",
+      "Unit": "b",
+      "RegisterId": 33,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 10,
+      "HelpText": "Offset muligt\r\n\t  0=ingen Offset\r\n\t  1 offset på klemme på klemme44 muligt"
+    },
+    {
+      "Name": "MinOutUdsug",
+      "Unit": "",
+      "RegisterId": 34,
+      "Value": 37,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Det mindste som udgang klemme 26 kan gå ned på"
+    },
+    {
+      "Name": "Lys & Drift Toggle",
+      "Unit": "",
+      "RegisterId": 35,
+      "Value": 11,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Lysindgangs funktionen\r\n00:\tDriftindgang toggler ikke / lysindgang toggler ikke\r\n01: Driftindgang toggler ikke / lysindgang toggler\r\n10: Driftindgang toggler / lysindgang toggler ikke\r\n11: Driftindgang toggler / lysindgang toggler (default)\r\n12: Driftindgang toggler / lysindgang toggler ikke + puls ved PIR timeout (for lys sluk).\r\n\r\nVed funktion 00 / 01 kan det se ud som den toggler ved hurtige puls.                  \r\n\t\t\t\t  \r\nReg#168 puls længde ved pirtid udløb (Defoult )500 millisk = 1/2 sekund\r\n\r\nDrift indgang er kl. 37\r\nLys indgang er kl. 34"
+    },
+    {
+      "Name": "SumBox",
+      "Unit": "",
+      "RegisterId": 37,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 10,
+      "HelpText": "Bruges ikke på LV950"
+    },
+    {
+      "Name": "DriftRel",
+      "Unit": "",
+      "RegisterId": 44,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Regulates xyz"
+    },
+    {
+      "Name": "OffsetA1",
+      "Unit": "",
+      "RegisterId": 47,
+      "Value": 0,
+      "MinValue": -1024,
+      "MaxValue": 1024,
+      "HelpText": "Regulates xyz"
+    },
+    {
+      "Name": "OffsetA2",
+      "Unit": "",
+      "RegisterId": 48,
+      "Value": 0,
+      "MinValue": -1024,
+      "MaxValue": 1024,
+      "HelpText": "Regulates xyz"
+    },
+    {
+      "Name": "OffsetA4",
+      "Unit": "",
+      "RegisterId": 49,
+      "Value": 0,
+      "MinValue": -1024,
+      "MaxValue": 1024,
+      "HelpText": "Regulates xyz"
+    },
+    {
+      "Name": "A4OffMin",
+      "Unit": "",
+      "RegisterId": 50,
+      "Value": 1,
+      "MinValue": 0,
+      "MaxValue": 10,
+      "HelpText": "Regulates xyz"
+    },
+    {
+      "Name": "OffsetScale1",
+      "Unit": "",
+      "RegisterId": 51,
+      "Value": 1000,
+      "MinValue": -10000,
+      "MaxValue": 10000,
+      "HelpText": "Regulates xyz"
+    },
+    {
+      "Name": "OffsetScale2",
+      "Unit": "",
+      "RegisterId": 52,
+      "Value": 1000,
+      "MinValue": -10000,
+      "MaxValue": 10000,
+      "HelpText": "Regulates xyz"
+    },
+    {
+      "Name": "PowerUpDrift",
+      "Unit": "",
+      "RegisterId": 56,
+      "Value": 1,
+      "MinValue": 0,
+      "MaxValue": 1,
+      "HelpText": "Regulates xyz"
+    },
+    {
+      "Name": "offset lys",
+      "Unit": "",
+      "RegisterId": 57,
+      "Value": 1,
+      "MinValue": 0,
+      "MaxValue": 1,
+      "HelpText": "Regulates xyz"
+    },
+    {
+      "Name": "PIRinverteret",
+      "Unit": "",
+      "RegisterId": 58,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1,
+      "HelpText": "Regulates xyz"
+    },
+    {
+      "Name": "AlarmRel",
+      "Unit": "",
+      "RegisterId": 59,
+      "Value": 1,
+      "MinValue": 0,
+      "MaxValue": 16,
+      "HelpText": "Regulates xyz"
+    },
+    {
+      "Name": "OffsetA3Off",
+      "Unit": "",
+      "RegisterId": 64,
+      "Value": 0,
+      "MinValue": -1024,
+      "MaxValue": 1024,
+      "HelpText": "Regulates xyz"
+    },
+    {
+      "Name": "SumAlarmBlitz",
+      "Unit": "",
+      "RegisterId": 65,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 10,
+      "HelpText": "Regulates xyz"
+    },
+    {
+      "Name": "OffsetScale8",
+      "Unit": "",
+      "RegisterId": 66,
+      "Value": 1000,
+      "MinValue": -10000,
+      "MaxValue": 10000,
+      "HelpText": "Regulates xyz"
+    },
+    {
+      "Name": "A1Rumsug",
+      "Unit": "",
+      "RegisterId": 67,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 50,
+      "HelpText": "Regulates xyz"
+    },
+    {
+      "Name": "DoutEnable",
+      "Unit": "b",
+      "RegisterId": 68,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1,
+      "HelpText": "Regulates xyz"
+    },
+    {
+      "Name": "ExtBuzzerX2_34",
+      "Unit": "",
+      "RegisterId": 69,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Regulates xyz"
+    },
+    {
+      "Name": "LaageMax",
+      "Unit": "",
+      "RegisterId": 73,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Regulates xyz"
+    },
+    {
+      "Name": "SwVer",
+      "Unit": "",
+      "RegisterId": 74,
+      "Value": 731,
+      "MinValue": 0,
+      "MaxValue": 9999,
+      "HelpText": "Regulates xyz"
+    },
+    {
+      "Name": "MaxFlowregRampe",
+      "Unit": "",
+      "RegisterId": 81,
+      "Value": 1000,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Regulates xyz"
+    },
+    {
+      "Name": "FlowregSetKor",
+      "Unit": "",
+      "RegisterId": 82,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Regulates xyz"
+    },
+    {
+      "Name": "AoutSumAntal_1",
+      "Unit": "",
+      "RegisterId": 84,
+      "Value": 1,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Regulates xyz"
+    },
+    {
+      "Name": "AoutSumAntal_2",
+      "Unit": "",
+      "RegisterId": 85,
+      "Value": 1,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Regulates xyz"
+    },
+    {
+      "Name": "AoutSumAntal_3",
+      "Unit": "",
+      "RegisterId": 86,
+      "Value": 1,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Regulates xyz"
+    },
+    {
+      "Name": "AoutSumAntal_4",
+      "Unit": "",
+      "RegisterId": 87,
+      "Value": 1,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Regulates xyz"
+    },
+    {
+      "Name": "PIRdelay",
+      "Unit": "sec",
+      "RegisterId": 88,
+      "Value": 600,
+      "MinValue": 0,
+      "MaxValue": 9999,
+      "HelpText": "Regulates xyz"
+    },
+    {
+      "Name": "PIRreduktion",
+      "Unit": "",
+      "RegisterId": 89,
+      "Value": 30,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Regulates xyz"
+    },
+    {
+      "Name": "AoutSumStart_1",
+      "Unit": "",
+      "RegisterId": 90,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Regulates xyz"
+    },
+    {
+      "Name": "AoutSumStart_2",
+      "Unit": "",
+      "RegisterId": 91,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Regulates xyz"
+    },
+    {
+      "Name": "AoutSumStart_3",
+      "Unit": "",
+      "RegisterId": 92,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Regulates xyz"
+    },
+    {
+      "Name": "AoutSumStart_4",
+      "Unit": "",
+      "RegisterId": 93,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Regulates xyz"
+    },
+    {
+      "Name": "MAXdelay",
+      "Unit": "",
+      "RegisterId": 101,
+      "Value": 3600,
+      "MinValue": 0,
+      "MaxValue": 65535,
+      "HelpText": "Regulates xyz"
+    },
+    {
+      "Name": "TavsAlarmAktiv",
+      "Unit": "",
+      "RegisterId": 114,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 10,
+      "HelpText": "REG 114 Tavsalarm\r\n\t  \r\n0 -> ingen tavs alarm funktion via DIN_X2_35 (default)\r\n1 -> Tavs alarm funktion via DIN_X2_35.\r\n2 -> Tavs alarm funktion via DIN_X2_34.  (anvendes ikke !! )\r\n3 -> Tavs alarm styres via Modbus reg. 212 eller fra master / sumboks via. RS485. Reg 212 = 0 -> tavs alarm\r\n4 -> Tavs alarm styres via Modbus reg. 105.   (anvendes ikke !! )\r\n5 -> Tavs alarm og sluk anlæg styres via Modbus reg. 212 eller fra master / sumboks via. RS485. Reg. 212 = 0 -> anlæg slukket.\r\n6 -> Tavs alarm og sluk anlæg styres via Modbus reg. 212 eller fra master / sumboks via. RS485. Reg. 212 = 1 -> anlæg slukket, Driftrelæ trykket.  (anvendes ikke !! )\r\n  Kun MBreg 212 håndterer driftrelæ."
+    },
+    {
+      "Name": "OffsetRampetid",
+      "Unit": "",
+      "RegisterId": 115,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Hastighed (rampetid) på offset #115 er opdelt således at\r\n\t#115 er den tid offset stiger med"
+    },
+    {
+      "Name": "MaxLugeflytReg",
+      "Unit": "",
+      "RegisterId": 152,
+      "Value": 250,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Regulates xyz"
+    },
+    {
+      "Name": "LysSlukPuls",
+      "Unit": "",
+      "RegisterId": 168,
+      "Value": 500,
+      "MinValue": 0,
+      "MaxValue": 32767,
+      "HelpText": "lyssluk pulslængde ved lysrelæ ikke toggle"
+    },
+    {
+      "Name": "LugePosDrift",
+      "Unit": "",
+      "RegisterId": 176,
+      "Value": 2001,
+      "MinValue": 0,
+      "MaxValue": 32767,
+      "HelpText": "Regulates xyz"
+    },
+    {
+      "Name": "LysOffDelay",
+      "Unit": "",
+      "RegisterId": 181,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "forsinkelse af lys off efter lugelugsignal - i min"
+    },
+    {
+      "Name": "FlowAlarmUdrift",
+      "Unit": "",
+      "RegisterId": 189,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Regulates xyz"
+    }
+  ],
+  "InfoWindow1": {
+    "Name": "AIN",
+    "Setup": [
+      {
+        "Name": "AIn 1 (kl. 52)",
+        "RegisterId": 0,
+        "Value": 0,
+        "HelpText": ""
+      },
+      {
+        "Name": "AIn 2 (kl. 51)",
+        "RegisterId": 1,
+        "Value": 0,
+        "HelpText": ""
+      },
+      {
+        "Name": "AIn 3 (kl. 50)",
+        "RegisterId": 2,
+        "Value": 0,
+        "HelpText": ""
+      },
+      {
+        "Name": "AIn 4 (kl. 49)",
+        "RegisterId": 3,
+        "Value": 0,
+        "HelpText": ""
+      }
+    ]
+  },
+  "InfoWindow2": {
+    "Name": "AOUT",
+    "Setup": [
+      {
+        "Name": "kl. 54 0-10V",
+        "RegisterId": 0,
+        "Value": 0,
+        "HelpText": ""
+      },
+      {
+        "Name": "kl. 27 0-10V",
+        "RegisterId": 2,
+        "Value": 0,
+        "HelpText": ""
+      },
+      {
+        "Name": "kl. 26 0-10V",
+        "RegisterId": 3,
+        "Value": 0,
+        "HelpText": ""
+      }
+    ]
+  },
+  "InfoWindow3": {
+    "Name": "FLOW",
+    "Setup": [
+      {
+        "Name": "Føler 0 (kl. 18-21)",
+        "RegisterId": 0,
+        "Value": 0,
+        "HelpText": ""
+      },
+      {
+        "Name": "Føler 1/PIR (kl.22-25)",
+        "RegisterId": 1,
+        "Value": 0,
+        "HelpText": ""
+      }
+    ]
+  },
+  "Note": "Lorem ipsum dolor sit amet, consectetur adipisci elit, sed eiusmod tempor incidunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur. Quis aute iure reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint obcaecat cupiditat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+}

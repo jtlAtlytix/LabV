@@ -1,0 +1,210 @@
+Enhedstype,HardwareID,Parameter ID,Beskrivelse
+LV948 (udledt),LV948,0,"Speed: Speed (Funktion nr 0.1)
+Hastigheden lugen lukker med ved automatisk lugeluk. 		
+
+Tastetryk (P) første step		
+Default 90
+Værdi 10-1000
+step 10
+		
+Lavere tal så køre den hurtigere"
+LV948 (udledt),LV948,0,"Hatch position 0-100%: Percentage range 0-100%  where the hatch is in the normal area. 
+Outside the maximum area, the LV948 energy saver will not check if the hatch is blocked. 
+The hatch will stop closing at 0%.
+
+The minimum and maximum positions can be set using the buttons (SET MIN SUM) & (SET MAX SUM). It will load the current position for min/max.
+		
+Område i 0-100 procent hvor lugen er i normal område. 
+Uden for max området vil LV948 enegisaver ikke tjekke om luge er blokeret. 
+Lugen vil stoppe med at lukke ved 0%
+
+Min og maks position kan instilles på knapperne (SET MIN SUM) & (SET MAX SUM) Den vil indlæse den aktuelle position for min/maks.
+Bemærk at der kun kan læses 0-3V på Ain (potmeter indgang)"
+LV948 (udledt),LV948,0,Disp: 
+LV948 (udledt),LV948,0,#1 Delta Ain: The value of register #1
+LV948 (udledt),LV948,1,"Delta Ain: #1 Delta Ain (Funktion nr 2.1)
+Styringen kigger på hvormeget lugen har flyttet sig siden sidst. 
+Hvis den har flyttet sig mindre end det som er indstillet i registeret stoppe lugen med at køre (blocked) 		
+
+Hvis lugen stopper uden grund er forsøg og gør tallet i #1 mindre 
+Det kan også være en fordel og sætte antal fejl op i register #3
+
+HUSK lugen starter ikke i samme position igen før den er flyttet 10% (% indstilles i register #7)
+		
+Tastetryk (OP+P) første step
+Default 7
+Værdi 1-200
+step 1
+		
+Højere tal mere følsom 
+(normalt mellem 4-12)"
+LV948 (udledt),LV948,1,"PIR input (Terminal 8): Is the PIR input activated? 
+1 = activated NC 
+0 = not activated NO 
+Please note that the input may be inverted in register #6.
+		
+		
+Er PIR indgangen aktiveret
+1=aktiveret NC
+0=ikke aktiveret NO
+Vær opmæksom på at Indgangan kan være inviteret i register #6"
+LV948 (udledt),LV948,1,Disp: 
+LV948 (udledt),LV948,1,#3 Max Error: The value of register #3
+LV948 (udledt),LV948,2,"Delta Ain Delta Ain weak : #2 Delta Ain Delta Ain weak (Funktion nr 3.1)
+Tastetryk (OP+MAX+P) første step 
+Default 0
+Værdi 0-200
+step 1"
+LV948 (udledt),LV948,2,"Possible hatch closing after Time-out: Possible hatch closing after time-out. 
+After the PIR input is activated, the timer starts at timeout. 
+0 = timer still running or not started. 
+1 = hatch can close if it is not blocked
+The timer duration in minutes is set in register #8
+		
+		
+Mulig lukning af lugen efter tidsudløb. 
+Efter at PIR indgangen er aktiveret starter timeren ved timeout.
+0=timer stadig igang eller ikke startet. 
+1=lugen har mulighed for at lukke hvis den ikke er blokkeret.
+Tiden kan indstilles i minutter i register #8"
+LV948 (udledt),LV948,2,Disp.: 
+LV948 (udledt),LV948,2,"#6 PIR inverted: The value of register #6
+Pir Inverted
+0=NC  
+1=NO"
+LV948 (udledt),LV948,3,"Max Error: #3 Max Error Funktion nr 4.1
+Antal fejl der accepteres inden den stopper normalt 0-1
+Hvis lugen stopper uden grund er forsøg og gør tallet i #3 større 
+Det er i samspil med register #1
+
+Tastetryk (Ned+P) første step
+Default 0
+Værdi 0-100
+step 1
+Normalt 0-2"
+LV948 (udledt),LV948,3,"Hatches are between 0-100%.: Hatches are in the zone between 0-100%. 
+Note that the LV948 Energy Saver does not check for any blockage in the area above 100%
+That means if the hatches are more than 100% open and receive an automatic closing signal, they should start closing automatically.
+
+
+Luger er i zonen mellem 0-100%. 
+Bemærk at LV948 Enegisaver ikke kigger på evt. blokade i området over 100%
+DVS at hvis luger er mere en 100% åben og den får automatisk lukkesignal skal den starte med at lukke automatisk
+"
+LV948 (udledt),LV948,3,Disp.: 
+LV948 (udledt),LV948,3,#7 Minimum hatch movement(%): The value of register #6
+LV948 (udledt),LV948,4,"Min Hatch Setpoint: #4 Min lugeindstilling (Funktion nr 1.1)
+Kan med fordel sættes med (SET MIN SUM)
+
+Tastetryk (MAX+P) første step
+HUSK at potmeter indgangen er begrænset til 0-3V
+Default 1067
+Læser ADC"
+LV948 (udledt),LV948,4,"Hatch blocked.: Hatch blocked
+0 = The hatch can close automatically 
+1 = The hatch will not close as it was previously blocked at this position
+
+How much the hatch needs to be moved before it is released for a new start can be set as a percentage in register #7. 
+The update occurs only after the time-out and the hatch start
+
+If it is desired that the hatch should open approximately 2 cm in case of a blockage, register #18 should be set to 1
+
+
+
+Lugen blokeret 
+0=Lugen kan lukke automatsk
+1=Lugen vil ikke lukke da den tidligere har været blokeret på denne position
+
+Hvor meget lugen skal flyttes får den bliver frigivet 
+til en ny start kan indtiles i procent i register #7 
+Opdateringen sker først efter time-out og lugen starter.
+
+Hvis det ønskes at lugen skal åbne ca 2 cm ved en blokering skal register #18=1
+
+		"
+LV948 (udledt),LV948,4,#8 PIR Delay (Min): The value of register #8
+LV948 (udledt),LV948,5,"Max Hatch Setpoint: #5 Max lugeindstilling (Funktion nr 1.2)
+Kan med fordel sættes med (SET MAX SUM)
+
+Tastetryk (MAX+P) andet step
+HUSK at potmeter indgangen er begrænset til 0-3V
+Default 31500
+Læser ADC"
+LV948 (udledt),LV948,5,Disp.: 
+LV948 (udledt),LV948,5,#16 Auto Up/Close Din.: The value of register #16
+LV948 (udledt),LV948,6,"PIR Inverted: #6 PIR indgang Inviteret (Funktion nr 5.1)
+Tastetryk (NED+MAX+P) første step
+0=NC Default 
+1=NO
+
+"
+LV948 (udledt),LV948,6,Disp.: 
+LV948 (udledt),LV948,6,#18 Reverse mode: The value of register #18
+LV948 (udledt),LV948,7,"Minimum hatch movement after blockage: #7 Hvor mange % luge skal flytte sig  (Funktion nr 6.1)
+manuelt efter en blokade før den igen vil starte med at lukke automatisk.
+
+Tastetryk (NED+OP+P) første step
+Default 10
+Værdi 0-100
+step 1
+"
+LV948 (udledt),LV948,7,Disp.: 
+LV948 (udledt),LV948,7,Disp. - Connection diagram can be found under (Note).: 
+LV948 (udledt),LV948,8,"PIR Delay: #8 Pir forsinkelse (Funktion nr 7.1)
+Hvor mange minutter skal der gå før lugen lukker automatisk efter PIR indgangen er aktiveret
+
+Tastetryk (NED+OP+MAX+P) første step
+Default 0
+Værdi 0-120
+step 1"
+LV948 (udledt),LV948,8,Disp.: 
+LV948 (udledt),LV948,9,"Blok Invert: #9 Blok Invert (Funktion nr 5.2)
+Tastetryk (OP+MAX+P) andet step
+Default 0
+Værdi 0/1"
+LV948 (udledt),LV948,9,Software Version: 
+LV948 (udledt),LV948,10,"RS485 Address: #10 RS485 adresse
+Default 180"
+LV948 (udledt),LV948,11,"Motor Force: #11 Motor Force (Funktion nr 0.2)
+Tastetryk (P) andet step		
+Default 90
+Default 100
+Værdi 0-100
+step 1"
+LV948 (udledt),LV948,12,"Full Step: #12 Full Step (Funktion nr 4.2)
+Tastetryk (OP+P) andet step
+Default 1
+Værdi 0/1"
+LV948 (udledt),LV948,13,"Motor Force Weak: #13 Motor Force Weak (Funktion nr 7.2)
+Tastetryk (OP+NED+MAX+P) andet step
+Default 100
+Værdi 0-100
+step 1"
+LV948 (udledt),LV948,14,"Up Speed: #14 Up Speed (Funktion nr 2.2)
+Tastetryk (OP+P) andet step
+Default 700
+Værdi 10-1000
+step 10"
+LV948 (udledt),LV948,15,"Auto Open Time: #15 Auto Open Time (Funktion nr 3.2)
+Tastetryk (OP+MAX+P) andet step
+Default 2
+Værdi 0-120
+step 1"
+LV948 (udledt),LV948,16,"Auto Up/Close Din: #16 Auto Up/Close Din (Funktion i 2.70)
+Her kan vælges atlugen kan køre op/ned manuelt ved indgang på klemme 12/13
+HUSK der skal bruges en 2Amp motor og større strømforsyning 2A.
+Kan ikke bruges med wire træk.
+
+0 = automatisk luk  efter tid - det normale lugeluk/enegsaver (Default) 
+1 = kan åbne og lukke lugen med indgang på klemme 12-13
+Hvis lugen skal køre lidt retur ved blokering skal register 18=1"
+LV948 (udledt),LV948,17,"Ramp Time: #17 Ramp Time
+Internt værdi
+Default 500
+Værdi har ligget mellem 400-1000"
+LV948 (udledt),LV948,18,"Reverse mode: #18 Reverse mode
+Internt værdi
+Default 0
+0=køre ikke 2 cm retur ved blokering
+1=Køre 2 cm retur ved blokering (I v2.60 ligges lus til klemme 11 ved opstart"
+LV948 (udledt),LV948,25,SW Version: Min ver 3.00

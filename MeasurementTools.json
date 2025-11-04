@@ -1,0 +1,30 @@
+[
+  {
+    "Name": "Swema3000 (NFR)",
+    "Category": "Varmetråd",
+    "SerialNumber": "676739 prope SWA31 405469 ",
+    "LastCalibrationDate": "2025-02-10",
+    "Notes": "Air measurements"
+  },
+  {
+    "Name": "Testo 400 multiinstrument Jylland",
+    "Category": "multiinstrument",
+    "SerialNumber": "62736592",
+    "LastCalibrationDate": "2024-12-12",
+    "Notes": ""
+  },
+  {
+    "Name": "PS500",
+    "Category": "Power Supply",
+    "SerialNumber": "PS001",
+    "LastCalibrationDate": "2024-03-10T00:00:00",
+    "Notes": "Variable power supply unit"
+  },
+  {
+    "Name": "SG200",
+    "Category": "Signal Generator",
+    "SerialNumber": "SG001",
+    "LastCalibrationDate": "2024-01-30T00:00:00",
+    "Notes": "Function generator for testing"
+  }
+]

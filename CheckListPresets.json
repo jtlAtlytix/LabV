@@ -1,0 +1,57 @@
+[
+  {
+    "Name": "Stinkskab",
+    "Description": null,
+    "Entries": [
+      {
+        "Name": "Kontrol af styrepanel",
+        "IsDone": false,
+        "NotApplicable": false,
+        "Failed": false,
+        "Description": ""
+      },
+      {
+        "Name": "Kontrol af automatisk lugelukning",
+        "IsDone": false,
+        "NotApplicable": false,
+        "Failed": false,
+        "Description": ""
+      },
+      {
+        "Name": "Kontrol af lugesensor",
+        "IsDone": false,
+        "NotApplicable": false,
+        "Failed": false,
+        "Description": ""
+      },
+      {
+        "Name": "Kontrol af batteribackup",
+        "IsDone": false,
+        "NotApplicable": false,
+        "Failed": false,
+        "Description": ""
+      },
+      {
+        "Name": "Kontrol af flowføler",
+        "IsDone": true,
+        "NotApplicable": false,
+        "Failed": false,
+        "Description": ""
+      },
+      {
+        "Name": "Kontrol af lydgiver",
+        "IsDone": false,
+        "NotApplicable": false,
+        "Failed": false,
+        "Description": ""
+      },
+      {
+        "Name": "Kontrol af PIR",
+        "IsDone": false,
+        "NotApplicable": false,
+        "Failed": false,
+        "Description": ""
+      }
+    ]
+  }
+]

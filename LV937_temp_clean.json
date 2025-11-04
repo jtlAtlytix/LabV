@@ -1,0 +1,2190 @@
+{
+  "Name": "LV937",
+  "Adress": 1,
+  "Setup": [
+    {
+      "Name": "Rs485 Adr",
+      "Unit": "",
+      "RegisterId": 0,
+      "Value": 1,
+      "MinValue": 0,
+      "MaxValue": 25,
+      "SpecialCase": "Adress",
+      "HelpText": "REG 0 - RS485 address\r\n\t  HUSK AT SUMBOKSEN SKAL HAVE DET HØJSTE NR. FRA 1-25\r\n\t  Ændres via edit på komponenten"
+    },
+    {
+      "Name": "Number of analog inputs",
+      "Unit": "",
+      "RegisterId": 1,
+      "Value": 1,
+      "MinValue": 0,
+      "MaxValue": 10,
+      "HelpText": "REG 1 - Antal analoge indgange. \r\nF.eks lugesensor og indgange fra andre stinkskabe 0-10V eller 0-20mA (Ved valg af mA skal der sættes jumpere i)\r\nValgmuligheder: 0-10 (Starter fra klemme 20)\r\n\t\r\nOmhandlende klemnumre: \tAnalog In kl. 20 - 11\r\nHUSK af ved eksternt øget luftskifte signal indgår den også selv om det er fra MODBUS/BacNet \t\t\t\r\n\t\r\nBetydning for andre parameter:\t\r\n#37 bestemmer hvordan de bruges f.eks. som sumboks\r\n#84 A1 Antal indgange (kan ændres fra reg#1)\r\n#85 A2 Antal indgange (kan ændres fra reg#1)\r\n#86 A3 Antal indgange (kan ændres fra reg#1)\r\n#87 A4 Antal indgange (kan ændres fra reg#1)\r\n#90 A1 Fra hvilken AI starter sumeringen \r\n#91 A2 Fra hvilken AI starter sumeringen \r\n#92 A3 Fra hvilken AI starter sumeringen \r\n#93 A4 Fra hvilken AI starter sumeringen"
+    },
+    {
+      "Name": "FlowNbr",
+      "Unit": "",
+      "RegisterId": 2,
+      "Value": 1,
+      "MinValue": 0,
+      "MaxValue": 8,
+      "HelpText": "Reg 2 - Antal aktive flowføler\r\nFøler 0 : klemme 1-2-3-4  (stinkskabsføler rød,hvid,gul,blå)\r\nFøler 1 : klemme 71-72-73-74 (Pg9 føler: gul, grøn, brun, hvid)\r\nFøler 2 : klemme 81-82-83-84\r\nFøler 3 : klemme 91-92-93-94 - Kan Bruges til PIR\r\nDer er andre nr. for kort med 8 følere\r\n#39 For valg af 8 føler kort\r\n"
+    },
+    {
+      "Name": "OffsetA3",
+      "Unit": "0,01V",
+      "RegisterId": 3,
+      "Value": 50,
+      "MinValue": -1024,
+      "MaxValue": 1024,
+      "HelpText": "REG 3 - OFFSET A3\r\n0-1000 =0-10V\r\n#51-52-53-54-55-56 Offsetscale 1-5 (digitalt)\r\n#61-62 offsetscale 6-7 (digitalt)\r\n#66 offsetscale 8 (digitalt)\r\n#131 Natsæknings Scale\r\n\r\n#154-161 offsetscale 1-8 for serielle indgange  (alarmpaneler)\r\n\r\n#79  OffsetA3Enable (Binærkode for digitale offset)\r\n#164 OffsetA3Enable (Binærkode for serielle offset)\r\n\r\n#115 Offset tid OP\r\n#219 Offset tid Ned (fra. V.4322) ellers er de fælles på reg#115\r\n"
+    },
+    {
+      "Name": "AlarmDelay",
+      "Unit": "sec",
+      "RegisterId": 4,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 500,
+      "HelpText": "Reg 4 - Alarm forsinkelse i sekunder"
+    },
+    {
+      "Name": "FlowLim_1",
+      "Unit": "",
+      "RegisterId": 5,
+      "Value": 320,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Reg 5 - Alamgrænse føler 0\r\nFørste ciffer (3) = Flowoffsetgrænse (#63)\r\nAndet ciffer (2)= Alarmgrænse føler \r\n\r\n1-2-3-4 Føler 0\r\nDer er andre klemnumre på 8 føler kort\r\n"
+    },
+    {
+      "Name": "FlowLim_2",
+      "Unit": "",
+      "RegisterId": 6,
+      "Value": 320,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 6 - Alamgrænse føler 1\r\nFørste ciffer (3) = Flowoffsetgrænse (#63)\r\nAndet ciffer (2)= Alarmgrænse føler \r\n\r\n71-72-73-74 Føler 1\r\nDer er andre klemnumre på 8 føler kort xyz"
+    },
+    {
+      "Name": "FlowLim_3",
+      "Unit": "",
+      "RegisterId": 7,
+      "Value": 320,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 7 - Alamgrænse føler 2\r\nFørste ciffer (3) = Flowoffsetgrænse (#63)\r\nAndet ciffer (2)= Alarmgrænse føler \r\n\r\n81-82-83-84 Føler 2\r\nDer er andre klemnumre på 8 føler kort"
+    },
+    {
+      "Name": "FlowLim_4",
+      "Unit": "",
+      "RegisterId": 8,
+      "Value": 320,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 8 - Alamgrænse føler 3\r\nFørste ciffer (3) = Flowoffsetgrænse (#63)\r\nAndet ciffer (2)= Alarmgrænse føler \r\n\r\n91-92-93-94 Føler 3\r\nDer er andre klemnumre på 8 føler kort"
+    },
+    {
+      "Name": "FlowLim_5",
+      "Unit": "",
+      "RegisterId": 9,
+      "Value": 320,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 9 - Alamgrænse føler 4\r\nFørste ciffer (3) = Flowoffsetgrænse (#63)\r\nAndet ciffer (2)= Alarmgrænse føler \r\n"
+    },
+    {
+      "Name": "FlowLim_6",
+      "Unit": "",
+      "RegisterId": 10,
+      "Value": 320,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 10 - Alamgrænse føler 5\r\nFørste ciffer (3) = Flowoffsetgrænse (#63)\r\nAndet ciffer (2)= Alarmgrænse føler"
+    },
+    {
+      "Name": "FlowLim_7",
+      "Unit": "",
+      "RegisterId": 11,
+      "Value": 320,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 11 - Alamgrænse føler 6\r\nFørste ciffer (3) = Flowoffsetgrænse (#63)\r\nAndet ciffer (2)= Alarmgrænse føler"
+    },
+    {
+      "Name": "FlowLim_8",
+      "Unit": "",
+      "RegisterId": 12,
+      "Value": 320,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 12 - Alamgrænse føler 7\r\nFørste ciffer (3) = Flowoffsetgrænse (#63)\r\nAndet ciffer (2)= Alarmgrænse føler"
+    },
+    {
+      "Name": "FlowAuto_1",
+      "Unit": "",
+      "RegisterId": 13,
+      "Value": 500,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 13 - Ikke i brug"
+    },
+    {
+      "Name": "FlowAuto_2",
+      "Unit": "",
+      "RegisterId": 14,
+      "Value": 500,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 14 - Ikke i brug"
+    },
+    {
+      "Name": "FlowAuto_3",
+      "Unit": "",
+      "RegisterId": 15,
+      "Value": 500,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 15 - Ikke i brug"
+    },
+    {
+      "Name": "FlowAuto_4",
+      "Unit": "",
+      "RegisterId": 16,
+      "Value": 500,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 16 - Ikke i brug"
+    },
+    {
+      "Name": "FlowAuto_5",
+      "Unit": "",
+      "RegisterId": 17,
+      "Value": 500,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 17 - Ikke i brug"
+    },
+    {
+      "Name": "FlowAuto_6",
+      "Unit": "",
+      "RegisterId": 18,
+      "Value": 500,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 18 - Ikke i brug"
+    },
+    {
+      "Name": "FlowAuto_7",
+      "Unit": "",
+      "RegisterId": 19,
+      "Value": 500,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 19 - Ikke i brug"
+    },
+    {
+      "Name": "FlowAuto_8",
+      "Unit": "",
+      "RegisterId": 20,
+      "Value": 500,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Ikke i brug"
+    },
+    {
+      "Name": "FlowRampeTid",
+      "Unit": "0,01s",
+      "RegisterId": 21,
+      "Value": 1000,
+      "MinValue": 0,
+      "MaxValue": 4000,
+      "HelpText": "REG 21 - Hastighed for flowregulering \r\n(Kan også bruges med trykregulering med ekstern trykregulator)\r\n\t  \r\nLavere tal hurtigere - 3000 er virker normalt\t  \r\n\t  \r\nUdgang er på A4\r\nFlowreg på stinkskabsføler = (1-2-3-4)\r\nTrykreg på Ain 20 el. 19\r\n\r\n\r\n#22: Setpunkt for reg.\r\n#23: Neutralzone for reg.\r\n#24: flowreg aktiv\r\n#26: Flowrampe størrelse (hvis der skal reguleres modsat sæt - før tallet)\r\n#34: A4 min\r\n#81: Maxflowreg på A4\r\n"
+    },
+    {
+      "Name": "FlowSetpunkt",
+      "Unit": "0,01m/s",
+      "RegisterId": 22,
+      "Value": 540,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 22 - Setpunkt for flowregulering \r\n(Kan også bruges med trykregulering med ekstern trykregulator\r\nEksempel: 520=,052m/s\r\n\t  \r\nUdgang er på A4\r\nFlowreg på stinkskabsføler = (1-2-3-4)\r\nTrykreg på Ain 20 el. 19\r\n\r\n\r\n#21: Rampetid\r\n#23: Neutralzone for reg.\r\n#24: flowreg aktiv\r\n#26: Flowrampe størrelse (hvis der skal reguleres modsat sæt - før tallet)\r\n#34: A4 min\r\n#81: Maxflowreg på A4\r\n\r\n\t  "
+    },
+    {
+      "Name": "FlowNeutralZone",
+      "Unit": "0,01 m/s",
+      "RegisterId": 23,
+      "Value": 30,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 23 -Flowregulering neutralzone\r\nEksempel 30=0,03m/s\r\n\t  \r\n#21: Rampetid\r\n#22: Setpunkt for reg.\r\n#23: Neutralzone for reg.\r\n#24: flowreg aktiv\r\n#26: Flowrampe størrelse (hvis der skal reguleres modsat sæt - før tallet)\r\n#34: A4 min\r\n#81: Maxflowreg på A4\r\n\r\n\t  \t  \t  "
+    },
+    {
+      "Name": "FlowRegEnable",
+      "Unit": "",
+      "RegisterId": 24,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 10,
+      "HelpText": "REG 24 - Flowreg / Trykreg med eksterne tryktransmitter\r\nFlowreg.\r\n0= Ingen regulering\r\n1=Regulere efter føler i stinkskab \r\n2=Regulere efter føler i stinkskab kun positivt (Ved varme) Trykreg (KUN 950)\r\n11=Første analog indgang (kl. 20) Der er dørkontakt på X2:32\r\n12=Anden analog indgang (kl. 19) Der er dørkontakt på X2:32\r\nVED BRUG AF 11 eller 12 skal REG 37 være på 0\r\nHvis tryktransmitteren er 0-100PA = 0-10V og der ønskes 50Pa skal setpunktet i #22= 500 \r\n\r\n\r\nUdgang er på A4\r\nFlowreg på stinkskabsføler = (1-2-3-4)\r\nTrykreg på Ain 20 el. 19\r\n\r\n\r\n#21: Rampetid\r\n#22: Setpunkt for reg.\r\n#23: Neutralzone for reg.\r\n#24: flowreg aktiv\r\n#26: Flowrampe størrelse (hvis der skal reguleres modsat sæt - før tallet)\r\n#34: A4 min\r\n#81: Maxflowreg på A4\r\n\r\n\r\nVirker ikke på 37=3\r\nPAS PÅ MED #24 på 11. Den kan flytte udgangen.\r\nBRUG #24 på 12 og sæt jumper i indg. 1 (kl. 20 ) HUSK #87 på 2\r\n"
+    },
+    {
+      "Name": "PirEnable",
+      "Unit": "",
+      "RegisterId": 25,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 10,
+      "HelpText": "REG 25 - Funktionen af stinkskabs PIR på klemme 91-92-93-94\r\n\r\n\r\n0= Ingen PIR\r\n1= Reducere luftmængde\r\n2= Reducere luftmængde + slukker lys C1-C2 relæ trækker (reg#44=14)\r\n3= Reducere luftmængde + slukker lys+tænder  lys igen (x2:36)\r\n5=Reducere luftmængde + slukker ikke lyset\r\n\r\n11= Reducere luftmængde + Lyd alarm (Hurtige Bip)\r\n12= Reducere luftmængde + slukker ly s+ Lyd alarm (Hurtige Bip)\r\n13= Reducere luftmængde + slukker lys+ Lyd alarm (Hurtige Bip) + tænderlys igen\r\n\r\nBemærk der er ande klemnumre på 8 føler kort\r\nklemme 91-92-93-94 \r\nintern PIR i styrepanel : gul, grøn,brun,hvid\r\nekstern PIR : Rød, ikke i brug, gul, blå. (Bemærk at der skal 12V Zeniordiode i Pir) \r\nHUSK eksterne PIR skal inverteres \r\n\r\n#88 : Tid for hvor lang tid der går før funktionen er aktiv\r\n#89:  Størrelsen på reduktionen i luftmængde\r\n#58: PIR inverteret Fra NO til NC\r\n\r\n\r\nPlacering af jumpere\r\n"
+    },
+    {
+      "Name": "FlowRampePart",
+      "Unit": "",
+      "RegisterId": 26,
+      "Value": 3,
+      "MinValue": -5,
+      "MaxValue": 5,
+      "HelpText": "REG 26 - Reguleringsrampe\r\n3= Count pr. opdatering - ændres til 1 ved flowreg på LVVU\r\nStørre tal = flytter sig hurtigere\r\nLavere tal = flytter sig langsommere\r\n\r\nSættes til negativt hvis der skal være omvendt regulering\r\n"
+    },
+    {
+      "Name": "TrykRegDelay",
+      "Unit": "sec",
+      "RegisterId": 27,
+      "Value": 5,
+      "MinValue": 0,
+      "MaxValue": 120,
+      "HelpText": "REG 27 - Bruges ikke"
+    },
+    {
+      "Name": "DoorDelay",
+      "Unit": "sec",
+      "RegisterId": 28,
+      "Value": 5,
+      "MinValue": 0,
+      "MaxValue": 120,
+      "HelpText": "REG 28 - Tid i sec. inden regulering efter dør er lukket"
+    },
+    {
+      "Name": "TrykRegEnable",
+      "Unit": "",
+      "RegisterId": 29,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 10,
+      "HelpText": "REG 29 - Setpunkt til rumtrykstyring setpukt på A2\r\nSætter setpunkt = aktuelt tryk ved frysning ved døråbning\r\n\r\n0 = Ikke aktivt\r\n1 = Trykregulering normalt med 3 dørkontaktor (X2:30,31,32)\r\n2 = Trykregulering normalt med 1 dørkontakt (X2:32)\r\nHusk at  serielle motor har 4 dørkontakterc og register på motoren \r\nF.eks. på motoren #22 = 64 så har motroen en dørkontakt)\r\n3 = Trykregulering uden dørkontakter.\r\n4= 4 dørkontakter (X2:30,31,32,33) fra version 4324  \r\nFortegn ændres på MODBUS og rumpanel\r\n11 = Når indgang på X2:30 er on ændres fortegn til - tryk  (dørkontakter ?)\r\n21 = Når indgang på X2:31 er on ændres fortegn til - tryk (dørkontakter ?)\r\n\r\n12 = Når indgang på X2:30 er on ændres fortegn til - tryk  (dørkontakt X2.32)\r\n22 = Når indgang på X2:31 er on ændres fortegn til - tryk (dørkontakt X2:32)\r\n\r\nUdgang er på A2\r\nDørkontakter kan flyttes fra X2 til X1 i register#32=5 (fra V.4324)\r\n\r\n#28: Dørforsinkelse\r\n#125: Intern/ekstern setpunkt (0 så er det signal fra trykvisning)\r\n#126 skal st til 10 ved sereielle systemer ellers bruges Ain til setpunkt og tryk\r\nFor V.4512 se forklaring på #126\r\n\r\n#129: Forskyning af 0 Pa \r\n#127: justering af setpunkt fra A1\r\n#128: justering af aktuelt tryk fra A1\r\n\r\nHUSK VED SERIELLE TRYK MOTORER. Dørkontaktmaske #22 på motor.\r\nHexidecemal: \r\n0= ingen serielle dørkontakt\r\nX2:30=16\r\nX2:31=32\r\nX2:32=64\r\nX2:33=128\r\n+256 hvis DI (klemme 6 på motoren ikke skal i brug)\r\n"
+    },
+    {
+      "Name": "TrykSpringPos",
+      "Unit": "",
+      "RegisterId": 30,
+      "Value": 1,
+      "MinValue": 0,
+      "MaxValue": 180,
+      "HelpText": "REG 30 - Ikke i brug"
+    },
+    {
+      "Name": "TrykSpringEnable",
+      "Unit": "",
+      "RegisterId": 31,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 31 - ikke i BRUG"
+    },
+    {
+      "Name": "PanelEnable",
+      "Unit": "",
+      "RegisterId": 32,
+      "Value": 1,
+      "MinValue": 0,
+      "MaxValue": 10,
+      "HelpText": "REG 32 - Funktionen af X1 kort og timer funktion \r\n\r\n0 = Ingen panel \r\n1= X1 kort til stinkskabspanel - HUSK Jumpere til udgange\r\n2 = Offset indgang i stedet for panel\r\n        X1:34 offset 6   (HUSK offset lys #57=1)\r\n        X1:35 offset 7   \r\n        X1:36 offset 8  \r\n        X1:37 offset 9   \r\n        X1:30 offset 10   \r\n        X1:31 offset 11  \r\n        X1:32 offset 12  \r\n        X1:33 offsets 13  \r\n\r\n3 = X2 specielt med timer\r\n        X2:30 Indgang   (HUSK #113 toggle on) /Timer #109 \r\n        X2:35 Indgang  (HUSK #113 toggle on) /Timer #110\r\n        X2:36 Udgang  \r\n        X1:37 Udgang\r\n        X1:31 CTS (Se reg#108)\r\n4 = X2 specielt med timer\r\n        X2:30 Indgang   (HUSK #113 toggle on) /Timer #109 \r\n        X2:35 Indgang  (HUSK #113 toggle on) /Timer #110\r\n        X2:36 Udgang  \r\n        X1:37 Udgang\r\n        X1:34 Indgang   (HUSK #113 toggle on) /Timer #111\r\n        X1:35 Indgang  (HUSK #113 toggle on) /Timer #112\r\n        X2:36 Udgang  \r\n        X1:37 Udgang\r\n        X1:31 CTS (Se reg#108)\r\n\t\t\r\n5=Flytter dørkontakter til X1 (antal efter hvad der står i #29) Version 4324\r\n\r\nX1:30 - 37\r\n\r\n#36 = X2 kort\r\n#113 = Toggel \r\n#109-112 timer\r\n"
+    },
+    {
+      "Name": "OffsetDinEnable",
+      "Unit": "",
+      "RegisterId": 33,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 10,
+      "HelpText": "REG 33 - OFFset DIN enable\r\n0 = Ingen offset (digitalt på DI)\r\n1 = Offset X2 kl. 30 = føler 2 (1) (71-72-73-74) udgang til alarm X2:37\r\n    Offset X2 kl. 31 = føler 3 (2)(81-82-83-84) udgang til alarm X2:36\r\n    Offset X2 kl. 32 = føler (3) (91-92-93-94) udgang til alarm X2:35\r\n\r\n2 = Offset X2 kl. 30 = føler 1 (0) (1-2-3-4) udgang til alarm X2:37\r\n2 = Offset X2 kl. 31 = føler 2 (1) (71-72-73-74) udgang til alarm X2:37\r\n    Offset X2 kl. 31 = føler 3 (2) (81-82-83-84) udgang til alarm X2:36\r\n    Offset X2 kl. 32 = føler 4 (3) (91-92-93-94) udgang til alarm X2:35\r\nHUSK ved 2 skal reg #94=0 (start ved føler 0)\r\n\r\n\r\n#32= X1 kort (kan sættes op til at der er flere DI end på X2)\r\n#113 = Toggel \r\n#109-112 timer\r\n\r\n#51-55 = offsetscale 1-5 \r\n#61-62 = offsetscale 6-7 \r\n#66 = offsetscale 8 efterfølgende offset får samme værdi som 8\r\n#3 = offsetstørrelse på A3\r\n#47-48-49 = offsetstørrelse A1,A2,A4\r\n#77-78-79-80 = Binærtal for hvilke indgange som gælder på A1-A2-A3-A4 \r\n\r\nBEMÆRK: HVIS Dørkontakterne er flyttet til X1 (#32=5) virker offset 3 ikke (er fixet i V.4412)\r\n"
+    },
+    {
+      "Name": "MinOutUdsug",
+      "Unit": "0,01V",
+      "RegisterId": 34,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 34 - Min på A4 går aldrig under \r\n\r\n0-1000 = 0-10V\r\nf.eks. 200=2V\r\n\r\nFra V4504 se register #50\r\n"
+    },
+    {
+      "Name": "LysToggle",
+      "Unit": "",
+      "RegisterId": 35,
+      "Value": 11,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 35 - Lys relæ og drift af stinkskab\r\n\r\n\r\n0 = Ingen toggel\r\n1 = Lys toggel - Drift ingen toggel\r\n10= Lys toggel ikke - Drift toggel\r\n11=Lys toggel og drift toggel\r\n12=Drift toggel - Lys togger ikke puls ved Pir udløb\r\n\r\nReg#168 puls længde ved pirtid udløb (Defoult )500 millisk = 1/2 sekund\r\n\r\nDrift indgang er kl. 37\r\nLys indgang er kl. 34\r\n\r\nLYS med dimmerfunktion (potentialefrit 937)\r\n44=3, 57=1,35=11 (178=3 hvis det er på lille relæ)\r\n"
+    },
+    {
+      "Name": "DioX2Active",
+      "Unit": "",
+      "RegisterId": 36,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 10,
+      "HelpText": "REG 36 - X2 kort installeret\r\n\r\n0 = Ingen X2kort\r\n1 = X2 kort installeret\r\n"
+    },
+    {
+      "Name": "SumBox",
+      "Unit": "",
+      "RegisterId": 37,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 10,
+      "HelpText": "REG 37 - Hvordan bruges Analog (og serielle ssk) indgange\r\n\r\n0 = Stinkskab første indgang kl. 20 på A4 springer 13-14 og 15-16 over\r\n1 = Første indgang kl 20 på A4 - resten kan bruges sum sumboks (fælles SSK og sumboks)\r\n2 = Alle indgange er lige som en LV904 (gammel sumboks) A4 kun på Ain kl 20\r\n3 = Alle indgange er lige springer ikke over\r\n\r\nFlowregulereing er ikke muligt på 3\r\n\r\n#2 = antalt analoge indgange\r\n#84,85,86,87 Antal Indgange på A1-A2-A3-A4\r\n#90-91-92-93 Fra hvilken indgamg skal der startes (HUSK at det starter på indg. 0)\r\nHUSK at antal serielle stinskabe skal indstilles i reg 84-85-86-87\r\nHUSK at hvis det er serielle stinkskabe skal 90-91-92-93 stå til 10\r\n"
+    },
+    {
+      "Name": "A1AlarmNiveau",
+      "Unit": "",
+      "RegisterId": 38,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 38 - Alarmgrænse A1"
+    },
+    {
+      "Name": "FlowModul8Ch",
+      "Unit": "",
+      "RegisterId": 39,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1,
+      "HelpText": "REG 39 - Sættes op hvis der bruges 8 kanals føler kort\r\n\r\n0=ikke aktivt\r\n1= 8 følerkort\r\n"
+    },
+    {
+      "Name": "FlowAlarmBlitz",
+      "Unit": "",
+      "RegisterId": 40,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 10,
+      "HelpText": "REG 40 - Kan flytte flowaralm fra SSK til Blitzlampe (udgang X2:37)\r\n\r\n0=ikke aktivt\r\n1= flytte flowalarm fra SSK til Blitzlampe (udgang X2:37)\r\n"
+    },
+    {
+      "Name": "PSAlarmBuzzer",
+      "Unit": "",
+      "RegisterId": 41,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 10,
+      "HelpText": "REG 41 - Kan flytte P-sugsalarmer til intern lydgiver \r\n\r\n0=ikke aktivt\r\n1=Flytter Psug alarm til intern lydgiver i boksen\r\n2=Flytter p-sugsalarm kun relæ \r\nHUSK: #44=2 & #59=1 (Kan også flyttes til små relæ'er)\r\n\t \r\n#44 relæ C1:C2\r\n#59 Fejlrelæ funktion\r\n#178 Lille relæ på X1 (kl. 40-41)\r\n#179 Lille relæ på X2 (kl. 40-41)\r\n"
+    },
+    {
+      "Name": "PSAlarmDelay",
+      "Unit": "sec",
+      "RegisterId": 42,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 42 - Tidsforsinkelse til blitz-alarmer \r\n\r\nTid i sekunder fra start af P-sug/blitz lamper  til alarm er aktivt\r\n\r\nF.ekl. 71-72-73-74 Føler 1 og Ind. X2:30 forsinkelse på alarm X2:37\r\n"
+    },
+    {
+      "Name": "A1AlarmEnable",
+      "Unit": "",
+      "RegisterId": 43,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 43 - A1 alarm aktiv\r\n\r\n0-ikke aktiv\r\n1=A1 alarm aktivt\r\n"
+    },
+    {
+      "Name": "DriftRel",
+      "Unit": "",
+      "RegisterId": 44,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 44 - Hvordan virker C1:C2 relæ'et fra ver 4148\r\n\r\n1= Driftrelæ trækker\r\n2=Alarmrelæ trækker  vælger i#59 hvilke alarmer der kommer med\r\n3=Offset relæ trækker\r\n4=PIR relæ\r\n5=MODBUS REGISTER 209 trækker relæet fra version 4511 tidligere Høj/LAV relæ\r\n6=X2:30 trækker relæ (HUSK AT #36=1 & #33=1)\r\n7=X1:31 trækker relæ\r\n8=MODBUS (TAVS ALARM) relæ fra modbusregister 212 HUSK#114 til 6\r\n9=Relæ trækker ved energidrift (59 står på 1)\r\n\r\n11= Driftrelæ slipper\r\n12=Alarmrelæ slipper (vælger i#59 hvilke alarmer der kommer med)\r\n13=Offset relæ slipper\r\n14=PIR relæ slipper\r\n15=MODBUS REGISTER 209 slipper relæet fra version 4511 tidligere Høj/LAV relæ\r\n16=X2:30 slipper relæ\r\n17=X1:31 slipper relæ\r\n18= MODBUS slipper fra register ???? #114 til ????\r\n19=Relæ slipper ved energidrift (59 står på 1)\r\n\r\n\r\nHUSK hvis fejl fra alle PG9 følere skal med ud på relæ skal 41=1\r\n\r\nLYS med dimmerfunktion (potentialefrit 937)\r\n44=3, 57=1,35=11\r\n\r\n\r\n1=driftrelæ\r\nC1:C2 og kl. 8&9 som også skifter men med 24Vdc\r\n\r\n#59= Hvordan virker fejlrelæ\r\n#178= lille relæ på X1\r\n#179 = Lille relæ på X2\r\nBemærk man kan ikke bruge samme funktion for C1/C2 og de små relæer - ændret så det er muligt fra v.4501\r\n"
+    },
+    {
+      "Name": "OffsetA1TilA3",
+      "Unit": "",
+      "RegisterId": 45,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 45 - OffsetA1TilA3\r\n0=ikke aktiv\r\n1=offset A1 til A3\r\n"
+    },
+    {
+      "Name": "AntalPosOffset",
+      "Unit": "",
+      "RegisterId": 46,
+      "Value": 13,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 46 - Antal offset fra flowføler"
+    },
+    {
+      "Name": "OffsetA1",
+      "Unit": "0,01V",
+      "RegisterId": 47,
+      "Value": 0,
+      "MinValue": -1024,
+      "MaxValue": 1024,
+      "HelpText": "REG 47 - Offset A1\r\n0-1000 = 0-10V\r\n\r\neks. 100 = 1V\r\n\r\n#51-52-53-54-55-56 Offsetscale 1-5 (digitalt)\r\n#61-62 offsetscale 6-7 (digitalt)\r\n#66 offsetscale 8 (digitalt)\r\n#131 Natsæknings Scale\r\n\r\n#154-161 offsetscale 1-8 for serielle indgange  (alarmpaneler)\r\n\r\n#77  OffsetA1Enable (Binærkode for digitale offset)\r\n#162 OffsetA1Enable (Binærkode for serielle offset)\r\nHUSK VED 67&83 on skal alle offset være på A3\r\n"
+    },
+    {
+      "Name": "OffsetA2",
+      "Unit": "0,01V",
+      "RegisterId": 48,
+      "Value": 0,
+      "MinValue": -1024,
+      "MaxValue": 1024,
+      "HelpText": "REG 48 - Offset A2\r\n0-1000 = 0-10V\r\n\r\neks. 100 = 1V\r\n\r\n#51-52-53-54-55-56 Offsetscale 1-5 (digitalt)\r\n#61-62 offsetscale 6-7 (digitalt)\r\n#66 offsetscale 8 (digitalt)\r\n#131 Natsæknings Scale\r\n\r\n#154-161 offsetscale 1-8 for serielle indgange  (alarmpaneler)\r\n\r\n#78  OffsetA2Enable (Binærkode for digitale offset)\r\n#163 OffsetA2Enable (Binærkode for serielle offset) \r\nHUSK VED 67&83 on skal alle offset være på A3\r\n\t  "
+    },
+    {
+      "Name": "OffsetA4",
+      "Unit": "0,01V",
+      "RegisterId": 49,
+      "Value": 0,
+      "MinValue": -1024,
+      "MaxValue": 1024,
+      "HelpText": "REG 49 - Offset A4\r\n\r\n0-1000 = 0-10V\r\n\r\neks. 100 = 1V\r\n\r\n#51-52-53-54-55-56 Offsetscale 1-5 (digitalt)\r\n#61-62 offsetscale 6-7 (digitalt)\r\n#66 offsetscale 8 (digitalt)\r\n#131 Natsæknings Scale\r\n\r\n#154-161 offsetscale 1-8 for serielle indgange  (alarmpaneler)\r\n\r\n#78  OffsetA2Enable (Binærkode for digitale offset)\r\n#163 OffsetA2Enable (Binærkode for serielle offset)\r\n\r\n"
+    },
+    {
+      "Name": "A4OffMin",
+      "Unit": "",
+      "RegisterId": 50,
+      "Value": 1,
+      "MinValue": 0,
+      "MaxValue": 10,
+      "HelpText": "REG 50 - Hvad sker der når der slukkes på panel\r\n\r\n0= Går på 0V (spjæld lukker) \r\n1= Går på min A4 uanset hvor lugen står\r\n2= (Fra V.4504) Går på 0V ved SSK OFF ellers kan den ikke gå længere ned end det som der står i #34 (gæder også I energimode)\r\n\r\nX1:37 driftindgang grøn på panel\r\n\r\n\r\n#34 bestemmer hvad det mindste værdi A4 kan være\r\n"
+    },
+    {
+      "Name": "OffsetScale1",
+      "Unit": "0,1%",
+      "RegisterId": 51,
+      "Value": 1000,
+      "MinValue": -10000,
+      "MaxValue": 10000,
+      "HelpText": "REG 51 - Størrelsen på offset 1 (X2:30)\r\n\r\n0-1000 = 0-100% kan være negativt \r\n\r\n#3 = størrelse på offeset A3\r\n#47 = størrelse på offeset A1\r\n#48 = størrelse på offeset A2\r\n#49 = størrelse på offeset A4\r\n#77-#78-#79-#80. Binærværdier for A1-A3\r\n\r\nHUSK AT Serielle offeset er flyttet til #154 -#161 \r\nHUSK AT DØRKONTAKTER PÅ X2:30-34 også er en offset indgang.\r\n"
+    },
+    {
+      "Name": "OffsetScale2",
+      "Unit": "0,1%",
+      "RegisterId": 52,
+      "Value": 1000,
+      "MinValue": -10000,
+      "MaxValue": 10000,
+      "HelpText": "REG 52 - Størrelsen på offset 2 (X2:31)\r\n\r\n0-1000 = 0-100% kan være negativt \r\n\r\n#3 = størrelse på offeset A3\r\n#47 = størrelse på offeset A1\r\n#48 = størrelse på offeset A2\r\n#49 = størrelse på offeset A4\r\n#77-#78-#79-#80. Binærværdier for A1-A3\r\n\r\nHUSK AT Serielle offeset er flyttet til #154 -#161 \r\nHUSK AT DØRKONTAKTER PÅ X2:30-34 også er en offset indgang."
+    },
+    {
+      "Name": "OffsetScale3",
+      "Unit": "0,1%",
+      "RegisterId": 53,
+      "Value": 1000,
+      "MinValue": -10000,
+      "MaxValue": 10000,
+      "HelpText": "REG 53 - Størrelsen på offset 3 (X2:32)\r\n\r\n0-1000 = 0-100% kan være negativt \r\n\r\n#3 = størrelse på offeset A3\r\n#47 = størrelse på offeset A1\r\n#48 = størrelse på offeset A2\r\n#49 = størrelse på offeset A4\r\n#77-#78-#79-#80. Binærværdier for A1-A3\r\n\r\nHUSK AT Serielle offeset er flyttet til #154 -#161 \r\nHUSK AT DØRKONTAKTER PÅ X2:30-34 også er en offset indgang.\r\n\r\nVIRKER KUN HVIS #32=4 ellers er den kommenteret ud"
+    },
+    {
+      "Name": "OffsetScale4",
+      "Unit": "0,1%",
+      "RegisterId": 54,
+      "Value": 1000,
+      "MinValue": -10000,
+      "MaxValue": 10000,
+      "HelpText": "REG 54 - Størrelsen på offset 4 (X2:33)\r\n\r\n0-1000 = 0-100% kan være negativt \r\n\r\n#3 = størrelse på offeset A3\r\n#47 = størrelse på offeset A1\r\n#48 = størrelse på offeset A2\r\n#49 = størrelse på offeset A4\r\n#77-#78-#79-#80. Binærværdier for A1-A3\r\n\r\nHUSK AT Serielle offeset er flyttet til #154 -#161 \r\nHUSK AT DØRKONTAKTER PÅ X2:30-34 også er en offset indgang."
+    },
+    {
+      "Name": "OffsetScale5",
+      "Unit": "0,1%",
+      "RegisterId": 55,
+      "Value": 1000,
+      "MinValue": -10000,
+      "MaxValue": 10000,
+      "HelpText": "REG 55 - Størrelsen på offset 5 (X2:34)\r\n\r\n0-1000 = 0-100% kan være negativt \r\n\r\n#3 = størrelse på offeset A3\r\n#47 = størrelse på offeset A1\r\n#48 = størrelse på offeset A2\r\n#49 = størrelse på offeset A4\r\n#77-#78-#79-#80. Binærværdier for A1-A3\r\n\r\nHUSK AT Serielle offeset er flyttet til #154 -#161 \r\nHUSK AT DØRKONTAKTER PÅ X2:30-34 også er en offset indgang.z"
+    },
+    {
+      "Name": "PowerUpDrift",
+      "Unit": "",
+      "RegisterId": 56,
+      "Value": 1,
+      "MinValue": 0,
+      "MaxValue": 1,
+      "HelpText": "REG 56 - Hvad sker der når der kommer spændning på styringen\r\n\r\n0=Starter slukket\r\n1=starter i drift\r\n"
+    },
+    {
+      "Name": "OffsetLysEnable (FEJL LAFBÆNK)",
+      "Unit": "",
+      "RegisterId": 57,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 57 - Lysindgang kan bruges som offset X1:34\r\nFejl på Lafbænk kommer på fællesfejl og MODBUS 302\r\n\r\n0= Ingen offset lysindgang X1:34\r\n1=Offset Aktiv lysingang X1:34\r\n2= X2:31 lysingang og X2:33 er fejlindgang for LAF (MODBUS 302& fællesfejl)\r\n3= Offset lysindgang X1:34 og fejl fra LAF X2:33\r\n\r\nX1:34 (LYS)\r\nX2:33 fejlindgang LAF\r\n\r\n#61 (X1:34) Offsetscale6  \r\n#54 (X2:33) Offsetscale4\r\n"
+    },
+    {
+      "Name": "Stinkskabs PIRinverteret",
+      "Unit": "",
+      "RegisterId": 58,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1,
+      "HelpText": "REG 58 - Stinkskabs PIR Inversteret\r\nPIR (intern Stinkskabspir) inverteret \r\n\r\n0=Egen Pir i panel (signal NO)\r\n1=Inverteret PIR (Signal NC)\r\n\r\n90-91-92-93 (+24V - ? - Signal - 0V)\r\n\r\n\r\n#25 Pir aktivt\r\n#88 TID\r\n#89 Størrelse på reduktion\r\n\t  "
+    },
+    {
+      "Name": "AlarmRel",
+      "Unit": "",
+      "RegisterId": 59,
+      "Value": 1,
+      "MinValue": 0,
+      "MaxValue": 16,
+      "HelpText": "REG 59 - Hvordan virker fejlrelæet\r\n\r\n1=Flowføler relæ slipper ved alarm\r\n2=Bagtrykalarm relæ slipper ved alarm\r\n3=Flowrelæ og bagtrykalarm slipper ved alarm\r\n4=\r\n5=Trykfejl slipperrelæ (Trykreg af rum #29>0)\r\n6=Slipper ved alle fejl flow, bagtryk, rumtryk)\r\n\r\nFlowfølere\r\nBagtryk X1:31\r\n\r\n#44 = 2 Fejlrelæ eller #178/#179 (HVIS FUNktion skal inverteres 44=12\r\n#72 = fejlmargen ved trykregulering\r\n#180 = Tid ved trykfejl\r\n"
+    },
+    {
+      "Name": "FlowInputA1",
+      "Unit": "",
+      "RegisterId": 60,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 60 - Viser hvad flowføleren står på A1 - min/max kan sættes i #182/183"
+    },
+    {
+      "Name": "OffsetScale6",
+      "Unit": "0,1%",
+      "RegisterId": 61,
+      "Value": 1000,
+      "MinValue": -10000,
+      "MaxValue": 10000,
+      "HelpText": "REG 61 - Størrelsen på offset 6 (X1:34) (Lysindgang)\r\nHUSK at 57=1 og at 32=2\r\n0-1000 = 0-100% kan være negativt \r\n\r\n#3 = størrelse på offeset A3\r\n#47 = størrelse på offeset A1\r\n#48 = størrelse på offeset A2\r\n#49 = størrelse på offeset A4\r\n#77-#78-#79-#80. Binærværdier for A1-A3\r\n\r\nHUSK AT Serielle offeset er flyttet til #154 -#161"
+    },
+    {
+      "Name": "OffsetScale7",
+      "Unit": "0,1%",
+      "RegisterId": 62,
+      "Value": 1000,
+      "MinValue": -10000,
+      "MaxValue": 10000,
+      "HelpText": "REG 62 - Størrelsen på offset 6 (X1:35) \r\nHUSK at 32=2\r\n0-1000 = 0-100% kan være negativt \r\n\r\n#3 = størrelse på offeset A3\r\n#47 = størrelse på offeset A1\r\n#48 = størrelse på offeset A2\r\n#49 = størrelse på offeset A4\r\n#77-#78-#79-#80. Binærværdier for A1-A3\r\n\r\nHUSK AT Serielle offeset er flyttet til #154 -#161"
+    },
+    {
+      "Name": "AntalFlowOffset",
+      "Unit": "",
+      "RegisterId": 63,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 8,
+      "HelpText": "REG 63 -Antal flow OFFSET\r\n0-4 Antal følere \r\n\r\n2=Føler 2 og 3\r\n4=Alle 4 følere er i brug\r\n\r\nGrænse føler 1 (0) #5\r\nGrænse føler 2 (1) #6\r\nGrænse føler 3 (2) #7\r\nOsv.\r\nOffset størrelse #51 føler 1\r\nOffset størrelse #52 føler 2\r\nOffset størrelse #53 føler 3\r\n"
+    },
+    {
+      "Name": "OffsetA3Off",
+      "Unit": "0,1V",
+      "RegisterId": 64,
+      "Value": 0,
+      "MinValue": -1024,
+      "MaxValue": 1024,
+      "HelpText": "REG 64 - OffsetA3Off\r\nHvad der skal ligges til eller trækkes fra på A3 ved slukket styring\r\n\r\n+ / - trækkes fra A3 når styringen er slukket\r\nEksempen A3 min 200 (2,00V)\r\n#64=-200\r\nNår styringen er slukket trækkes 200 fra A3 og derved er der =V til sumboksen ved slukket og 2V ved min.\r\nHUSK at register 50=0 så går A4 også på 0V HUSK også register 34=0 \r\n\r\n"
+    },
+    {
+      "Name": "SumAlarmBlitz",
+      "Unit": "",
+      "RegisterId": 65,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 10,
+      "HelpText": "REG 65 - Sum alarm blitz \r\n\r\n0=OFF\r\n1=Alarm Blitz (X2:77)\r\n2=Alarm panel på SSK (X1:30)\r\n3=Alarm panel på SSK (X1:30)  og BLITZ (X2:37)\r\n\r\n\r\nX1:30 (stinkskabspanel)\r\nX2:37 Blitz lampe 1\r\n"
+    },
+    {
+      "Name": "OffsetScale8",
+      "Unit": "0,1%",
+      "RegisterId": 66,
+      "Value": 1000,
+      "MinValue": -10000,
+      "MaxValue": 10000,
+      "HelpText": "REG 66 - Størrelsen på offset 8 (X1:36)\r\n\r\n0-100(0) %\r\n\r\n\r\n100 / 1000\r\n\r\n\r\nHUSK #32=2\r\n\r\n#3 = størrelse på offeset A3\r\n#47 = størrelse på offeset A1\r\n#48 = størrelse på offeset A2\r\n#49 = størrelse på offeset A4\r\n#77-#78-#79-#80. Binærværdier for A1-A3\r\n\r\nHUSK AT Serielle offeset er flyttet til #154 -#161 \r\n"
+    },
+    {
+      "Name": "A1Rumsug",
+      "Unit": "",
+      "RegisterId": 67,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 50,
+      "HelpText": "REG 67 - A1 rumsug (kølesignal)\r\nBruges når man ønsker at kunne hæve og sænke luftskiftet i rummet efter et\r\neksternt signal - Hvis A2 skal bruges se #83\r\n\r\n0=Ingen funktion\r\n1=Lukker rumsuget når SSK åbner (Signalet kommer fra den næste indgang efter SSK 0-10V)\r\n2=Lukker først rumsuget når indblæsningen har nået max\r\n11= Som 1 men signalet kommer fra MODBUS #216\r\n12= Som 2 men signalet kommer fra MODBUS #216\r\n13=Som 1 men værdien kommer fra #174  (Kon ikke kobineres med MODBUS)\r\n14=Som 2 men værdien kommer fra #174 (Kon ikke kobineres med MODBUS)\r\nAnalog indgange / MODBUS / #174\r\nVed analoge indgange skal den næste bruges efter SSK\r\n\r\nHUSK OFFSET SKAL SÆTTES PÅ A3 (#3) så finder styringen ud af trække fra rumsug alt efter funktion\r\nKAN IKKE KOMBINERES MED PIR OFFSET\r\nHUSK DER SKAL TRÆKKES EN INDGANG FRA PÅ A3 #86 (Antal indgang -1) (eks. 2 SSK+1 temp indgang #86=2)\r\n#1=Antal stinskabe + temp. (gælder også ved modbus)\r\n#86=Antal indgang -1\r\n#116=Luftmængde RUMSUG i m3/h(MAX-MIN)\r\n#166=Luftmængde SSK i m3/h(MAX-MIN)\r\n#167=Luftmængde INDBLÆSNING i m3/h(MAX-MIN)\r\n#172=MIN HVAD A1 KAN GÅ NED PÅ\r\n#3=OFSETT SKAL JUSTERS HVIS MAX A3 ikke åbnes\r\n\r\nHUSK AT Register 152 skal ændres til 1050 ellers hoppe den ud af energimode\r\nBEMÆRK: VIRKER KUN VED #37=3\r\n"
+    },
+    {
+      "Name": "DoutEnable",
+      "Unit": "",
+      "RegisterId": 68,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1,
+      "HelpText": "REG 68 - Invertering af indgang\r\n0=OFF\r\n1= Indgang X2:32 invveteres kommer ud på X2:36\r\n"
+    },
+    {
+      "Name": "ExtBuzzerX2_34",
+      "Unit": "",
+      "RegisterId": 69,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 69 - ExtBuzzerX2_34\r\n0=OFF\r\n1=Extern alarm udgang X2:34\r\n\r\nHUSK #104 (Blitz4) = 0\r\n\t  "
+    },
+    {
+      "Name": "BalanceX1_33",
+      "Unit": "",
+      "RegisterId": 70,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 70 - BalanceX1_33\r\nBruges til at give udgang hvis trykket er ok i rum\r\nUdviklet til til Specelt panel til Windslewparken og AAU\r\n\r\n0=OFF\r\n1=udgang for balance X1:33\r\n\r\nX1:33\r\n\r\n#72 = Fejl margen på setpunkt\r\n"
+    },
+    {
+      "Name": "PsugOkX1_32",
+      "Unit": "",
+      "RegisterId": 71,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 71 - PsugOkX1_32\r\nBruges til at give udgang hvis P-sug er ok (Prasostat indgang)\r\nUdviklet til til Specelt panel til Windslewparken og AAU\r\n\r\n0=OFF\r\n1=udgang for P-SUG OK X1:32\r\n\r\nX1:32\r\n"
+    },
+    {
+      "Name": "BalanceSetp",
+      "Unit": "%",
+      "RegisterId": 72,
+      "Value": 100,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 72 - BalanceSetp\r\nFejl margen i % af setpunktet i trykstyring\r\n\r\n100 = ude af drift \r\n10=10% af setpunktet 100Pa dvs.  ingen fejl på 10 pa hver side af setpunket \r\n\r\n100\r\n\r\nSætter fejl på MODBUS REG 213 & Fælles fejl MODBUS 211\r\nKan brugs på relæ \r\n\r\n#180 = Tid i sek hvor længe der skal gå inden fejl tæller\r\n#44= relæfunktion c1/C2 Skal stå på 2\r\n#59= alarmfunktion 5 eller 6\r\n"
+    },
+    {
+      "Name": "LaageMax",
+      "Unit": "",
+      "RegisterId": 73,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 73 - Enkel luges max ved flere luger\r\n\r\n\r\n0=normal\r\n1=enkel luge max kan stilles\r\n2=Fjernes enkel luges max\r\n\r\nkan bruges med 37 på 0 eller 1\r\n\r\nStil lugerne i max højde\r\nsæt 73 =1\r\nTRYK SET MAX. SUM\r\n\r\nHUSK DER SKAL VÆRE STIGENDE SIGNAL PÅ POTENTIMETERE\r\n"
+    },
+    {
+      "Name": "SwVer",
+      "Unit": "",
+      "RegisterId": 74,
+      "Value": 731,
+      "MinValue": 0,
+      "MaxValue": 9999,
+      "HelpText": "REG Her kan læses versions nummeret\r\n\t  \r\n1000  Serielle paneler uden diode der blinkker _ programmer kan ikke byttes med 2.000\r\n\r\n4148 Ændring af relæfunktioner og alarmfunktioner\r\n\r\n4200 Serielle spjæld til P-sug etc\r\n4206 Serielle spjæld på A1-A2-A3-A4 og BavNet funktioner\r\n4300 Med ekstra ciffer på udgange\r\n\r\n4.304 \r\n-Tilføjet håndtering af digital trykvisning i forbindelse med nyt mode i 952 Combi \r\nBeskrivelse til denne funktion skal beskrives her \r\n-Reg #147 sættes til antallet af digitale trykvisningspaneler  (HUSK ADR 80 på panelet) \r\n-Reg #125 sættes til 0 \r\n\r\nSoftware rev 4.305 \r\n-Default for reg #135 er ændret til 0 (fra 1) \r\n-Default for reg #34 er ændret til 0 (fra 37) \r\n-Default for Aout4 er ændret til 0.3V - 2.0V (fra 2,0V – 6.0V) \r\n\r\nSoftware rev 4.306 \r\n-Noget nyt relæ funktion \r\n-Nyt register # \r\n\r\n-Software rev 4.307 \r\n-Fejl i negativt tryk (til digital trykvisnings panel) på bussen rettet \r\n\r\n-Software rev 4.321 \r\n-Setpunkt kan sættes via MODbus reg #204, hvis reg #125 er over/under 1000 \r\n\r\n-Software rev 4.322 \r\n-Door ændring: \r\nReg#29: Værdien 4 indikere at der er fire døre kontakter (30-33) \r\nReg#32: Værdien 5 indikere at det er X1 og ikke X2 der bliver brugt til døre detektering \r\n-Tilføjet mode 23/24 på udblæsning, så MOD bus kan tilføje ekstra luft \r\n\r\n-Software rev 4.323 \r\n-Ny gateway funktion mellem stinkskabstyring og motorstyring \r\nDet er muligt at tilgå motorstyring gennem stinkskabstryringen på adresse -stinkskab + 200- med PC tool. \r\n-Door ændring er ikke med i denne version\r\n\r\nSoftware rev 4.325\r\n\t- Reister 220 til at bestemme hvilke paneler der kan sætte drift i modbus #106 (Binært)\r\n\r\n-Software rev 4.324\r\n-Door funktion med igen. Var faldet ud i version 4323\r\n\r\n-Software rev 4.326\r\n\t- Vedr Modbus 401 - 425 fejl/ drift på 952 paneler\r\n\t\ta. Slukket                   = 0\r\n\t\tb. Fejl som tideligere\t      =1\r\n\t\tc. Drift                     = 2\r\n\t\td. Alarm og drift            = 3\r\n\r\n-Software rev 4.401\r\n\t- Tilføjet nye MODbus registre grupper. Indhold er som tidligere, med 10 registre pr enhed.\r\n\t- Gamle registre virker stadig\r\n\r\nKategori\tGrupper\tType\r\n1000\tA1\tRumsug\r\n2000\tA2\tTrykstyret spjæld \r\n3000\tA3\tIndblæsning\r\n4000\tA4\tStinkskabs spjæld\r\n5000\t \tP-sug/kemisug (LV952 panel)\r\n6000\t \tLAF\r\n7000\t \tStinkskabsværdier\r\n \t \t \r\n\r\n\t- Visning af lågeåbning kan ikke bliver over 150% på modbus\r\n\r\n4404 Fejlrettelser mht rumpir / modbuspir \r\n\r\n"
+    },
+    {
+      "Name": "MinAinRumsug",
+      "Unit": "0,01V",
+      "RegisterId": 75,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 75 - Bruges med Analog kølesignal\r\n\r\n\r\nSkal normal stå til 0 = 0V\r\nBruges kun hvis 0Vi kker er lig med min indgang fra f.eks temp\r\n\r\nI tidliggere program skal det også bruges ifm #177 er efterfølgen flyttet til #1907191 i  4.17?\r\n"
+    },
+    {
+      "Name": "MaxAinRumsug",
+      "Unit": "0,01V",
+      "RegisterId": 76,
+      "Value": 1000,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 76 - Bruges med Analogkølesignal\r\n\r\nSkal normal stå til 1000 =10V\r\nBruges kun hvis 10V ikker er lig med maks indgang fra f.eks temp\r\nKan med fordel stilles til 900 hvis AI ikke svare til 1000\r\n\r\nI tidliggere program skal det også bruges ifm #177 er efterfølgen flyttet til #1907191 i  4.17?\r\n"
+    },
+    {
+      "Name": "OffsetA1Enable",
+      "Unit": "Binary",
+      "RegisterId": 77,
+      "Value": 32767,
+      "MinValue": 0,
+      "MaxValue": 32767,
+      "HelpText": "REG 77 - BINÆR OFFSET DI til A1\r\nTil at beregne hvilke offset det skal være aktive på A1\r\nGÆLDER KUN FOR DIGITALE INDGANG - FOR OFFSET PÅ RS485 BUS SE REG162\r\nVærdierne skal ligges sammem for at de er med\r\nX2:30 = 1 Ofsset 1 (#51)\r\nX2:31 = 2 Ofsset 2 (#52)\r\nX2:32 = 4 Ofsset 3 (#53)\r\nX2:33 = 8 Ofsset 4 (#54)\r\nX2:34 = 16 Ofsset 5 (#55)\r\nX1:34 = 32 Ofsset 6 (#61)\r\nX1:35 = 64 Ofsset 7 (#62)\r\nX1:36 = 128 Ofsset 8 (#66)\r\nX1:37 = 256\r\nX1:30 = 512\r\nX1:31 = 1024\r\nX1:32 = 2048\r\nX1:33 = 4096\r\nX2:35 = 8192   - OFFSET PIR (#131)\r\n\r\n32767 defoult værdi\r\n\r\n#47 Størrelsen på offset A1\r\n#51-52-53-54-55-56 Offsetscale 1-5 (digitalt)\r\n#61-62 offsetscale 6-7 (digitalt)\r\n#66 offsetscale 8 (digitalt)\r\n#131 Natsæknings Scale\r\n\t  "
+    },
+    {
+      "Name": "OffsetA2Enable",
+      "Unit": "Binary",
+      "RegisterId": 78,
+      "Value": 32767,
+      "MinValue": 0,
+      "MaxValue": 32767,
+      "HelpText": "REG 78 - BINÆR OFFSET DI til A2\r\nTil at beregne hvilke offset det skal være aktive på A2\r\nGÆLDER KUN FOR DIGITALE INDGANG - FOR OFFSET PÅ RS485 BUS SE REG162\r\nVærdierne skal ligges sammem for at de er med\r\nX2:30 = 1 Ofsset 1 (#51)\r\nX2:31 = 2 Ofsset 2 (#52)\r\nX2:32 = 4 Ofsset 3 (#53)\r\nX2:33 = 8 Ofsset 4 (#54)\r\nX2:34 = 16 Ofsset 5 (#55)\r\nX1:34 = 32 Ofsset 6 (#61)\r\nX1:35 = 64 Ofsset 7 (#62)\r\nX1:36 = 128 Ofsset 8 (#66)\r\nX1:37 = 256\r\nX1:30 = 512\r\nX1:31 = 1024\r\nX1:32 = 2048\r\nX1:33 = 4096\r\nX2:35 = 8192   - OFFSET PIR (#131)\r\n\r\n32767\r\n\r\n#48 Størrelsen på offset A2\r\n#51-52-53-54-55-56 Offsetscale 1-5 (digitalt)\r\n#61-62 offsetscale 6-7 (digitalt)\r\n#66 offsetscale 8 (digitalt)\r\n#131 Natsæknings Scale\r\n\t  "
+    },
+    {
+      "Name": "OffsetA3Enable",
+      "Unit": "Binary",
+      "RegisterId": 79,
+      "Value": 32767,
+      "MinValue": 0,
+      "MaxValue": 32767,
+      "HelpText": "REG 79 - BINÆR OFFSET DI til A3\r\nTil at beregne hvilke offset det skal være aktive på A3\r\nGÆLDER KUN FOR DIGITALE INDGANG - FOR OFFSET PÅ RS485 BUS SE REG162\r\nVærdierne skal ligges sammem for at de er med\r\nX2:30 = 1 Ofsset 1 (#51)\r\nX2:31 = 2 Ofsset 2 (#52)\r\nX2:32 = 4 Ofsset 3 (#53)\r\nX2:33 = 8 Ofsset 4 (#54)\r\nX2:34 = 16 Ofsset 5 (#55)\r\nX1:34 = 32 Ofsset 6 (#61)\r\nX1:35 = 64 Ofsset 7 (#62)\r\nX1:36 = 128 Ofsset 8 (#66)\r\nX1:37 = 256\r\nX1:30 = 512\r\nX1:31 = 1024\r\nX1:32 = 2048\r\nX1:33 = 4096\r\nX2:35 = 8192   - OFFSET PIR (#131)\r\n\r\n32767\r\n\r\n#3 Størrelsen på offset A2\r\n#51-52-53-54-55-56 Offsetscale 1-5 (digitalt)\r\n#61-62 offsetscale 6-7 (digitalt)\r\n#66 offsetscale 8 (digitalt)\r\n#131 Natsæknings Scale\r\n\r\n\t  "
+    },
+    {
+      "Name": "OffsetA4Enable",
+      "Unit": "Binary",
+      "RegisterId": 80,
+      "Value": 32767,
+      "MinValue": 0,
+      "MaxValue": 32767,
+      "HelpText": "REG 80 - BINÆR OFFSET DI til A4\r\nTil at beregne hvilke offset det skal være aktive på A4\r\nGÆLDER KUN FOR DIGITALE INDGANG - FOR OFFSET PÅ RS485 BUS SE REG162\r\nVærdierne skal ligges sammem for at de er med\r\nX2:30 = 1 Ofsset 1 (#51)\r\nX2:31 = 2 Ofsset 2 (#52)\r\nX2:32 = 4 Ofsset 3 (#53)\r\nX2:33 = 8 Ofsset 4 (#54)\r\nX2:34 = 16 Ofsset 5 (#55)\r\nX1:34 = 32 Ofsset 6 (#61)\r\nX1:35 = 64 Ofsset 7 (#62)\r\nX1:36 = 128 Ofsset 8 (#66)\r\nX1:37 = 256\r\nX1:30 = 512\r\nX1:31 = 1024\r\nX1:32 = 2048\r\nX1:33 = 4096\r\nX2:35 = 8192   - OFFSET PIR (#131)\r\n\r\n32767\r\n\r\n#49 Størrelsen på offset A4\r\n#51-52-53-54-55-56 Offsetscale 1-5 (digitalt)\r\n#61-62 offsetscale 6-7 (digitalt)\r\n#66 offsetscale 8 (digitalt)\r\n#131 Natsæknings Scale\r\n\r\n"
+    },
+    {
+      "Name": "MaxFlowregRampe",
+      "Unit": "0,01V",
+      "RegisterId": 81,
+      "Value": 1000,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 81 - MaxFlowregRampe\r\nHvor langt flowregulatoren kan rampe op\r\n\r\n1000 = 10V\r\n500 = 5V\r\n\r\n#24=1 flow reg on\r\n#37 = 0 eller 1 \r\n"
+    },
+    {
+      "Name": "FlowregSetKor",
+      "Unit": "",
+      "RegisterId": 82,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 82 - Flow reg korretions faktor\r\n"
+    },
+    {
+      "Name": "A2Rumsug",
+      "Unit": "",
+      "RegisterId": 83,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 50,
+      "HelpText": "REG 83 - Rumsug m kølefunktion - hævet luftskifte A2\r\n\t  \r\nBruges når man ønsker at kunne hæve og sænke luftskiftet i rummet efter et\r\neksternt signal - Kan ikke bruges sammen med trykreg #29=0\r\nHVIS A1 bruges i stedet #67\r\n0=Ingen funktion\r\n1=Lukker rumsuget når SSK åbner (Signalet kommer fra den næste indgang efter SSK 0-10V)\r\n2=Lukker først rumsuget når indblæsningen har nået max\r\n11= Som 1 men signalet kommer fra MODBUS #216\r\n12= Som 2 men signalet kommer fra MODBUS #216\r\n13=Som 1 men værdien kommer fra #174  (Kon ikke kobineres med MODBUS)\r\n14=Som 2 men værdien kommer fra #174 (Kon ikke kobineres med MODBUS)\r\nAnalog indgange / MODBUS / #174\r\nVed analoge indgange skal den næste bruges efter SSK\r\n\r\nHUSK OFFSET SKAL SÆTTES PÅ A3 (#3) så finder styringen ud af trække fra rumsug alt efter funktion\r\nKAN IKKE KOMBINERES MED PIR OFFSET\r\nHUSK DER SKAL TRÆKKES EN INDGANG FRA PÅ A3 #86 (Antal indgang -1) (eks. 2 SSK+1 temp indgang #86=2)\r\n#1=Antal stinskabe + temp. (gælder også ved modbus)\r\n#86=Antal indgang -1\r\n#116=Luftmængde RUMSUG i m3/h(MAX-MIN)\r\n#166=Luftmængde SSK i m3/h(MAX-MIN)\r\n#167=Luftmængde INDBLÆSNING i m3/h(MAX-MIN)\r\n#172=MIN HVAD A1 KAN GÅ NED PÅ\r\n#3=OFSETT SKAL JUSTERS HVIS MAX A3 ikke åbnes\r\n\r\n\r\nHUSK AT Register 152 skal ændres til 1050 ellers hoppe den ud af energimode \r\n\t  "
+    },
+    {
+      "Name": "AoutSumAntal_1",
+      "Unit": "",
+      "RegisterId": 84,
+      "Value": 1,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 84 - AoutSumAntal_1\r\nHvormange analoge indgang og sereielle stinkskabsindgange \r\ntæller med i beregning af max og min på A1 og sereille spjæld fra 100-109\r\n\t  \r\nHvis serielle stinskabe skal tælle med skal skal #90=10"
+    },
+    {
+      "Name": "AoutSumAntal_2",
+      "Unit": "",
+      "RegisterId": 85,
+      "Value": 1,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 85 - AoutSumAntal_2\r\nHvormange analoge indgang og sereielle stinkskabsindgange \r\ntæller med i beregning af max og min på A2 og sereille spjæld fra 100-109\r\n\t  \r\nHvis serielle stinskabe skal tælle med skal skal #91=10"
+    },
+    {
+      "Name": "AoutSumAntal_3",
+      "Unit": "",
+      "RegisterId": 86,
+      "Value": 1,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 86 - AoutSumAntal_3\r\nHvormange analoge indgang og sereielle stinkskabsindgange \r\ntæller med i beregning af max og min på A3 og sereille spjæld fra 100-109\r\n\t  \r\nHvis serielle stinskabe skal tælle med skal skal #92=10\r\nPå det serielle stinkskab skal #135=1 for at den sender signalet seriellet\r\n\r\nHUSK AT VED KØLESIGNAL SKAL DER TRÆKKES 1 fra anatlet af serielle og AI Antal\r\nfeks. 2 SSK og 1 Kølesignal 86=2 også hvis det er serielle stinkskabe\r\n\r\nVed serielle stinkskabe skal den være lig med antal stinskabe"
+    },
+    {
+      "Name": "AoutSumAntal_4",
+      "Unit": "",
+      "RegisterId": 87,
+      "Value": 1,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 87 - AoutSumAntal_4\r\nHvormange analoge indgang og sereielle stinkskabsindgange \r\ntæller med i beregning af max og min på A4 og sereille spjæld fra 100-109\r\n\t  \r\nHvis serielle stinskabe skal tælle med skal skal #93=10"
+    },
+    {
+      "Name": "PIRdelay",
+      "Unit": "sec",
+      "RegisterId": 88,
+      "Value": 600,
+      "MinValue": 0,
+      "MaxValue": 9999,
+      "HelpText": "REG 88 - PIRdelay\r\nStinkskabsPIR - hvorlænge går der får stinskabet går i ENERGIDRIFT efter pir ikke mere er aktiveret\r\n\t  \r\n\t  600sek=10min"
+    },
+    {
+      "Name": "PIRreduktion",
+      "Unit": "%",
+      "RegisterId": 89,
+      "Value": 30,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 89 - PIRreduktion\r\nHvormange procent regucerer luftmængden når ssk går i ENERGIDRIFT\r\n\t  "
+    },
+    {
+      "Name": "AoutSumStart_1",
+      "Unit": "",
+      "RegisterId": 90,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 90 - AoutSumStart_1\r\nHvilken Analog indgang er den første der\r\ntæller med i beregning af max og min på A1 og sereille spjæld fra 100-109\r\n\t  \r\nHvis serielle stinskabe skal tælle med skal skal #90=10"
+    },
+    {
+      "Name": "AoutSumStart_2",
+      "Unit": "",
+      "RegisterId": 91,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 91 - AoutSumStart_2\r\nHvilken Analog indgang er den første der\r\ntæller med i beregning af max og min på A2 og sereille spjæld fra 110-119\r\n\t  \r\nHvis serielle stinskabe skal tælle med skal skal #91=10"
+    },
+    {
+      "Name": "AoutSumStart_3",
+      "Unit": "",
+      "RegisterId": 92,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 92 - AoutSumStart_3\r\nHvilken Analog indgang er den første der \r\ntæller med i beregning af max og min på A3 og sereille spjæld fra 120-127\r\n\t  \r\nHvis serielle stinskabe skal tælle med skal skal #92=10"
+    },
+    {
+      "Name": "AoutSumStart_4",
+      "Unit": "",
+      "RegisterId": 93,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 93 - AoutSumStart_4\r\nHvilken Analog indgang er den første der \r\ntæller med i beregning af max og min på A og sereille spjæld fra 130-139\r\n\t  \r\nHvis serielle stinskabe skal tælle med skal skal #92=10"
+    },
+    {
+      "Name": "Blitz1FlowStart",
+      "Unit": "",
+      "RegisterId": 94,
+      "Value": 1,
+      "MinValue": 0,
+      "MaxValue": 8,
+      "HelpText": "REG 94 - Blitz1FlowStart\r\nBlitzlampe udgang 1 (X2:37) hvilken føler er den første der tæller med til at give alarm\r\nHusk den første føler indgang hedder 0 (klemmme 1-2-3-4)\r\nHVIS det er klemme 71-72-73-74 skal 94=1\r\n\t  \r\nAntal af følere indstilles i #95\r\nHusk hvis #33=1 skal der være indgang på X2:30 for at give alarm \r\n\t  \r\nHvis #33=2 flytter X2:30 til føler 0\r\n\t  \r\nRegister 2 skal være lig med antal følere\r\n#42 kan der stilles en tid inden alsrmen starter efter start på indgangen \r\n\t  \r\n\t  "
+    },
+    {
+      "Name": "Blitz1FlowAntal",
+      "Unit": "",
+      "RegisterId": 95,
+      "Value": 8,
+      "MinValue": 0,
+      "MaxValue": 8,
+      "HelpText": "REG 95- Blitz1FlowAntal\r\nAntal følerer der tæller med på blitz 1 (X2:37)"
+    },
+    {
+      "Name": "Blitz2FlowStart",
+      "Unit": "",
+      "RegisterId": 96,
+      "Value": 1,
+      "MinValue": 0,
+      "MaxValue": 8,
+      "HelpText": "REG 96 - Blitzlampe udgang 2 (X2:36) hvilken føler er den første der tæller med til at give alarm\r\nHusk den første føler indgang hedder 0 (klemmme 1-2-3-4)\r\nHVIS det er klemme 81-82-83-84 skal 94=2\r\n\t  \r\nAntal af følere indstilles i #97\r\nHusk hvis #33=1 skal der være indgang på X2:31 for at give alarm \r\n\t  \r\nHvis #33=2 flytter X2:30 til føler0\r\nX2:31 flytter til føler1 osv.\t  \r\nRegister 2 skal være lig med antal følere\r\n\t  \r\n#42 kan der stilles en tid inden alsrmen starter efter start på indgangen "
+    },
+    {
+      "Name": "Blitz2FlowAntal",
+      "Unit": "",
+      "RegisterId": 97,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 8,
+      "HelpText": "REG 97 - Antal følerer der tæller med på blitz 2 (X2:36) "
+    },
+    {
+      "Name": "Blitz1Mode",
+      "Unit": "",
+      "RegisterId": 98,
+      "Value": 1,
+      "MinValue": 0,
+      "MaxValue": 10,
+      "HelpText": "REG 98 - Blitz1Mode X2:37\r\n\t  0=udgang på 0V ved alarm\r\n\t  1=Udgang på 24V ved alarm (defoult)\r\n\t  2=Udgangen blinker\r\n\t  \r\n\t  HUSK der skal jumper i udgangen ellers er den diodeudgang"
+    },
+    {
+      "Name": "Blitz2Mode",
+      "Unit": "",
+      "RegisterId": 99,
+      "Value": 1,
+      "MinValue": 0,
+      "MaxValue": 10,
+      "HelpText": "REG 99 - Blitz2Mode X2:36\r\n\t  0=udgang på 0V ved alarm\r\n\t  1=Udgang på 24V ved alarm (defoult)\r\n\t  2=Udgangen blinker\r\n\t  \r\n\t  HUSK der skal jumper i udgangen ellers er den diodeudgang\r\n\t  HVIS DER SKAL VÆRE TAVLS ALARM PÅ X2:36 skal #99=0"
+    },
+    {
+      "Name": "HighSpeedSetp",
+      "Unit": "",
+      "RegisterId": 100,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 100 - Bruges ikke"
+    },
+    {
+      "Name": "MAXdelay",
+      "Unit": "sec",
+      "RegisterId": 101,
+      "Value": 3600,
+      "MinValue": 0,
+      "MaxValue": 32768,
+      "HelpText": "REG 101 - MAXdelay\r\nHvor længe i sekunder går der får max på stinkskab går i normal\r\nf.eks\t  3600=1time\r\nHøjst muligt (32769)\t  \r\n\t  \r\n0 eller 1 -> ingen timeout.\r\n== lige tal -> alarm aktiveres ved MAX.\r\n== ulige tal -> alarm aktiveres ikke ved MAX.\r\nSå længe DIN_MAX er aktiverer, afsluttes max ikke.\r\n"
+    },
+    {
+      "Name": "Blitz3FlowStart",
+      "Unit": "",
+      "RegisterId": 102,
+      "Value": 1,
+      "MinValue": 0,
+      "MaxValue": 8,
+      "HelpText": "REG 102 Blitz3FlowStart\r\n\t  Blitzlampe udgang 3 (X2:37) hvilken føler er den første der tæller med til at give alarm\r\n\t  Husk den første føler indgang hedder 0 (klemmme 1-2-3-4)\r\n\t  HVIS det er klemme 91-92-93-94 skal 94=3\r\n\t  \r\n\t  Antal af følere indstilles i #103\r\n\t  Husk hvis #33=1 skal der være indgang på X2:32 for at give alarm \r\n\t  \r\n\t  Hvis #33=2 flytter X2:30 til føler0\r\n\tX2:31 flytter til føler1 osv.\t  \r\n\t  Register 2 skal være lig med antal følere\r\n\t  \r\n\t  #42 kan der stilles en tid inden alsrmen starter efter start på indgangen "
+    },
+    {
+      "Name": "Blitz3FlowAntal",
+      "Unit": "",
+      "RegisterId": 103,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 8,
+      "HelpText": "REG 103 - Blitz3FlowAntal\r\n\t  Antal følerer der tæller med på blitz 3 (X2:35)"
+    },
+    {
+      "Name": "Blitz4FlowStart",
+      "Unit": "",
+      "RegisterId": 104,
+      "Value": 1,
+      "MinValue": 0,
+      "MaxValue": 8,
+      "HelpText": "REG 104 - Blitz4FlowStart\r\n\t  Blitzlampe udgang 4 (X2:36) hvilken føler er den første der tæller med til at give alarm\r\n\t  Husk den første føler indgang hedder 0 (klemmme 1-2-3-4)\r\n\t  HVIS det er klemme 81-82-83-84 skal 94=2\r\n\t  \r\n\t  Antal af følere indstilles i #105\r\n\t  Husk hvis #33=1 skal der være indgang på X2:32 for at give alarm \r\n\t  \r\n\t  Hvis #33=2 flytter X2:30 til føler0\r\n\tX2:31 flytter til føler1 osv.\t  \r\n\t  Register 2 skal være lig med antal følere\r\n\t  \r\n\t  #42 kan der stilles en tid inden alsrmen starter efter start på indgangen"
+    },
+    {
+      "Name": "Blitz4FlowAntal",
+      "Unit": "",
+      "RegisterId": 105,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 8,
+      "HelpText": "REG 105 - Blitz4FlowAntal\r\n\t  Antal følerer der tæller med på blitz 4 (X2:34)"
+    },
+    {
+      "Name": "Blitz3Mode",
+      "Unit": "",
+      "RegisterId": 106,
+      "Value": 1,
+      "MinValue": 0,
+      "MaxValue": 10,
+      "HelpText": "REG 106 - Blitz3Mode X2:32\r\n\t  0=udgang på 0V ved alarm\r\n\t  1=Udgang på 24V ved alarm (defoult)\r\n\t  2=Udgangen blinker\r\n\t  \r\n\t  HUSK der skal jumper i udgangen ellers er den diodeudgang"
+    },
+    {
+      "Name": "Blitz4Mode",
+      "Unit": "",
+      "RegisterId": 107,
+      "Value": 1,
+      "MinValue": 0,
+      "MaxValue": 10,
+      "HelpText": "REG 107 - Blitz4Mode X2:34\r\n\t  0=udgang på 0V ved alarm\r\n\t  1=Udgang på 24V ved alarm (defoult)\r\n\t  2=Udgangen blinker\r\n\t  \r\n\t  HUSK der skal jumper i udgangen ellers er den diodeudgang"
+    },
+    {
+      "Name": "CtsMode",
+      "Unit": "",
+      "RegisterId": 108,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 108 - CTS mode\r\n\t  Bruges med register 32=3/4\r\n\t  CTS skal levere signal på X1:31\r\n\t  Når CTS signal på X1:31 kommer slipper alle udgange\r\n\t  I register #108 stilles til hvad der sker når cts ikke sender signal mere\r\n\t  0=udgangen forbliver slukket\r\n\t  1=Udgange tænder igen\r\n\t  2=Udgange husker havd den var før cts Signal"
+    },
+    {
+      "Name": "PS1timeout",
+      "Unit": "min",
+      "RegisterId": 109,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 109 - PS1timeout\r\n\t  Bruges med register #32=3/4 og #113=2\r\n\t  Tid i minutter hvor længe udgangen er tændt (forsinket frafald)\r\n\t  Indgang kl.X2:30 udgang X2:32"
+    },
+    {
+      "Name": "PS2timeout",
+      "Unit": "min",
+      "RegisterId": 110,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 110 - PS2timeout\r\n\t  Bruges med register #32=3/4 og #113=2\r\n\t  Tid i minutter hvor længe udgangen er tændt (forsinket frafald)\r\n\t  Indgang kl.X2:31 udgang X2:33"
+    },
+    {
+      "Name": "PS3timeout",
+      "Unit": "",
+      "RegisterId": 111,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 111 - PS3timeout\r\n\t  Tid i minutter hvor længe udgangen er tændt (forsinket frafald)"
+    },
+    {
+      "Name": "PS4timeout",
+      "Unit": "",
+      "RegisterId": 112,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 112 - PS4timeout\r\n\t  Tid i minutter hvor længe udgangen er tændt (forsinket frafald)"
+    },
+    {
+      "Name": "PSToggle",
+      "Unit": "",
+      "RegisterId": 113,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1,
+      "HelpText": "REG 113 - PSToggle\r\n\t  Indgange toggle til f.eks. P-sug (uden alarmpanel)\r\n\t  0=ingen toggle\r\n\t  1=Toggle med timer\r\n\t  2=Toggle med timer (kan ikke slukkes igen kun på tid\r\n\t  \r\n\t  Tid stilles i #109-#110-#111-#112"
+    },
+    {
+      "Name": "TavsAlarmAktiv",
+      "Unit": "",
+      "RegisterId": 114,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 10,
+      "HelpText": "REG 114 - TavsAlarmAktiv\r\n\t  Tavs alarm (Mute)\r\n\t  0=ingen tavs alarm\r\n\t  1=Tavs alarm X2:35 \r\n\t  2=Tavs alarm flytter til X2=34\r\n\t  3=Fra modbus #212 (husk at stinkskabe også skal st til 3)\r\n\t  4=Modbus flytter til #105\r\n\t  5=Modbus reg#212 alle udgange går på det som \r\n\t  register #181 står til\r\n\t  \r\n\t  HVIS stinkskab står til 114=5 slukker styringen ved tavsalarm\r\n\t  \r\n\t  6=Register trækker/slipper relæ (se ¤44 for C1-C2)\r\n\t  (BEMÆRK at tavsalarm bliver inveteret)\r\n\t  Fra. v4418\r\n\t  7=Register trækker/slipper relæ (se ¤44 for C1-C2)\r\n\t  (Tavs alarm bliver ikke inviteret)\r\n\t  "
+    },
+    {
+      "Name": "OffsetRampetid",
+      "Unit": "sec",
+      "RegisterId": 115,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "REG 115 - OffsetRampetid \r\n\t  Hastighed (rampetid) på offset \r\n\t  \r\n\t  BEMÆRK AF FRA VERSIN V4322 er #115 er opdelt således at\r\n\t\r\n\t\t#115 er den tid offset stiger med\r\n\t\t#219 er den tid offset falder med (fra. vesion4322)"
+    },
+    {
+      "Name": "RumsugScale",
+      "Unit": "m3/h",
+      "RegisterId": 116,
+      "Value": 2000,
+      "MinValue": 0,
+      "MaxValue": 65535,
+      "HelpText": "REG 116 - RumsugScale\r\n\t  Bruges ved øget luftskifte (KØLESIGNAL #67eller83>0)\r\n\t  Indtast værdien af forskellen mellem min & max i m3/h af rumudsugningen\r\n\t  "
+    },
+    {
+      "Name": "StartSerPanel",
+      "Unit": "",
+      "RegisterId": 117,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Bruges i tidligere versioner af alarmpaneler hvor følerne er monteret i LV937\r\n0=Føler 1 (kl.1-4) \r\n1=Føler 2 (kl.71-74)\r\n2=Fæler 3 (kl.81-84)\r\nOSV.\r\n\r\nDVS. At hvs der står #117=1 vil det panel som har adresse 26 tage data fra føler 2 \r\nog panel adr.27 vil tage føler 3 osv"
+    },
+    {
+      "Name": "AntalSerPanel",
+      "Unit": "",
+      "RegisterId": 118,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Antal af serielle alarmpaneler incl. EnergiPanel\r\n1. panel skal have adresse 26 og energipanelet skal have højeste adresse.\r\nBEMÆRK at hvis der er serielle on/off motorer skal de have de første adresser fra 26 - Se register 188\r\n\t  \r\nHUSK: ENERGIMODE KAN KUN AKTVERES HVIS 118 min står til minimum 1"
+    },
+    {
+      "Name": "EnergiPanel",
+      "Unit": "",
+      "RegisterId": 119,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Antal energipaneler - HUSK højste adresse (se evt. #118)"
+    },
+    {
+      "Name": "EnergiModeDelay",
+      "Unit": "min",
+      "RegisterId": 120,
+      "Value": 180,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Tid inden rum går i energimode fra seneste pir registering\r\nHvis der er et energipanel styres tiden derfra i kode #7 på energipanelet\r\n\t  \r\nHUSK: ENERGIMODE KAN KUN AKTVERES HVIS #118 min står til min 1\r\n\t  "
+    },
+    {
+      "Name": "StinkskabAndel",
+      "Unit": "",
+      "RegisterId": 121,
+      "Value": 1000,
+      "MinValue": 0,
+      "MaxValue": 10240,
+      "HelpText": "Energipanel \r\nTil beregning af størrelses foreskel på Stinkskabe og OffsetA1 \r\n\t  \r\nBEMÆRK DENNE KODE ER UDE AF DRIFT VED ØGET LUFTSKIFTE (KØLESIGNAL) #67>0 eller #83>0\r\n\t  \r\n\t  Eksempel:\r\n1 punktsug (PS): 200 m3 (PS_m3)\r\n1 stinkskab (SSK): 1200 m3 (SSK_m3)\r\nReg. 121 og 122: 1000 (default)\r\nStinkskab (alene) 100% åbent: energipanel viser 102 % (SSK_%)\r\nPunksug (alene) aktiveret: energipanel viser 4 % (PS_%)\r\n\t\r\n1. Udregning af værdi for reg. 121:\r\n( 1000 * SSK_m3 * PS_% ) / ( PS_m3 * SSK_% ) = (1000 * 1200 * 4) / (200 * 102) = 235.\r\nMed stinkskab åbent og punktsug aktiveret (reg. 121 = 235) viser energipanel 28 % (aktuel_visning)\r\n\r\nEfterfølgende justeres i #122 således at der kommer 100% på enegipanelet\r\n\r\nDer er et regenark under teknikker/div.instruktioner/LV937/Enegrgipanel 121&122 som kan hjælpe\r\n\t  "
+    },
+    {
+      "Name": "EnergipanelMax",
+      "Unit": "",
+      "RegisterId": 122,
+      "Value": 1000,
+      "MinValue": 0,
+      "MaxValue": 10240,
+      "HelpText": "Til at få energipanelet til at vise 100%\r\n\t  \r\n\tEksenmpel\r\nMed stinkskab åbent og punktsug aktiveret (reg. 121 = 235) viser energipanel 28 % (aktuel_visning)\r\nEnergipanel ønsket visning: 100 % (ønsket_visning)\r\n2. Udregning af værdi for reg. 122:\r\n( Energipanel_aktuel_visning / Energipanel_ønsket_visning ) * 1000 = (28 / 100) * 1000 = 280.\r\n\t  "
+    },
+    {
+      "Name": "MBA3Scale",
+      "Unit": "m3/h",
+      "RegisterId": 123,
+      "Value": 1000,
+      "MinValue": 0,
+      "MaxValue": 32767,
+      "HelpText": "Den værdi som skal vises på MODBUS #206 for MAX Luftmængde i m3/h (indblæsning)\r\n\r\nBeregnet luftmængde. \r\n\t  \r\nVed brug af serielle spjæld (LV949_4) kan den måle luftmængden i stedet\r\n\t  \r\nBEMÆRK AT VED ØGET LUFTSKIFTE (KØLESIGNAL) #67>0 eller #83>0 er det incl. offset fra P-sug/LAF.\r\n\t\t\r\nHvis det er uden øget luftskifte (kølesingal) skal offset ikke til tillægges\r\n\t\t\r\nSTØRRELSEN I OFFSET KOMMER FRA #186\r\n\t  "
+    },
+    {
+      "Name": "MBA4Scale",
+      "Unit": "m3/h",
+      "RegisterId": 124,
+      "Value": 1000,
+      "MinValue": 0,
+      "MaxValue": 32767,
+      "HelpText": "Den værdi som skal vises på MODBUS #210 for MAX Luftmængde i m3/h (udsugning)\r\n(ER MEGET SVÆRT AT FÅ TIL AT VIRKE)\r\nBeregnet luftmængde. Ved brug af serielle spjæld (LV949_4) kan den måle luftmængden i stedet"
+    },
+    {
+      "Name": "Rum1TrykSetp",
+      "Unit": "0,1Pa",
+      "RegisterId": 125,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "# 125 Valg af setpunkt til trykregulering \r\n\r\n0= Setpunktet kommer fra trykvisningspanel Analogt på kl. 14\r\n-1=Setpunktet kommer fra trykvisningspanel Analogt på kl. 14 med minus fortegn\r\n\r\n> 0 = setpunktet f.eks. 150=15 Pa\r\n< -1= setpunkt f.eks -150= -15Pa\r\n\r\n10000 + setpunkt kan det ændres fra MODBUS register 204  f.eks 10150 vil den starte med 15Pa indtil MODbus ændre det (FRA VER 4320)\r\n-10000 - setpunkt kan det ændres fra MODBUS register 204  f.eks -10150 vil den starte med -15Pa indtil MODbus ændre det (FRA VER 4320)\r\nDer skal komme et signal fra modbus hvert 5. Minut ellers går den tilbage til defoult som er det man taster ind +/-10000\r\n\r\nfra v.4412 kan der sendes et nyt setpunkt fra MODBUS #204 uden det opdateres. Der skal ligger 20000 oven i setpunket \r\neksempel. udgangspunkt 20Pa skal skal der stå 20200 kan også være negativt med -20Pa skal skal der stå -20200\r\n\r\n#29 skal være lig med 1,2,3,4 (4 er fra 4326)\r\n#126 skal st til 10 ved sereielle systemer ellers bruges Ain til setpunkt og tryk\r\nSe forklaring på 3126 ved program fra V4512\r\n\r\n#127 Scalering af analog indgang med setpunkt kl. 14\r\n#128 Scalering af analog indgang med tryk kl. 13\r\n#129 Kan forskyde setpunktet og tryk (f.eks når man regulere efter nul)\r\n\r\n#147 Antale serielle trykvisnings paneler fra adresse 80\r\n"
+    },
+    {
+      "Name": "Serielt trykvisning (Rum1LuftSetp) ",
+      "Unit": "",
+      "RegisterId": 126,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "# 126 Serielt trykvisning - \r\n\r\nFortegn Modbus reg. 203 og 205 ved at skriv -1 ved analogtrykvisning\r\n\r\nFra version 4500 - Serielt trykvisning setpunkt = 10\r\n\r\nFra vesion 4512 - Serielt trykvisning setpunkt\r\n\r\nHvis programversionen på trykspjældet er max 3.29 skal der stå 10, og der vil kun komme hele tal på modbus #202\r\n\r\nHvis programversionen på trykspældet er mindst 3.30 skal der stå 100, og der vil kunne vises komme tal på modbus #202\r\n\r\n\r\n#29 skal være lig med 1,2,3, (4 fra ver. 2324)\r\n#125 Valg af setpunktindgang\r\n#126 skal st til 10 ved sereielle systemer ellers bruges Ain til setpunkt og tryk\r\n#127 Scalering af analog indgang med setpunkt kl. 14\r\n#128 Scalering af analog indgang med tryk kl. 13\r\n#129 Kan forskyde setpunktet og tryk (f.eks når man regulere efter nul)\r\n\r\n#147 Antale serielle trykvisnings paneler fra adresse 80\r\n\r\n"
+    },
+    {
+      "Name": "Rum2TrykSetp",
+      "Unit": "",
+      "RegisterId": 127,
+      "Value": 1000,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Scalering af analog indgang med setpunkt kl. 14\r\n\r\n10V = 1000\r\n\r\n#29 skal være lig med 1,2,3,(4) Fra ver 2324\r\n#125 Valg af setpunktindgang\r\n#126 Setpunktet kan komme fra seriellt trykvisning\r\n#127 Scalering af analog indgang med setpunkt kl. 14\r\n#128 Scalering af analog indgang med tryk kl. 13\r\n#129 Kan forskyde setpunktet og tryk (f.eks når man regulere efter nul)\r\n\r\n#147 Antal serielle trykvisnings paneler fra adresse 80\r\n\r\n"
+    },
+    {
+      "Name": "Rum2LuftSetp",
+      "Unit": "",
+      "RegisterId": 128,
+      "Value": 1000,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Scalering af analog indgang med tryk kl. 13\r\n\r\n10V = 1000\r\n#29 skal være lig med 1,2,3,(4) Fra ver 2324\r\n#125 Valg af setpunktindgang\r\n#126 Setpunktet kan komme fra seriellt trykvisning\r\n#127 Scalering af analog indgang med setpunkt kl. 14\r\n#129 Kan forskyde setpunktet og tryk (f.eks når man regulere efter nul)\r\n\r\n#147 Antale serielle trykvisnings paneler fra adresse 80\r\n"
+    },
+    {
+      "Name": "TrykFunk",
+      "Unit": "Pa",
+      "RegisterId": 129,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Trykvisning forskydning (regulering efter f.eks 0Pa)\r\n\r\n0=ikke aktivt\r\ntal som fratrækkes visnng på modbus og rumpanel \r\nF.eks. hvis 0 er forskydt til -10Pa skal 129=100 så vil den fratrække 10Pa på modbus på setpunkt MB204 og tryk MB202\r\n\r\n#29 skal være lig med 1,2,3,(4 fra ver 2023)\r\n#125 Valg af setpunktindgang\r\n#126 Setpunktet kan komme fra seriellt trykvisning\r\n#127 Scalering af analog indgang med setpunkt kl. 14\r\n#128 Scalering af analog indgang med tryk kl. 13\r\n\r\n#147 Antale serielle trykvisnings paneler fra adresse 80\r\n\r\n"
+    },
+    {
+      "Name": "Ver1020SerPanel",
+      "Unit": "",
+      "RegisterId": 130,
+      "Value": 1,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Bruges med gamle paneler"
+    },
+    {
+      "Name": "OffsetScalePir",
+      "Unit": "0,1%",
+      "RegisterId": 131,
+      "Value": 1000,
+      "MinValue": -10000,
+      "MaxValue": 10000,
+      "HelpText": "Størrelsen på offset på rumpir (X2:35)\r\nBemærk at offsetet for PIR kan fjernes i binær kode for OFFSET\r\nA1=77, A2=78, A3=79, A4=80\r\nDen binær værdi af rumpir er 8192\r\n\t  "
+    },
+    {
+      "Name": "ModbusBaudrate",
+      "Unit": "",
+      "RegisterId": 132,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Opsætning af COM2/MODBUS\r\n\t\teven(lige) partity, 1 stopbit\r\n\t\t0=9600\r\n\t\t1=19200\r\n\t\t2=38400\r\n\t\t3=57600\r\n\t\t\r\n\t\tODD (Ulige) Partity, 1 stopbil\r\n\t\t10=9600\r\n\t\t11=19200\r\n\t\t12=38400\r\n\t\t13=57600\r\n\t\t\r\n\t\tNone (ingen) Partity, 2 stopbil\r\n\t\t100=9600\r\n\t\t101=19200\r\n\t\t102=38400\r\n\t\t103=57600\r\n\t\t\r\n\t\tNone (ingen) Partity, 1 stopbil\r\n\t\t1000=9600\r\n\t\t1001=19200\r\n\t\t1002=38400\r\n\t\t1003=57600\r\n\t\t\r\n\t  "
+    },
+    {
+      "Name": "MBA3Offset",
+      "Unit": "",
+      "RegisterId": 133,
+      "Value": 200,
+      "MinValue": 0,
+      "MaxValue": 32767,
+      "HelpText": "Den værdi som skal vises på MODBUS #206 for MIN Luftmængde i m3/h (indblæsning)\r\nBeregnet luftmængde. \r\n\t  \r\nVed brug af serielle spjæld (LV949_4) kan den måle luftmængden i stedet\r\n\t  \r\nBEMÆRK AT VED ØGET LUFTSKIFTE (KØLESIGNAL) #67>0 eller #83>0 er det incl. offset fra P-sug/LAF.\r\n\t\t\r\nHvis det er uden øget luftskifte (kølesingal) skal offset ikke til tillægges\r\n\t\t\r\nSTØRRELSEN I OFFSET KOMMER FRA #186"
+    },
+    {
+      "Name": "MBA4Offset",
+      "Unit": "",
+      "RegisterId": 134,
+      "Value": 200,
+      "MinValue": 0,
+      "MaxValue": 32767,
+      "HelpText": "Beregnet udsuget luftmængde er meget svær og bruge\r\n\t  Ved brug af serielle spjæld (LV949_4) kan den måle luftmængden i stedet"
+    },
+    {
+      "Name": "Dspl955Name_1",
+      "Unit": "",
+      "RegisterId": 135,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Bruges til rumpanel(Skejbysygehus og gasalarmer) \r\n\t  \r\n\t  Bruges også til info om stinkskabe og global drift på modbus.\r\n\t\t\r\n1=Stinkskab (HUSK VED SERIELLE StinkskabSPJÆLD SKAL DEN STÅ TIL 1)\r\n2=P-SUG (med blitz ikke P-SUGSpanel)\r\n3=Kemiskab (blitz)\r\n4=Laf\r\n5=tryk\r\n6=ATS med BLITZ\r\n7=Brandspjæld\r\n8=Serrielle P-SUG (LV952)\r\n9=gasalarm\r\n10=Spring over\r\n\r\n\t  "
+    },
+    {
+      "Name": "Dspl955Name_2",
+      "Unit": "",
+      "RegisterId": 136,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Bruges til rumpanel(Skejbysygehus og gasalarmer) Bruges også til info om stinkskabe og global drift på modbus.\r\n\t\t1=Stinkskab\r\n\t\t2=P-SUG (med blitz ikke P-SUGSpanel)\r\n\t\t3=Kemiskab (blitz)\r\n\t\t4=Laf\r\n\t\t5=tryk\r\n\t\t6=ATS med BLITZ\r\n\t\t7=Brandspjæld\r\n\t\t8=Serrielle P-SUG (LV952)\r\n\t\t9=gasalarm\r\n\t\t10=Spring over"
+    },
+    {
+      "Name": "Dspl955Name_3",
+      "Unit": "",
+      "RegisterId": 137,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Bruges til rumpanel(Skejbysygehus og gasalarmer) Bruges også til info om stinkskabe og global drift på modbus.\r\n\t\t1=Stinkskab\r\n\t\t2=P-SUG (med blitz ikke P-SUGSpanel)\r\n\t\t3=Kemiskab (blitz)\r\n\t\t4=Laf\r\n\t\t5=tryk\r\n\t\t6=ATS med BLITZ\r\n\t\t7=Brandspjæld\r\n\t\t8=Serrielle P-SUG (LV952)\r\n\t\t9=gasalarm\r\n\t\t10=Spring over"
+    },
+    {
+      "Name": "Dspl955Name_4",
+      "Unit": "",
+      "RegisterId": 138,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Bruges til rumpanel(Skejbysygehus og gasalarmer) Bruges også til info om stinkskabe og global drift på modbus.\r\n\t\t1=Stinkskab\r\n\t\t2=P-SUG (med blitz ikke P-SUGSpanel)\r\n\t\t3=Kemiskab (blitz)\r\n\t\t4=Laf\r\n\t\t5=tryk\r\n\t\t6=ATS med BLITZ\r\n\t\t7=Brandspjæld\r\n\t\t8=Serrielle P-SUG (LV952)\r\n\t\t9=gasalarm\r\n\t\t10=Spring over"
+    },
+    {
+      "Name": "Dspl955Name_5",
+      "Unit": "",
+      "RegisterId": 139,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Bruges til rumpanel(Skejbysygehus og gasalarmer) Bruges også til info om stinkskabe og global drift på modbus.\r\n\t\t1=Stinkskab\r\n\t\t2=P-SUG (med blitz ikke P-SUGSpanel)\r\n\t\t3=Kemiskab (blitz)\r\n\t\t4=Laf\r\n\t\t5=tryk\r\n\t\t6=ATS med BLITZ\r\n\t\t7=Brandspjæld\r\n\t\t8=Serrielle P-SUG (LV952)\r\n\t\t9=gasalarm\r\n\t\t10=Spring over"
+    },
+    {
+      "Name": "Dspl955Name_6",
+      "Unit": "",
+      "RegisterId": 140,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Bruges til rumpanel(Skejbysygehus og gasalarmer) Bruges også til info om stinkskabe og global drift på modbus.\r\n\t\t1=Stinkskab\r\n\t\t2=P-SUG (med blitz ikke P-SUGSpanel)\r\n\t\t3=Kemiskab (blitz)\r\n\t\t4=Laf\r\n\t\t5=tryk\r\n\t\t6=ATS med BLITZ\r\n\t\t7=Brandspjæld\r\n\t\t8=Serrielle P-SUG (LV952)\r\n\t\t9=gasalarm\r\n\t\t10=Spring over"
+    },
+    {
+      "Name": "Dspl955Name_7",
+      "Unit": "",
+      "RegisterId": 141,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Bruges til rumpanel(Skejbysygehus og gasalarmer) Bruges også til info om stinkskabe og global drift på modbus.\r\n\t\t1=Stinkskab\r\n\t\t2=P-SUG (med blitz ikke P-SUGSpanel)\r\n\t\t3=Kemiskab (blitz)\r\n\t\t4=Laf\r\n\t\t5=tryk\r\n\t\t6=ATS med BLITZ\r\n\t\t7=Brandspjæld\r\n\t\t8=Serrielle P-SUG (LV952)\r\n\t\t9=gasalarm\r\n\t\t10=Spring over"
+    },
+    {
+      "Name": "Dspl955Name_8",
+      "Unit": "",
+      "RegisterId": 142,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Bruges til rumpanel(Skejbysygehus og gasalarmer) Bruges også til info om stinkskabe og global drift på modbus.\r\n\t\t1=Stinkskab\r\n\t\t2=P-SUG (med blitz ikke P-SUGSpanel)\r\n\t\t3=Kemiskab (blitz)\r\n\t\t4=Laf\r\n\t\t5=tryk\r\n\t\t6=ATS med BLITZ\r\n\t\t7=Brandspjæld\r\n\t\t8=Serrielle P-SUG (LV952)\r\n\t\t9=gasalarm\r\n\t\t10=Spring over"
+    },
+    {
+      "Name": "AntalSerStyring",
+      "Unit": "",
+      "RegisterId": 143,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 10,
+      "HelpText": "Reg 143 Antal styringer som sumboksen skal spørge på bussen\r\n\t  HUSK Sumboksen skal have den højeste adresse\r\n\t  Hvis sumboksen har internefølere som skal give fejl på modbus/relæ skal den også spørge sig selv"
+    },
+    {
+      "Name": "AntalSerTrykStyring",
+      "Unit": "",
+      "RegisterId": 144,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 10,
+      "HelpText": "Bruges ikke"
+    },
+    {
+      "Name": "RS485AdrMB",
+      "Unit": "",
+      "RegisterId": 145,
+      "Value": 1,
+      "MinValue": 0,
+      "MaxValue": 128,
+      "HelpText": "Reg 145 - Adresse RS484 på COM2 (MODBUS)\r\n\t  HUSK VED Backnet =1\r\n\t  Ved brug af serrielt stinkskabsspjæld=0"
+    },
+    {
+      "Name": "Hvilke værdier vises på COM2 (modbus / Backnet / stinkskabspjæld ",
+      "Unit": "",
+      "RegisterId": 146,
+      "Value": -1,
+      "MinValue": 0,
+      "MaxValue": 65335,
+      "HelpText": " Reg 146 - Fra (v. 4304) hvilke værdiger visses på MODBUS/Backnet\r\n\tBeregnes Binært\r\n\tA1_Værdier \t=1\r\n\tA2_Værdier\t=2\r\n\tA4_Værdier \t=4\r\n\tTS_Værdier\t=8\r\n\tPS_Værdier\t=16\r\n\tA3_Værdier \t=32\r\n\tSSK værdier\t=64\r\n\tBacknet Rumværdier= 128\r\n\t\r\n\tHVIS DET ER STINKSKAB SKAL DEN STÅ til 0\r\n\tDefault værdi er -1"
+    },
+    {
+      "Name": "AntalSerTrykVisning",
+      "Unit": "",
+      "RegisterId": 147,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 10,
+      "HelpText": "Antal trykvisningpaneler på bussen\r\n\t  Kan også bruges selv om der analogepanel (kræver LV952C)\r\n\t  Muliggør at der skrives DOOR i pannelet når en dør åbnes"
+    },
+    {
+      "Name": "AntalSeralarmpanel",
+      "Unit": "",
+      "RegisterId": 148,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1,
+      "HelpText": "sereielt panel brugt på skejbysygehus og til gasalarm \r\n\t\t1=0n"
+    },
+    {
+      "Name": "MBA3OffsetMin",
+      "Unit": "",
+      "RegisterId": 149,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Styring af luftskifte i A3 via Modbus i trykregrede rum i min \r\n\t  Regulering af A3 via MODBUS#114\r\n\t  kan stilles 0-100%\r\n\t  Regulere kun A3\r\n\t  \r\n\t  F.eks. \r\n\t  A3 min=1,0V\r\n\t  MODBUS#114=10\r\n\t  A3 udgang 1,0V-0,1=0,9V\r\n\t  "
+    },
+    {
+      "Name": "MBA3OffsetMax",
+      "Unit": "",
+      "RegisterId": 150,
+      "Value": 1000,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Styring af luftskifte i A3 via Modbus i trykregrede rum i max \r\n\t  Regulering af A3 via MODBUS#114\r\n\t  kan stilles 0-100%\r\n\t  Regulere kun A3\r\n\t  \r\n\t  F.eks. \r\n\t  A3 max=5,0V\r\n\t  MODBUS#114=10\r\n\t  A3 udgang 5,0V-0,5=4,5V"
+    },
+    {
+      "Name": "RumPirInverteret",
+      "Unit": "",
+      "RegisterId": 151,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 10,
+      "HelpText": "RUM PIR INVERTERING\r\nInvertering af fysiskPIR på X2:35 er på indgangen\r\nInvartering af MODBUS PIR er på funktionen - den opdateres altid med (1) MB303 når der er en person tilstede\r\n\r\n0=Rum pir X2:35 indgang ikke inverteret (NC) og MODBUS PIR funktion ikke inverteret (DVS at når MB ikke opdateres med 1 vil den ikke gå i energimode)\r\n\r\n1=Rum pir X2:35 indgang inverteret (NO) og MODBUS PIR funktion ikke inverteret   (DVS at når MB ikke opdateres med 1 vil den ikke gå i energimode)\r\n\r\n2=Rum pir X2:35 indgang ikke inverteret (NC) og MODBUS PIR funktion  inverteret (DVS at når MB ikke opdateres med 1 vil den gå i energimode)\r\n\r\n3=Rum pir X2:35 indgang inverteret (NO) og MODBUS PIR funktion  inverteret (DVS at når MB ikke opdateres med 1 vil den gå i energimode)\r\n\r\nPIR PÅ MODBUS OPDATERS PÅ MB303\r\nFysisk PIR KAN LÆSES PÅ MB311\r\nENERGIDRIFT KAN LÆSES PÅ MB306\r\nDER ER EN MULTIFUNKTION PÅ MB313\r\n\r\nHUSK: ENERGIMODE KAN KUN AKTVERES HVIS #118 min står til mindst 1\r\n\r\n#170 hvor tit skal modbuspir opdateres\r\nVed funktion 151=0eller1 ved fysiskpir skal #170>0 \r\n"
+    },
+    {
+      "Name": "MaxLugeflytReg",
+      "Unit": "",
+      "RegisterId": 152,
+      "Value": 250,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Hvor meget AnalogIndgang skal flyttes før styringen går ud af enegimode\r\n\t  HUSK VED KØLESIGNAL 67eller83>0 skal den ændes til 1050"
+    },
+    {
+      "Name": "LugeFlytSpring",
+      "Unit": "",
+      "RegisterId": 153,
+      "Value": 250,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Udgået"
+    },
+    {
+      "Name": "PsugOffsetScale1",
+      "Unit": "",
+      "RegisterId": 154,
+      "Value": 1000,
+      "MinValue": -10000,
+      "MaxValue": 10000,
+      "HelpText": "Størrelsen på sereielle offset 1 (Adr. 26)\r\n\r\n0-1000 kan være negativt \r\n\r\n#3 = størrelse på offeset A3\r\n#47 = størrelse på offeset A1\r\n#48 = størrelse på offeset A2\r\n#49 = størrelse på offeset A4\r\n#162-#163-#164-#165. Binærværdier for A1-A4\r\n\r\n"
+    },
+    {
+      "Name": "PsugOffsetScale2",
+      "Unit": "",
+      "RegisterId": 155,
+      "Value": 1000,
+      "MinValue": -10000,
+      "MaxValue": 10000,
+      "HelpText": "Størrelsen på sereielle offset 2 (Adr. 27)\r\n\r\n0-1000 kan være negativt \r\n\r\n#3 = størrelse på offeset A3\r\n#47 = størrelse på offeset A1\r\n#48 = størrelse på offeset A2\r\n#49 = størrelse på offeset A4\r\n#162-#163-#164-#165. Binærværdier for A1-A4"
+    },
+    {
+      "Name": "PsugOffsetScale3",
+      "Unit": "",
+      "RegisterId": 156,
+      "Value": 1000,
+      "MinValue": -10000,
+      "MaxValue": 10000,
+      "HelpText": "Størrelsen på sereielle offset 3 (Adr. 28)\r\n\r\n0-1000 kan være negativt \r\n\r\n#3 = størrelse på offeset A3\r\n#47 = størrelse på offeset A1\r\n#48 = størrelse på offeset A2\r\n#49 = størrelse på offeset A4\r\n#162-#163-#164-#165. Binærværdier for A1-A4"
+    },
+    {
+      "Name": "PsugOffsetScale4",
+      "Unit": "",
+      "RegisterId": 157,
+      "Value": 1000,
+      "MinValue": -10000,
+      "MaxValue": 10000,
+      "HelpText": "Størrelsen på sereielle offset 4 (Adr. 29)\r\n\r\n0-1000 kan være negativt \r\n\r\n#3 = størrelse på offeset A3\r\n#47 = størrelse på offeset A1\r\n#48 = størrelse på offeset A2\r\n#49 = størrelse på offeset A4\r\n#162-#163-#164-#165. Binærværdier for A1-A4"
+    },
+    {
+      "Name": "PsugOffsetScale5",
+      "Unit": "",
+      "RegisterId": 158,
+      "Value": 1000,
+      "MinValue": -10000,
+      "MaxValue": 10000,
+      "HelpText": "Størrelsen på sereielle offset 5 (Adr. 30)\r\n\r\n0-1000 kan være negativt \r\n\r\n#3 = størrelse på offeset A3\r\n#47 = størrelse på offeset A1\r\n#48 = størrelse på offeset A2\r\n#49 = størrelse på offeset A4\r\n#162-#163-#164-#165. Binærværdier for A1-A4"
+    },
+    {
+      "Name": "PsugOffsetScale6",
+      "Unit": "",
+      "RegisterId": 159,
+      "Value": 1000,
+      "MinValue": -10000,
+      "MaxValue": 10000,
+      "HelpText": "Størrelsen på sereielle offset 6 (Adr. 31)\r\n\r\n0-1000 kan være negativt \r\n\r\n#3 = størrelse på offeset A3\r\n#47 = størrelse på offeset A1\r\n#48 = størrelse på offeset A2\r\n#49 = størrelse på offeset A4\r\n#162-#163-#164-#165. Binærværdier for A1-A4"
+    },
+    {
+      "Name": "PsugOffsetScale7",
+      "Unit": "",
+      "RegisterId": 160,
+      "Value": 1000,
+      "MinValue": -10000,
+      "MaxValue": 10000,
+      "HelpText": "Størrelsen på sereielle offset 7 (Adr. 32)\r\n\r\n0-1000 kan være negativt \r\n\r\n#3 = størrelse på offeset A3\r\n#47 = størrelse på offeset A1\r\n#48 = størrelse på offeset A2\r\n#49 = størrelse på offeset A4\r\n#162-#163-#164-#165. Binærværdier for A1-A4"
+    },
+    {
+      "Name": "PsugOffsetScale8",
+      "Unit": "",
+      "RegisterId": 161,
+      "Value": 1000,
+      "MinValue": -10000,
+      "MaxValue": 10000,
+      "HelpText": "Størrelsen på sereielle offset 8 (Adr. 32-78)\r\n\r\n0-1000 kan være negativt \r\n\r\nBEMÆRK at efterfølgende adresser vil have samme størrelse som denn\r\n\r\n#3 = størrelse på offeset A3\r\n#47 = størrelse på offeset A1\r\n#48 = størrelse på offeset A2\r\n#49 = størrelse på offeset A4\r\n#162-#163-#164-#165. Binærværdier for A1-A4"
+    },
+    {
+      "Name": "PsugOffsetA1Enable",
+      "Unit": "",
+      "RegisterId": 162,
+      "Value": 32767,
+      "MinValue": 0,
+      "MaxValue": 32767,
+      "HelpText": "BINÆR OFFSET fra sereielle offset (P-SUGs paneler) til A1\r\nTil at beregne hvilke offset det skal være aktive på A1\r\nGÆLDER KUN FOR OFFSET PÅ RS485 BUS  - FOR DIGITALE INDGANG-SE REG77\r\nVærdierne skal ligges sammem for at de er med\r\nADR 26 = 1 Ofsset 1 (#154)\r\nADR 27 = 2 Ofsset 2 (#155)\r\nADR 28 = 4 Ofsset 3 (#156)\r\nADR 29 = 8 Ofsset 4 (#157)\r\nADR 30 = 16 Ofsset 5 (#158)\r\nADR 31 = 32 Ofsset 6 (#159)\r\nADR 32 = 64 Ofsset 7 (#160)\r\nADR 33 = 128 Ofsset 8 (#161)\r\nADR 34 = 256\r\nADR 35 = 512\r\nADR 36 = 1024\r\nADR 37 = 2048\r\nADR 38 = 4096\r\nADR 39 = 8192   \r\n\r\n32767 defoult værdi\r\n\r\n#47 Størrelsen på offset A1\r\n#154 - 161 Offsetscale sereielle\r\n\r\n"
+    },
+    {
+      "Name": "PsugOffsetA2Enable",
+      "Unit": "",
+      "RegisterId": 163,
+      "Value": 32767,
+      "MinValue": 0,
+      "MaxValue": 32767,
+      "HelpText": "BINÆR OFFSET fra sereielle offset (P-SUGs paneler) til A2\r\nTil at beregne hvilke offset det skal være aktive på A2\r\nGÆLDER KUN FOR OFFSET PÅ RS485 BUS  - FOR DIGITALE INDGANG-SE REG78\r\nVærdierne skal ligges sammem for at de er med\r\nADR 26 = 1 Ofsset 1 (#154)\r\nADR 27 = 2 Ofsset 2 (#155)\r\nADR 28 = 4 Ofsset 3 (#156)\r\nADR 29 = 8 Ofsset 4 (#157)\r\nADR 30 = 16 Ofsset 5 (#158)\r\nADR 31 = 32 Ofsset 6 (#159)\r\nADR 32 = 64 Ofsset 7 (#160)\r\nADR 33 = 128 Ofsset 8 (#161)\r\nADR 34 = 256\r\nADR 35 = 512\r\nADR 36 = 1024\r\nADR 37 = 2048\r\nADR 38 = 4096\r\nADR 39 = 8192   \r\n\r\n32767 defoult værdi\r\n\r\n#48 Størrelsen på offset A2\r\n#154 - 161 Offsetscale sereielle"
+    },
+    {
+      "Name": "PsugOffsetA3Enable",
+      "Unit": "",
+      "RegisterId": 164,
+      "Value": 32767,
+      "MinValue": 0,
+      "MaxValue": 32767,
+      "HelpText": "BINÆR OFFSET fra sereielle offset (P-SUGs paneler) til A3\r\n\t  Til at beregne hvilke offset det skal være aktive på A3\r\nGÆLDER KUN FOR OFFSET PÅ RS485 BUS - FOR DIGITALE INDGANG-SE REG79\r\nVærdierne skal ligges sammem for at de er med\r\nADR 26 = 1 Ofsset 1 (#154)\r\nADR 27 = 2 Ofsset 2 (#155)\r\nADR 28 = 4 Ofsset 3 (#156)\r\nADR 29 = 8 Ofsset 4 (#157)\r\nADR 30 = 16 Ofsset 5 (#158)\r\nADR 31 = 32 Ofsset 6 (#159)\r\nADR 32 = 64 Ofsset 7 (#160)\r\nADR 33 = 128 Ofsset 8 (#161)\r\nADR 34 = 256\r\nADR 35 = 512\r\nADR 36 = 1024\r\nADR 37 = 2048\r\nADR 38 = 4096\r\nADR 39 = 8192   \r\n\r\n32767 defoult værdi\r\n\r\n#3 Størrelsen på offset A3\r\n#154 - 161 Offsetscale sereielle"
+    },
+    {
+      "Name": "PsugOffsetA4Enable",
+      "Unit": "",
+      "RegisterId": 165,
+      "Value": 32767,
+      "MinValue": 0,
+      "MaxValue": 32767,
+      "HelpText": "BINÆR OFFSET fra sereielle offset (P-SUGs paneler) til A4\r\nTil at beregne hvilke offset det skal være aktive på A4\r\nGÆLDER KUN FOR OFFSET PÅ RS485 BUS - FOR DIGITALE INDGANG-SE REG80\r\nVærdierne skal ligges sammem for at de er med\r\nADR 26 = 1 Ofsset 1 (#154)\r\nADR 27 = 2 Ofsset 2 (#155)\r\nADR 28 = 4 Ofsset 3 (#156)\r\nADR 29 = 8 Ofsset 4 (#157)\r\nADR 30 = 16 Ofsset 5 (#158)\r\nADR 31 = 32 Ofsset 6 (#159)\r\nADR 32 = 64 Ofsset 7 (#160)\r\nADR 33 = 128 Ofsset 8 (#161)\r\nADR 34 = 256\r\nADR 35 = 512\r\nADR 36 = 1024\r\nADR 37 = 2048\r\nADR 38 = 4096\r\nADR 39 = 8192   \r\n\r\n32767 defoult værdi\r\n\r\n#4 Størrelsen på offset A4\r\n#154 - 161 Offsetscale sereielle"
+    },
+    {
+      "Name": "StinkSkabScale",
+      "Unit": "m3/h",
+      "RegisterId": 166,
+      "Value": 1000,
+      "MinValue": 0,
+      "MaxValue": 65535,
+      "HelpText": "Bruges i forbindelse med øgetluftskifte funktion(kølesignal) 67 eller 83>0\r\n\t  \r\n\t  Værdien af m3/h fra max m3/h af stinkskabe fra trukket min m3/h\r\n\t  Eksemepel 2 stinkskabe 200-1200 m3/h indtast 2000\r\n\t  "
+    },
+    {
+      "Name": "IblScale",
+      "Unit": "m3/h",
+      "RegisterId": 167,
+      "Value": 2000,
+      "MinValue": 0,
+      "MaxValue": 65535,
+      "HelpText": "Bruges i forbindelse med øgetluftskifte funktion(kølesignal) 67 eller 83>0\r\n\t  \r\n\t  Værdien af m3/h fra max m3/h af indblæsningsluftmængde (incl offset) fra trukket min m3/h\r\n\t  Eksemepel indblæsning  200-2200 m3/h indtast 2000"
+    },
+    {
+      "Name": "LysSlukPuls",
+      "Unit": "ms",
+      "RegisterId": 168,
+      "Value": 500,
+      "MinValue": 0,
+      "MaxValue": 32767,
+      "HelpText": "Puls længde ved pir tid udløb"
+    },
+    {
+      "Name": "MMPause",
+      "Unit": "s",
+      "RegisterId": 169,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Tid hvorlænge komminkation på bussen er stoppet. \r\n\t  Indbygget i denne software"
+    },
+    {
+      "Name": "MBRumPirDelay",
+      "Unit": "s",
+      "RegisterId": 170,
+      "Value": 5,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Den der i sek. max må gennemel pulser fra modbus Pir\r\n\r\nDVS at styringen ikke går i energimode hvis MODBUS #303 ikke opdateres med et (1)\r\nSe også #151\r\n\t\t\r\n0=skal Modbus ikke pulse en værdi men blot sende et (1) en gang\r\n\t\t\r\nHUSK: ENERGIMODE KAN KUN AKTVERES HVIS #118 min står til mindst 1\r\n\r\nHVIS DER KUN ER HÅRDTFORTRÅDET PIR TIL X2:35 Skal 170>1\r\n\t\t"
+    },
+    {
+      "Name": "BacNet DeviceID første 2 ciffre 74XXXX",
+      "Unit": "",
+      "RegisterId": 171,
+      "Value": 74,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "BacNet DeviceID første 2 ciffre 74XXXX\r\n\t  Eftefølgende ciffre skrives i register #192\r\n\t  \r\n\t  Dette register har tideligere været benyttet til MODBUSrelæ - se register 44\r\n\t  \r\n\t  "
+    },
+    {
+      "Name": "A1MinOut",
+      "Unit": "",
+      "RegisterId": 172,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Den mindste værdi A1 kan komme ned på\r\n\t  F.eks. 100 så kan A1 ikke blive mindre en 1V"
+    },
+    {
+      "Name": "A2MinOut",
+      "Unit": "",
+      "RegisterId": 173,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Den mindste værdi A2 kan komme ned på\r\n\t  F.eks. 100 så kan A1 ikke blive mindre en 1V"
+    },
+    {
+      "Name": "RumsugSignal",
+      "Unit": "",
+      "RegisterId": 174,
+      "Value": 1000,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Bruges med øgetluftskifte(kølesignal) HVIS 67el83=13\r\n\t  Værdien af et fast siganl til beregning og test af kølesignal\r\n\t  #175 kan fratrække når der er rumpir drift\r\n\t  \r\n\t  "
+    },
+    {
+      "Name": "RumsugOffset",
+      "Unit": "",
+      "RegisterId": 175,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Bruges med øgetluftskifte(kølesignal) HVIS 67el83=13\r\n\t  \r\n\t  værdien af #175 kan fratrække værdien af #174 når der er rumpir drift"
+    },
+    {
+      "Name": "LugePosDrift",
+      "Unit": "",
+      "RegisterId": 176,
+      "Value": 2001,
+      "MinValue": 0,
+      "MaxValue": 32767,
+      "HelpText": "Automatsik drift på stinkskabstyring når lugen åbnes.\r\n\t  0-1000 = 0-100% Stinkskabet kan kun slukkes når lugen er lukket.\r\n\t  Hvis der intastes et lige tal f.eks. 200 vil den røde lampe tænde når ssk er slukket\r\n\t  Hvis der indtastes er ulige tal f.eks 2001 vil den røde lampe ikke tænde.\r\n\t  I begge tilfælde vil styringen gå i drift når lugen åbnes mere end 20%\r\n\t  \r\n\t  "
+    },
+    {
+      "Name": "AinNoTemp",
+      "Unit": "",
+      "RegisterId": 177,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Temperaturmåling eller analog luftmængde fra klemme 5 på motoren\r\n\t  via analog input nr. 1-10 ( input nr. bestemt af setupreg. 177 ).\r\n\t\tVisning af temperatur i MODBUS reg. 307 ( visning 0..1000 / 0,0..100,0 grd.).\r\n\t\tBeregning af værdier for setupreg. #190 og #191 før version 4.168 var det #75,76"
+    },
+    {
+      "Name": "X1RelMode",
+      "Unit": "",
+      "RegisterId": 178,
+      "Value": 4,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Funktionen af (lille)Relæ på X1\r\n\t  \r\n1= Driftrelæ trækker\r\n2 = Alarmrelæ trækker  vælger i#59 hvilke alarmer der kommer med\r\n3=Offset relæ trækker\r\n4=PIR relæ\r\n5=MODBUS REGISTER 209 trækker relæet fra version 4511 tidligere Høj/LAV relæ\r\n6=X2:30 trækker relæ (HUSK AT #36=1 & #33=1)\r\n7=X1:31 trækker relæ\r\n8= MODBUS (TAVS ALARM) relæ fra modbusregister 212 HUSK#114 til 6\r\n9=Relæ trækker ved energidrift (59 står på 1)\r\n\r\n11= Driftrelæ slipper\r\n12 = Alarmrelæ slipper (vælger i#59 hvilke alarmer der kommer med\r\n13=Offset relæ slipper\r\n14=PIR relæ slipper\r\n15=MODBUS REGISTER 209 slipper relæet fra version 4511 tidligere Høj/LAV relæ\r\n16=X2:30 slipper relæ\r\n17=X1:31 slipper relæ\r\n18= MODBUS slipper fra register ???? #114 til ????\r\n19=Relæ slipper ved energidrift (59 står på 1)\r\n\r\n\r\nHUSK hvis fejl fra alle PG9 følere skal med ud på relæ skal 41=1\r\n\r\nLYS med dimmerfunktion (potentialefrit 937)\r\n178=3, 57=1,35=11\r\n\r\n#59= Hvordan virker fejlrelæ\r\n#178= lille relæ på X1\r\n#179 = Lille relæ på X2\r\nBemærk man kan ikke bruge samme funktion for C1/C2 og de små relæer, ændret så det er muligt fra v.4501\r\n\t  "
+    },
+    {
+      "Name": "X2RelMode",
+      "Unit": "",
+      "RegisterId": 179,
+      "Value": 2,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Funktionen af (lille)Relæ på X2kort\r\n\t  \r\n1= Driftrelæ trækker\r\n2 = Alarmrelæ trækker  vælger i#59 hvilke alarmer der kommer med\r\n3=Offset relæ trækker\r\n4=MODBUS REGISTER 209 trækker relæet fra version 4511 tidligere Høj/LAV relæ\r\n5=Høj/LAV relæ\r\n6=X2:30 trækker relæ (HUSK AT #36=1 & #33=1)\r\n7=X1:31 trækker relæ\r\n8= MODBUS (TAVS ALARM) relæ fra modbusregister 212 HUSK#114 til 6\r\n9=Relæ trækker ved energidrift (59 står på 1)\r\n\r\n11= Driftrelæ slipper\r\n12 = Alarmrelæ slipper (vælger i#59 hvilke alarmer der kommer med\r\n13=Offset relæ slipper\r\n14=PIR relæ slipper\r\n15=MODBUS REGISTER 209 slipper relæet fra version 4511 tidligere Høj/LAV relæ\r\n16=X2:30 slipper relæ\r\n17=X1:31 slipper relæ\r\n18= MODBUS slipper fra register ???? #114 til ????\r\n19=Relæ slipper ved energidrift (59 står på 1)\r\n\r\n\r\nHUSK hvis fejl fra alle PG9 følere skal med ud på relæ skal 41=1\r\n\r\n#59= Hvordan virker fejlrelæ\r\n#178= lille relæ på X1\r\n#179 = Lille relæ på X2\r\nBemærk man kan ikke bruge samme funktion for C1/C2 og de små relæer, ændret så det er muligt fra v.4501"
+    },
+    {
+      "Name": "TrykAlarmDelay",
+      "Unit": "s",
+      "RegisterId": 180,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Forsinkelse af rumtryk alarm på MODBUS / RELÆ"
+    },
+    {
+      "Name": "MBAoutMin",
+      "Unit": "0,01V",
+      "RegisterId": 181,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "181 - MBAoutMin\r\nUdgangsværdi på alle udgane ifm tavsalarm dvs. alt går på 0V\r\n0=ikke aktivt\r\n>1=alle udgange går på den værdi der står i #181 når der er tavs Alarm. \r\n\t  \r\n\t  EKS. #181=1  => 0,01V eller 600 => 6,0V på alle udgange\r\n\t  HUSK #114=5\r\n\t  "
+    },
+    {
+      "Name": "FlowInputA1Min",
+      "Unit": "",
+      "RegisterId": 182,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Min A1 fra Føler se #60"
+    },
+    {
+      "Name": "FlowInputA1Max",
+      "Unit": "",
+      "RegisterId": 183,
+      "Value": 1000,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Max A1 fra Føler se #60"
+    },
+    {
+      "Name": "A3OutMax",
+      "Unit": "",
+      "RegisterId": 184,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Værdi som A3 ikke kan overstige\r\n\t  0=ikke aktivt\r\n\t  værdi (800) = 8V som A3 så ikke kan gå over.\r\n\t  0-1000 = 0-10V  \r\n\t  "
+    },
+    {
+      "Name": "EnergiModeOffsetAir",
+      "Unit": "",
+      "RegisterId": 185,
+      "Value": 150,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Den værdi der fratrækkes på MODBUS beregnet luftmængde ved energidrift\r\n\t  f.eks -500 så fratrækkes der 500m3/h på MODBUS#206 beregnet luftmængde\r\n\t  \r\n\t  "
+    },
+    {
+      "Name": "OffsetAirPrV",
+      "Unit": "",
+      "RegisterId": 186,
+      "Value": 500,
+      "MinValue": 0,
+      "MaxValue": 65635,
+      "HelpText": "Offset lufmængden på beregnet luftmængde på modbus #206\r\n\t  Indstiller hvor stor værdien er af offsetet \r\n\t  f.eks 500 Så vil 1V=500m3/h\r\n\t  \r\n\t  Bruges ogse ifm måling af sammelede luftmængde på BUS på MODBUS#(samlet luftmængde #??) hvis \r\n\t  der er on/off motorer"
+    },
+    {
+      "Name": "GasDetectType",
+      "Unit": "",
+      "RegisterId": 187,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "GAS ALARM på rumpanel (SKEJBY)\r\n\t  X2:30 Advarsel sensor 1\r\n\t  X2:31 Alarm sensor 1\r\n\t  X2:32 Advarsel sensor 2\r\n\t  X2:33 Alarm sensor 2\r\n\t  \r\n\t  1=ILT\r\n\t  2=Metan\r\n\t  3=Hydrogen\r\n\t  4=Co2\r\n\t  Ved føler til tilægges\r\n\t  256=ILT plus værdi af sensor 1\r\n\t  512=Metan plus værdi af sensor 1\r\n\t  768=Hydrogen plus værdi af sensor 1\r\n\t  1024Co2 plus værdi af sensor 1\r\n\t  Eksempel\r\n\t  Ilt på sensor 1 og methan på sensor 2\r\n\t  1+512=513\r\n\t  \r\n\t  HUSK \r\n\t  #148=1 for et rumpanel\r\n\t  #135= 9 GAS\r\n\t  #136= 9 GAS hvis der er 2 sensore\r\n\t  \r\n\t  VISES OGSÅ PÅ MODBUS #308 Sensor 1\r\n\t  0=OK, 1 Advarsel, 2=Alarm\r\n\t  \r\n\t  VISES OGSÅ PÅ MODBUS #309 Sensor 2\r\n\t  0=OK, 1 Advarsel, 2=Alarm\r\n\t  "
+    },
+    {
+      "Name": "SerPsug949Nbr",
+      "Unit": "",
+      "RegisterId": 188,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Antal serielle motorer til P-sug, LAF\r\n\t  1.ciffer = fortæller hvilket motor der høre til første seriellepanel (Antal Laf+1)\r\n\t  3. ciffer = fortæller det samlede antal serielle on/offmotorer\r\n\t\teksembel: 2 LAF og 2 P-sug = 304\r\n\t\t2 stk LAF og 5 P-sug + 1 kemi = 308 (Kemi er med seriell mot og panel) som P-sug\r\n\t\t\r\n\t\tBemærk at alle on/off motorerne skal have adresser fra 26\r\n\t\teksembel 2Laf og 2 P-sug (#188=304)\r\n\t\tLAF1 motor=adr.26\r\n\t\tLAF2 motor=adr.27\r\n\t\tP-SUG1 motor=adr.28\r\n\t\tP-SUG2 motor=adr.29\r\n\t\tP-SUG1 alarmpanel=adr.30\r\n\t\tP-SUG2 alarmpanel2=adr.31\r\n\t\tHerefter andre P-sug og EnergiPanel\r\n\t  "
+    },
+    {
+      "Name": "FlowAlarmUdrift",
+      "Unit": "",
+      "RegisterId": 189,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Flowalarm også aktivt ved slukkest skab\r\n\t  0=ingen alarm ved slukket stinkskab\r\n\t  1=Alarm er aktivt selv om stinkskabt er slukket"
+    },
+    {
+      "Name": "MinAinTempMB",
+      "Unit": "",
+      "RegisterId": 190,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Bruges med analog måling af luftmængde eller analog min temp på modbus #307\r\n\t  DVS #177 Skal stå til hvilken Ain der kommer signal på (0-9).\r\n\t  Her indstilles min\r\n\t  Beregning af værdier for setupreg. 190 og 191.\r\n\r\n\t\tAnvendte værdier i beregning:\r\n\t\tMB_0V: ønsket værdi i MBreg. 307 ved 0V input ( f.eks 150 )\r\n\t\tMB_10V: ønsket værdi i MBreg. 307 ved 10V input ( f.eks 300 )\r\n\t\tAD_10V: kalibreringskonstant (A/D værdi ved 10V input, f.eks 925)\r\n\t\treg. 190 = - (MB_0V / (MB_10V – MB_0V)) * AD_10V\r\n\t\treg. 191 = (1023 - MB_0V) / (MB_10V – MB_0V) * AD_10V\r\n\r\n\teks. 1:\r\n\t0..10V / 15,0..30,0grd (feks. SN921 temperaturføler)\r\n\treg. 190 = - ( 150 / (300-150) ) * 925 = -925\r\n\treg. 191 = (1023 - 150) / (300-150) * 925 = 5384\r\n\teks. 2:\r\n\t0..4V / 0..2000m3 -> 0..10V / 0..5000m3\r\n\treg. 190 = 0\r\n\treg. 191 = (1023 - 0) / (5000 - 0) * 925 = 189\r\n\t  \r\n\t  "
+    },
+    {
+      "Name": "MaxAinTempMB",
+      "Unit": "",
+      "RegisterId": 191,
+      "Value": 1000,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Bruges med analog måling af luftmængde eller analog MAX temp på modbus #307\r\n\t  DVS #177 Skal stå til hvilken Ain der kommer signal på (0-9).\r\n\t  Her indstilles min\r\n\t  Beregning af værdier for setupreg. 190 og 191.\r\n\r\n\t\tAnvendte værdier i beregning:\r\n\t\tMB_0V: ønsket værdi i MBreg. 307 ved 0V input ( f.eks 150 )\r\n\t\tMB_10V: ønsket værdi i MBreg. 307 ved 10V input ( f.eks 300 )\r\n\t\tAD_10V: kalibreringskonstant (A/D værdi ved 10V input, f.eks 925)\r\n\t\treg. 190 = - (MB_0V / (MB_10V – MB_0V)) * AD_10V\r\n\t\treg. 191 = (1023 - MB_0V) / (MB_10V – MB_0V) * AD_10V\r\n\r\n\teks. 1:\r\n\t0..10V / 15,0..30,0grd (feks. SN921 temperaturføler)\r\n\treg. 190 = - ( 150 / (300-150) ) * 925 = -925\r\n\treg. 191 = (1023 - 150) / (300-150) * 925 = 5384\r\n\teks. 2:\r\n\t0..4V / 0..2000m3 -> 0..10V / 0..5000m3\r\n\treg. 190 = 0\r\n\treg. 191 = (1023 - 0) / (5000 - 0) * 925 = 189"
+    },
+    {
+      "Name": "BacNetDeviceID",
+      "Unit": "",
+      "RegisterId": 192,
+      "Value": 937,
+      "MinValue": 0,
+      "MaxValue": 65535,
+      "HelpText": "BacNet DeviceID sidste 4 ciffre XX0000\r\n\t  2 første ciffre skrives i register #171"
+    },
+    {
+      "Name": "RS485AdrBACnet",
+      "Unit": "",
+      "RegisterId": 193,
+      "Value": 128,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "RS485 adressen"
+    },
+    {
+      "Name": "BACnetBaudrate",
+      "Unit": "br",
+      "RegisterId": 194,
+      "Value": 2,
+      "MinValue": 0,
+      "MaxValue": 9600,
+      "HelpText": "Hastigheden for Backnet\r\n\t\t1=19200\r\n\t\t2=38400\r\n\t\t3=57600\r\n\t\t4=76800\r\n\t\t\r\n\t\t\r\n\t  "
+    },
+    {
+      "Name": "A1AntalSP",
+      "Unit": "",
+      "RegisterId": 195,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 10,
+      "HelpText": "Antal sereille spjæld på A1"
+    },
+    {
+      "Name": "A2AntalSP",
+      "Unit": "",
+      "RegisterId": 196,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 10,
+      "HelpText": "Antal sereille spjæld på A2"
+    },
+    {
+      "Name": "A3AntalSP",
+      "Unit": "",
+      "RegisterId": 197,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 10,
+      "HelpText": "Antal sereille spjæld på A3"
+    },
+    {
+      "Name": "A4AntalSP",
+      "Unit": "",
+      "RegisterId": 198,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 10,
+      "HelpText": "Antal sereille spjæld på A4\r\n\t  HUSK at evt. stinkskabsspjæld også tæller med ud på MODBUS/Backnet\r\n\t  \t  "
+    },
+    {
+      "Name": "TSAntalSP",
+      "Unit": "",
+      "RegisterId": 199,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Bruges ikke"
+    },
+    {
+      "Name": "SSKAntal",
+      "Unit": "",
+      "RegisterId": 200,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 10,
+      "HelpText": "Antal sereille stinskabe som skal vise værdier op MODBUS/Backnet"
+    },
+    {
+      "Name": "RVDAntal",
+      "Unit": "",
+      "RegisterId": 201,
+      "Value": 7,
+      "MinValue": 0,
+      "MaxValue": 10,
+      "HelpText": "Hvormange af de 10 efterfølgende (rumværdier) registre skal vises på Backnet"
+    },
+    {
+      "Name": "BacNetVal_1",
+      "Unit": "",
+      "RegisterId": 202,
+      "Value": 312,
+      "MinValue": 0,
+      "MaxValue": 32767,
+      "HelpText": "Hvilket MODBUS register skal vises som rumværdi 1 på Backnet"
+    },
+    {
+      "Name": "BacNetVal_2",
+      "Unit": "",
+      "RegisterId": 203,
+      "Value": 310,
+      "MinValue": 0,
+      "MaxValue": 32767,
+      "HelpText": "Hvilket MODBUS register skal vises som rumværdi 2 på Backnet"
+    },
+    {
+      "Name": "BacNetVal_3",
+      "Unit": "",
+      "RegisterId": 204,
+      "Value": 211,
+      "MinValue": 0,
+      "MaxValue": 32767,
+      "HelpText": "Hvilket MODBUS register skal vises som rumværdi 3 på Backnet"
+    },
+    {
+      "Name": "BacNetVal_4",
+      "Unit": "",
+      "RegisterId": 205,
+      "Value": 306,
+      "MinValue": 0,
+      "MaxValue": 32767,
+      "HelpText": "Hvilket MODBUS register skal vises som rumværdi 4 på Backnet"
+    },
+    {
+      "Name": "BacNetVal_5",
+      "Unit": "",
+      "RegisterId": 206,
+      "Value": 303,
+      "MinValue": 0,
+      "MaxValue": 32767,
+      "HelpText": "Hvilket MODBUS register skal vises som rumværdi 5 på Backnet"
+    },
+    {
+      "Name": "BacNetVal_6",
+      "Unit": "",
+      "RegisterId": 207,
+      "Value": 212,
+      "MinValue": 0,
+      "MaxValue": 32767,
+      "HelpText": "Hvilket MODBUS register skal vises som rumværdi 6 på Backnet"
+    },
+    {
+      "Name": "BacNetVal_7",
+      "Unit": "",
+      "RegisterId": 208,
+      "Value": 216,
+      "MinValue": 0,
+      "MaxValue": 32767,
+      "HelpText": "Hvilket MODBUS register skal vises som rumværdi 7 på Backnet"
+    },
+    {
+      "Name": "BacNetVal_8",
+      "Unit": "",
+      "RegisterId": 209,
+      "Value": 202,
+      "MinValue": 0,
+      "MaxValue": 32767,
+      "HelpText": "Hvilket MODBUS register skal vises som rumværdi 8 på Backnet"
+    },
+    {
+      "Name": "BacNetVal_9",
+      "Unit": "",
+      "RegisterId": 210,
+      "Value": 307,
+      "MinValue": 0,
+      "MaxValue": 32767,
+      "HelpText": "Hvilket MODBUS register skal vises som rumværdi 9 på Backnet"
+    },
+    {
+      "Name": "BacNetVal_10",
+      "Unit": "",
+      "RegisterId": 211,
+      "Value": 203,
+      "MinValue": 0,
+      "MaxValue": 32767,
+      "HelpText": "Hvilket MODBUS register skal vises som rumværdi 10 på Backnet"
+    },
+    {
+      "Name": "Com2Master",
+      "Unit": "",
+      "RegisterId": 212,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 5,
+      "HelpText": "Bruges når COM2 porten skal bruges til et stinkskabspjæld"
+    },
+    {
+      "Name": "MBReg310Offset",
+      "Unit": "",
+      "RegisterId": 213,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 10240,
+      "HelpText": "Til justering af modbus målt samlet luftmængde"
+    },
+    {
+      "Name": "MBReg310Gain",
+      "Unit": "",
+      "RegisterId": 214,
+      "Value": 1000,
+      "MinValue": 0,
+      "MaxValue": 10240,
+      "HelpText": "Til justering af modbus målt samlet luftmængde"
+    },
+    {
+      "Name": "MBReg312Offset",
+      "Unit": "",
+      "RegisterId": 215,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 10240,
+      "HelpText": "Til justering af modbus målt samlet luftmængde"
+    },
+    {
+      "Name": "MBReg312Gain",
+      "Unit": "",
+      "RegisterId": 216,
+      "Value": 1000,
+      "MinValue": 0,
+      "MaxValue": 10240,
+      "HelpText": "Til justering af modbus målt samlet luftmængde"
+    },
+    {
+      "Name": "InDigSignalMask",
+      "Unit": "Binært",
+      "RegisterId": 217,
+      "Value": -1,
+      "MinValue": 0,
+      "MaxValue": 65535,
+      "HelpText": "Vælg hvike digitale indgange der kan trække et offsetrelæ - binært.\r\nHUSK f.eks register44=3 for relæ C1-C2\r\n\r\nDIO_X2_30\t\t1\t0x0001\t1\r\nDIO_X2_31\t\t1\t0x0002\t2\r\nDIO_X2_32\t\t1\t0x0004\t4\r\nDIO_X2_33\t\t1\t0x0008\t8\r\nDIO_X2_34\t\t1\t0x0010\t16\r\nDIO_X2_35\t\t1\t0x0020\t32\r\nDIO_X2_36\t\t1\t0x0040\t64\r\nDIO_X2_37\t\t1\t0x0080\t128\r\nDIO_X1_31\t\t1\t0x0200\t512\r\nDIO_X1_32\t\t1\t0x0400\t1024\r\nDIO_X1_33\t\t1\t0x0800\t2048\r\nDIO_X1_34\t\t1\t0x1000\t4096\r\nDIO_X1_35\t\t1\t0x2000\t8192\r\nDIO_X1_36\t\t1\t0x4000\t16384\r\n"
+    },
+    {
+      "Name": "BusSignalMask",
+      "Unit": "Binært",
+      "RegisterId": 218,
+      "Value": -1,
+      "MinValue": 0,
+      "MaxValue": 65535,
+      "HelpText": "Vælg hvike serielle panel på BUS der kan trække et offsetrelæ - binært.\r\nHUSK f.eks register44=3 for relæ C1-C2\r\nBUS\tNote\tSet/Clr\t\t\r\nBUS_R0_00\t26\t0\t0x0001\t1\r\nBUS_R0_01\t27\t1\t0x0002\t2\r\nBUS_R0_02\t28\t1\t0x0004\t4\r\nBUS_R0_03\t29\t1\t0x0008\t8\r\nBUS_R0_04\t30\t1\t0x0010\t16\r\nBUS_R0_05\t31\t1\t0x0020\t32\r\nBUS_R0_06\t32\t1\t0x0040\t64\r\nBUS_R0_07\t33\t1\t0x0080\t128\r\n\t\t\t\t\r\nBUS_R0_08\t34\t0\t0x0100\t256\r\nBUS_R0_09\t35\t0\t0x0200\t512\r\nBUS_R0_10\t36\t0\t0x0400\t1024\r\nBUS_R0_11\t37\t0\t0x0800\t2048\r\nBUS_R0_12\t38\t0\t0x1000\t4096\r\nBUS_R0_13\t39\t0\t0x2000\t8192\r\nBUS_R0_14\t40\t0\t0x4000\t16384\r\n"
+    },
+    {
+      "Name": "Rampetid ned ved offset",
+      "Unit": "",
+      "RegisterId": 219,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 65535,
+      "HelpText": "rampetid når offset trækker fra (fra version 4322)\r\n\t  rampetid op se register 115"
+    },
+    {
+      "Name": "MODBUS reg106 hvilke paneler skal sætte et drift",
+      "Unit": "Binært",
+      "RegisterId": 220,
+      "Value": -1,
+      "MinValue": 0,
+      "MaxValue": 65535,
+      "HelpText": "Hvike serielle paneler fra adresse 26 skal sætte drift i MODBUS #106. Binær tal (fra version 4325)\r\nBUS\tNote\tSet/Clr\t\t\r\nBUS_R0_00\t26\t0\t0x0001\t1\r\nBUS_R0_01\t27\t1\t0x0002\t2\r\nBUS_R0_02\t28\t1\t0x0004\t4\r\nBUS_R0_03\t29\t1\t0x0008\t8\r\nBUS_R0_04\t30\t1\t0x0010\t16\r\nBUS_R0_05\t31\t1\t0x0020\t32\r\nBUS_R0_06\t32\t1\t0x0040\t64\r\nBUS_R0_07\t33\t1\t0x0080\t128\r\n\t\t\t\t\r\nBUS_R0_08\t34\t0\t0x0100\t256\r\nBUS_R0_09\t35\t0\t0x0200\t512\r\nBUS_R0_10\t36\t0\t0x0400\t1024\r\nBUS_R0_11\t37\t0\t0x0800\t2048\r\nBUS_R0_12\t38\t0\t0x1000\t4096\r\nBUS_R0_13\t39\t0\t0x2000\t8192\r\nBUS_R0_14\t40\t0\t0x4000\t16384\r\n"
+    },
+    {
+      "Name": "MODBUS registre 800 (alarmpanler)",
+      "Unit": "",
+      "RegisterId": 221,
+      "Value": -1,
+      "MinValue": 0,
+      "MaxValue": 65535,
+      "HelpText": "Register #nr. 221 - MODBUS registre 800 (alarmpanler)\r\n\t  Fra: V.4416\r\nTilføjet MODBUS gruppe registre i 800,810,820,830. \r\nViser data fra 400 og frem, \r\nmen fordelt på Kemiskabe, sugebokse, andet udsugning og punktsug. \r\nHUSK at adresserne skal komme i denne rækkefølge.\r\nVærdien ABC = \r\nA=andet (f.eks. emhætter)(800-), \r\nB=Sugebokse(810-), \r\nC=kemiskabe (800-)  \r\nresten er P-SUG(830-) \r\nEksempel : 2 kemiskabe, 1 sugeboks, 1 emhætte, 3 PSUG.\r\nVærdi #221=112\r\nKemiskabe (adresse 26,27) kommer ud på MB 800,801\r\nSugeboks (Adr. 28) kommer ud på MB 810\r\nEmhætte (Adr. 29) kommer ud på MB 820\r\nP-SUG (Adr. 30,31,32) kommer ud på MB 830,831,832\r\n\t\r\nBemærk at der ikke skal skrives nul som første ciffer\r\nSå hvis der kun er 1 kemi og 1 P-Sugeboks\r\nSkal værdien i reg #221 være 1\r\nSå vil Kemiskab (adr. 26) komme ud på MB 800\r\nog P-Sug (Adr. 27) komme på MB 830"
+    },
+    {
+      "Name": "MODBUS registre 106(Stinkskabe)",
+      "Unit": "Binært",
+      "RegisterId": 222,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 65535,
+      "HelpText": "Register 222 - Hvilke modbus adesser kan sætte drift i MB106\r\n\t  Fra V. 4417\r\nSSK 01 Adr. 1 \t= 1\r\nSSK 02 Adr. 2\t= 2\r\nSSK 03 Adr. 3\t= 4\r\nSSK 04 Adr. 4\t= 8\r\nSSK 05 Adr. 5 \t= 16\r\nSSK 06 Adr. 6\t= 32\r\nSSK 07 Adr. 7\t= 64\r\nSSK 08 Adr. 8\t= 128\r\nSSK 09 Adr. 9\t= 254\r\nSSK 10 Adr. 10\t= 512\r\n\r\nEksempel. SSK 2,4,7 skal sætte drift på MB106\t  \t  \r\nVærdi i #222=2+8+64=74\r\n\r\nHvis værdien er 0 er kan ingen Stinskakbe sætte drift i MB106 global drift\r\nDefoult værdi = -1\r\n"
+    },
+    {
+      "Name": "Function of a 230V relay (LIGHT)",
+      "Unit": "",
+      "RegisterId": 223,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 3,
+      "HelpText": "Register 223 - Funktionen af lys Relæ\r\n\t  Fra V. 4501\r\n0=Lys Relæ\r\n1=Trækker med C1/C2\r\n2=trækker med lille relæ på X1\r\n3=trækker med lille relæ på X2kort\r\n\r\n10=Invteret lys Relæ\r\n11=Inviteret i forhold til C1/C2\r\n12=Inverteret i forhold til lille relæ X1\r\n13=Inverteret i forhold til lille relæ X2\r\n\r\nDefoult værdi = 0\r\n"
+    }
+  ],
+  "InfoWindow1": {
+    "Name": "AIN",
+    "Setup": [
+      {
+        "Name": "AIn 1 (20)",
+        "RegisterId": 0,
+        "Value": 0,
+        "HelpText": "Analog input 1 - Connector 20\r\n\r\nIf register #37=0, then min-max = 0-1000 (fume cupboard)\r\nIf register #37=3, then it will be 0-10V / 0-20 mA = 0-1000\r\n\t\t\r\nNote that register #1 is the number of AIn\r\nNote that serial inputs are not shown here - see extended data\r\n\r\nIf the increased airflow function is used #67=1 or #83=1, the last used AIn will be 0-1000 for increased airflow\r\n"
+      },
+      {
+        "Name": "AIn 2 (19)",
+        "RegisterId": 1,
+        "Value": 0,
+        "HelpText": "Analog input 2 - Connector 19\r\n\r\nIf register #37=0, then min-max = 0-1000 (fume cupboard)\r\nIf register #37=3, then it will be 0-10V / 0-20 mA = 0-1000\r\n\t\t\r\nNote that register #1 is the number of AIn\r\nNote that serial inputs are not shown here - see extended data\r\n\r\nIf the increased airflow function is used #67=1 or #83=1, the last used AIn will be 0-1000 for increased airflow"
+      },
+      {
+        "Name": "AIn 3 (18)",
+        "RegisterId": 2,
+        "Value": 0,
+        "HelpText": "Analog input 3 - Connector 18\r\n\r\nIf register #37=0, then min-max = 0-1000 (fume cupboard)\r\nIf register #37=3, then it will be 0-10V / 0-20 mA = 0-1000\r\n\t\t\r\nNote that register #1 is the number of AIn\r\nNote that serial inputs are not shown here - see extended data\r\n\r\nIf the increased airflow function is used #67=1 or #83=1, the last used AIn will be 0-1000 for increased airflow"
+      },
+      {
+        "Name": "AIn 4 (17)",
+        "RegisterId": 3,
+        "Value": 0,
+        "HelpText": "Analog input 4 - Connector 17\r\n\r\nIf register #37=0, then min-max = 0-1000 (fume cupboard)\r\nIf register #37=3, then it will be 0-10V / 0-20 mA = 0-1000\r\n\t\t\r\nNote that register #1 is the number of AIn\r\nNote that serial inputs are not shown here - see extended data\r\n\r\nIf the increased airflow function is used #67=1 or #83=1, the last used AIn will be 0-1000 for increased airflow"
+      },
+      {
+        "Name": "AIn 5 (16)",
+        "RegisterId": 4,
+        "Value": 0,
+        "HelpText": "Analog input 5 - Connector 16\r\n\r\nIf register #37=0, then min-max = 0-1000 (fume cupboard)\r\nIf register #37=3, then it will be 0-10V / 0-20 mA = 0-1000\r\n\t\t\r\nNote that register #1 is the number of AIn\r\nNote that serial inputs are not shown here - see extended data\r\n\r\nIf the increased airflow function is used #67=1 or #83=1, the last used AIn will be 0-1000 for increased airflow"
+      },
+      {
+        "Name": "AIn 6 (15)",
+        "RegisterId": 5,
+        "Value": 0,
+        "HelpText": "Analog input 6 - Connector 15\r\n\r\nIf register #37=0, then min-max = 0-1000 (fume cupboard)\r\nIf register #37=3, then it will be 0-10V / 0-20 mA = 0-1000\r\n\t\t\r\nNote that register #1 is the number of AIn\r\nNote that serial inputs are not shown here - see extended data\r\n\r\nIf the increased airflow function is used #67=1 or #83=1, the last used AIn will be 0-1000 for increased airflow"
+      },
+      {
+        "Name": "AIn 7 (14)",
+        "RegisterId": 6,
+        "Value": 0,
+        "HelpText": "Analog input 7 - Connector 14\r\n\r\nIf register #37=0, then min-max = 0-1000 (fume cupboard)\r\nIf register #37=3, then it will be 0-10V / 0-20 mA = 0-1000\r\n\t\t\r\nNote that register #1 is the number of AIn\r\nNote that serial inputs are not shown here - see extended data\r\n\r\nIf the increased airflow function is used #67=1 or #83=1, the last used AIn will be 0-1000 for increased airflow\r\n\r\nIf there is room pressure control register #29=1-4 and they are used analog, it can be the setpoint for room pressure control"
+      },
+      {
+        "Name": "AIn 8 (13)",
+        "RegisterId": 7,
+        "Value": 0,
+        "HelpText": "Analog input 8 - Connector 13\r\n\r\nIf register #37=0, then min-max = 0-1000 (fume cupboard)\r\nIf register #37=3, then it will be 0-10V / 0-20 mA = 0-1000\r\n\t\t\r\nNote that register #1 is the number of AIn\r\nNote that serial inputs are not shown here - see extended data\r\n\r\nIf the increased airflow function is used #67=1 or #83=1, the last used AIn will be 0-1000 for increased airflow\r\n\r\nIf there is room pressure control register #29=1-4 and they are used analog, it can be the current measured pressure for room pressure control"
+      },
+      {
+        "Name": "AIn 9 (12)",
+        "RegisterId": 8,
+        "Value": 0,
+        "HelpText": "Analog input 9 - Connector 12\r\n\r\nIf register #37=0, then min-max = 0-1000 (fume cupboard)\r\nIf register #37=3, then it will be 0-10V / 0-20 mA = 0-1000\r\n\t\t\r\nNote that register #1 is the number of AIn\r\nNote that serial inputs are not shown here - see extended data\r\n\r\nIf the increased airflow function is used #67=1 or #83=1, the last used AIn will be 0-1000 for increased airflow"
+      },
+      {
+        "Name": "AIn 10 (11)",
+        "RegisterId": 9,
+        "Value": 0,
+        "HelpText": "Analog input 10 - Connector 11\r\n\r\nIf register #37=0, then min-max = 0-1000 (fume cupboard)\r\nIf register #37=3, then it will be 0-10V / 0-20 mA = 0-1000\r\n\t\t\r\nNote that register #1 is the number of AIn\r\nNote that serial inputs are not shown here - see extended data\r\n\r\nIf the increased airflow function is used #67=1 or #83=1, the last used AIn will be 0-1000 for increased airflow"
+      }
+    ]
+  },
+  "InfoWindow2": {
+    "Name": "AOUT",
+    "Setup": [
+      {
+        "Name": "Aout1 0-10V + adr 100-109",
+        "RegisterId": 0,
+        "Value": 0,
+        "Split": "true",
+        "HelpText": "Analog output (terminal A1 0-10V or 0-20mA \r\nand serial dampers with addresses 100-109\r\n\t\t\r\nNoted. If there are serial dampers with addresses 100-109, the quantity must be entered in register #195"
+      },
+      {
+        "Name": "kl. A2 0-10V + adr 110-119",
+        "RegisterId": 1,
+        "Value": 0,
+        "Split": "true",
+        "HelpText": "Analog output (terminal A2 0-10V or 0-20mA \r\nand serial dampers with addresses 110-119\r\n\t\t\r\nNoted. If there are serial dampers with addresses 110-119, the quantity must be entered in register #196"
+      },
+      {
+        "Name": "kl. A3 0-10V + adr 120-127",
+        "RegisterId": 2,
+        "Value": 0,
+        "Split": "true",
+        "HelpText": "Analog output (terminal A3 0-10V or 0-20mA \r\nand serial dampers with addresses 120-127\r\n\t\t\r\nNoted. If there are serial dampers with addresses 120-127, the quantity must be entered in register #197\r\nNoted. Address 128 cannot be used"
+      },
+      {
+        "Name": "kl. A4 0-10V + adr 130-131",
+        "RegisterId": 3,
+        "Value": 0,
+        "Split": "true",
+        "HelpText": "Analog output (terminal A4 0-10V or 0-20mA \r\nand serial dampers with addresses 130-131\r\n\t\t\r\nNoted. If there are serial dampers with addresses 130-139, the quantity must be entered in register #198\r\nNoted. Address 128 cannot be used"
+      }
+    ]
+  },
+  "InfoWindow3": {
+    "Name": "FLOW",
+    "Setup": [
+      {
+        "Name": "Flow sensor 0 (kl. 1-4)",
+        "RegisterId": 0,
+        "Value": 0,
+        "Split": "true",
+        "HelpText": "\r\nCalibrate flow sensor 1. Press !GET MIN! to get the current constant. \r\nIt can then be adjusted, and if you make the number larger, it will be harder for it to go into alarm. \r\nPress send - Normal setting for a fume hood is 305-345 for a flow sensor.\r\n\r\nIf you press !GET MAX!, it is an amplification used if it does not succeed without amplification, choose 0-5.\r\n"
+      },
+      {
+        "Name": "Flow sensor 1 (kl. 71-74)",
+        "RegisterId": 1,
+        "Value": 0,
+        "Split": "true",
+        "HelpText": "Calibrate flow sensor 2. Press !GET MIN! to get the current constant. \r\nIt can then be adjusted, and if you make the number larger, it will be harder for it to go into alarm. \r\nPress send - Normal setting for a fume hood is 305-345 for a flow sensor.\r\n\r\nIf you press !GET MAX!, it is an amplification used if it does not succeed without amplification, choose 0-5"
+      },
+      {
+        "Name": "Flow sensor 2 (kl. 81-84)",
+        "RegisterId": 2,
+        "Value": 0,
+        "Split": "true",
+        "HelpText": "Calibrate flow sensor 3. Press !GET MIN! to get the current constant. \r\nIt can then be adjusted, and if you make the number larger, it will be harder for it to go into alarm. \r\nPress send - Normal setting for a fume hood is 305-345 for a flow sensor.\r\n\r\nIf you press !GET MAX!, it is an amplification used if it does not succeed without amplification, choose 0-5"
+      },
+      {
+        "Name": "Flow sensor 3 / PIR (kl. 91-94)",
+        "RegisterId": 3,
+        "Value": 0,
+        "Split": "true",
+        "HelpText": "Calibrate flow sensor 4. Press !GET MIN! to get the current constant. \r\nIt can then be adjusted, and if you make the number larger, it will be harder for it to go into alarm. \r\nPress send - Normal setting for a fume hood is 305-345 for a flow sensor.\r\n\r\nIf you press !GET MAX!, it is an amplification used if it does not succeed without amplification, choose 0-5\r\n\r\nCan also be used for the PIR sensor for the fume hood. It becomes less sensitive if the constant is increased. \r\nNormally, it should be set between 400-700\r\n\r\n"
+      },
+      {
+        "Name": "Flow sensor 4 ",
+        "RegisterId": 4,
+        "Value": 0,
+        "Split": "true",
+        "HelpText": "Special use with 8-channel sensor card"
+      },
+      {
+        "Name": "Flow sensor 5 ",
+        "RegisterId": 5,
+        "Value": 0,
+        "Split": "true",
+        "HelpText": "Special use with 8-channel sensor card"
+      },
+      {
+        "Name": "Flow sensor 6 ",
+        "RegisterId": 6,
+        "Value": 0,
+        "Split": "true",
+        "HelpText": "Special use with 8-channel sensor card"
+      },
+      {
+        "Name": "Flow sensor 7 /PIR",
+        "RegisterId": 7,
+        "Value": 0,
+        "Split": "true",
+        "HelpText": "Special use with 8-channel sensor card"
+      },
+      {
+        "Name": "Int. PIR state",
+        "RegisterId": 10,
+        "Value": 0,
+        "HelpText": "Int. PIR state Green=Active Red=Deactive",
+        "Type": "bool"
+      }
+    ]
+  },
+  "Note": "MODBUS COM2:\r\n\r\nGruppe 100\r\nadr. 106: Drift globalt 1: on / 0: off R styringer, psug m.v.\r\n\r\nGRUPPE 200\r\nadr. 201:Dørkontakt 1: åben / 0: lukket R\r\nadr. 202:Tryk i lab. 0..1000 R\r\nadr. 204:Tryksetpunkt lab. 0..1000 R/W\r\nadr. 206:Beregnet luftmængde lab. 0..1000 R\r\nadr. 211:Alarm i lab. 1: on / 0: off R\r\nadr. 212:Tavs alarm lab. (drift) 1: on / 0: off R/W (Kan også programeres til at lukke spjæld)\r\nadr. 213:Luftbalancefejl 1: on / 0: off R\r\nadr. 214:Stinkskab alarm (fælles) 1: on / 0: off R\r\nadr. 216:Øget luftskifte 0..1000 R/W\r\n\r\nGruppe 300\r\nadr. 300:Intern flowføler (Kemiskab alarm) (fælles) 1: on / 0: off R\r\nadr. 301:Alarm Alarmpaneler (fælles) 1: on / 0: off R\r\nadr. 302:LAF-bænk FEJL (fælles) 1: on / 0: off R\r\nadr. 303:PIR i rum 1: on / 0: off R/W\r\nadr. 306:Energidrift Lab. 1: on / 0: off R\r\nadr. 307:Luftmængde målt på 1 spjæld (Ain) / Temperatur lab. 0..1000 R 0..100,0 grd. C /C02 Føler\r\nadr. 310SPLuftIndblLab 0..1000 R (sammenlægning af serielle spjælds værdier)\r\nadr. 311PIR signal 1: on / 0: off R\r\nadr. 312SPLuftUdsugLab 0..1000 R (sammenlægning af serielle spjælds værdier)\r\n\r\nGruppe 400 Omhandlende LV917/952\r\nadr. 401: Punktsug 1 alarm 1: on / 0: off R\r\n. .\r\nadr. 425:\r\nPunktsug 25 alarm 1: on / 0: off R\r\n\r\nGRUPPE 500 SERIELLE SPJÆLD OG SERIELLE STINKSKABE\r\ndata\r\nSpjæld og stinskabs data (Præcis nr. for enkle spjæld(stinkskabe oplyses fra sag til sag)\r\nGælder for alle serielle spjæld\r\n5X0\r\n5X1(NR)\r\n5X2 min\r\n5X3 max\r\n5X4 luftmængde\r\n5X5 setpunkt\r\n5X6 vinkel\r\n5X7 tryk\r\nGælder for alle serielle stinkskabe (937)\r\n5X0\r\n5X1 (ssk)\r\n5X2 min\r\n5X3 max\r\n5X4 lugeåbning\r\n5X5 hastighed\r\n5X6 drift\r\n5X7 alarm\r\n5X8 max knap aktiveret\r\n5X9 enegimode\r\n\r\n\r\nKategori\tGrupper\tType\r\n1000\tA1\tRumsug\r\n2000\tA2\tTrykstyret spjæld\r\n3000\tA3\tIndblæsning\r\n4000\tA4\tStinkskabs spjæld\r\n5000\t\tP-sug/kemisug (LV952 panel)\r\n6000\t\tLAF\r\n7000\t\tStinkskabsværdier\r\n\r\n\r\n"
+}

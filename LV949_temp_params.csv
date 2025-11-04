@@ -1,0 +1,481 @@
+Enhedstype,HardwareID,Parameter ID,Beskrivelse
+LV949 (udledt),LV949,0,PC Setpunkt: TEST setpunkt
+LV949 (udledt),LV949,0,"pressure (Tryk) 0..100%: Measurement of pressure 0-100%
+
+Standard damper (1V=500m³/h):
+
+0% corresponds to pressure < 25 Pa.
+100% corresponds to pressure ≥ 300 Pa.
+If the reading is 0, there is no pressure over the damper.
+There must be a minimum of 25 Pa over the damper.
+The actual pressure over the damper is calculated in the field (Press converted Pa).
+
+Pressure-regulated damper:
+
+Displays 0-100% of the minimum and maximum pressure.
+Different ranges can be set, e.g., 0-100 Pa or -10 to +90 Pa.
+Adjustments can be made in register #56/57 for the pressure motor.
+To set the minimum/maximum pressure, the buttons (SET SUM MIN) & (SET SUM MAX) can be used - the current pressure is loaded into min/max when the buttons are activated.
+
+Måling af tryk 0-100%
+
+Almindeligt spjæld (1V=500m³/h):
+
+0% svarer til tryk < 25 Pa.
+100% svarer til tryk ≥ 300 Pa.
+Hvis der står 0, er der ikke tryk over spjældet.
+Der skal være mindst 25 Pa over spjældet.
+Det aktuelle tryk over spjældet beregnes i feltet (Press converted Pa).
+For at sikre en god regulering ønskes der min 50Pa over spjældet hviket betyder at der skal stå min 9 i feltet
+
+Trykreguleret spjæld:
+
+Viser 0-100% af minimum og maksimum tryk.
+Der kan indstilles forskellige områder, f.eks. 0-100 Pa eller -10 til +90 Pa.
+Justeringer kan foretages i register #56/57 for trykmotor.
+
+For at indstille min/max tryk kan tasterne (SET SUM MIN) & (SET SUM MAX) bruges - det aktuelle tryk indlæses i min/max når knapperne aktiveres.
+"
+LV949 (udledt),LV949,0,"Analog out 0..10,0V: "
+LV949 (udledt),LV949,0,"MinSetpunkt 0..10,00V: "
+LV949 (udledt),LV949,1,Min Setpunkt: Kallibering af tryk - bruges ikke
+LV949 (udledt),LV949,1,"Setpoint 0..100%: Setpoint input 
+Note that register #20 is selected to determine whether it is 0-10V or serial input.
+
+Standard damper (1V=500m³/h):
+0-100% corresponds to 0-Max on the value of register #55.
+Example: a Ø250 = register #55=1800, and a value of 1V=500m³/h is sent.
+It should receive 100/1800*500=2.77, which corresponds to 28.
+From V3.28, the setpoint can be read in the field (Setpoint V/PA/m³/h).
+
+Pressure-regulated damper:
+0-100% corresponds to min-max on pressure (Pressure).
+If the zero point is shifted or the scale is larger than 100, the calculated setpoint can be read in the field Setpoint (V/PA/m³/h).
+After adjusting #56/57.
+		
+		
+Setpunkt indgang
+Bemærk at register #20 vælges om det er 0-10V eller serielt indgang		
+		
+Almindeligt spjæld (1V=500m³/h):
+0-100% svare til 0-Max på værdien af register #55
+Eksempel et Ø250 = register #55=1800 og der feks. sendes en værdi på 1V=500m3/h
+Skal den modtage 100/1800*500=2,77 som svare til 28
+Fra. V3.28 kan setpunkt aflæses i felt (Setpoint V/PA/m3h)
+		
+Trykreguleret Spjæld
+0-100% svare til min-maks på Tryk (Pressure)
+Hvis nulpunktet er flyttet eller skalaen er støre en 100 
+kan beregnet setpunkt afslæses i feltet ((Setpoint V/PA/m3h)
+Efter man har har justeret #56/57"
+LV949 (udledt),LV949,1,Tabel Input: 
+LV949 (udledt),LV949,1,"MaxSetpunkt 0..10,00V: "
+LV949 (udledt),LV949,2,Max Setpunkt: Kallibering af tryk - bruges ikke
+LV949 (udledt),LV949,2,"Motorpos. 0..100%: Motor position 0-100%
+
+Standard damper (1V=500m³/h):
+
+Will never open more than approximately 78% to ensure there is a minimum of 25 Pa over the damper.
+
+Pressure-regulated damper:
+
+Can open 100%.
+The damper does not operate if there is a 0 in the field (Digital input) just below, see register #22.
+Also, note if there is the correct rotation direction in register #16
+		
+Motorposition 0-100%
+		
+Almindeligt spjæld (1V=500m³/h)
+Vil aldrig åbne mere end ca 78% for at sikre at der er min 25Pa over spjældet.
+
+Trykreguleret spjæld
+Kan åbne 100%
+Spjældet køre ikke hvis der er et 0 i feltet (Digital input) lige under se register #22
+Bemærk også om der er korrekt omløbsretning register #16
+"
+LV949 (udledt),LV949,2,Min. Analog Output: 
+LV949 (udledt),LV949,2,"MinInput 0..10,00V: "
+LV949 (udledt),LV949,3,"Max Setpunkt Ventil: Til at konfigurer størrelsen på et spjæld så 1V=500m3/h 
+	Denne kode har indflydelse på (Tryk  ok lampe og bagtryksalarm)
+	For luftmængde er det kode #51  
+	  
+	Ø100	100
+	Ø125	125
+	Ø160	145
+	Ø200	240
+	Ø250	360
+	Ø315	610
+	Ø400	975
+"
+LV949 (udledt),LV949,3,"Digital Input 0..1: Digital input is used ONLY with a pressure-regulated motor
+
+1 = Input for door signal OK (NC) and motors can move
+0 = No input for door and the motor cannot move
+
+For Analog pressure motor LV949_1 (Register #20=0), only input terminal 6 causes the input to switch.
+For Serial pressure motor LV949_4 (Register #20=1), both input terminal 6 and the serial mask set up in register #22 cause the input to switch.
+		
+	
+		
+Digital indput bruges KUN med trykreguleret motor
+1=indgang for dørsignal OK (NC) og motorer kan flytte sig 
+0=Ingen indgang for dør og motoren kan ikke flytte sig
+
+Ved Analog trykmotor LV949_1 (Register #20=0) er det kun indgang klemme 6 der får indgangen til at skifter
+Ved seriel trykmotor LV949_4 (Register #20=1) er det både indgang klemme 6 og,
+den serielle maske der er sat op i register #22 der får indgangen til at skifte 	"
+LV949 (udledt),LV949,3,Max. Analog Output: 
+LV949 (udledt),LV949,3,"MaxInput 0..10,00V: "
+LV949 (udledt),LV949,4,Min Aout: Min Aout 0V
+LV949 (udledt),LV949,4,"Digital Output 0..1: Digital output terminal 5 on the motor only with normal motor 1V=500m³/h
+
+0 = Pressure over the motor OK (more than 25Pa)
+1 = Pressure over the motor fault (less than 25Pa) and there is output on terminal 6 on the motor.
+		
+		
+Digital output klemme 5 på motoren kun med normal motor 1V=500m3/h
+
+0=Tryk over motoren OK (mere en 25Pa)
+1=Tryk over motoren fejl (mindre end 25Pa) og der er udgang på klemme 6 på motoren.
+
+		"
+LV949 (udledt),LV949,4,"Min Pressure : The value of register #7
+	
+Værdien af register #8 
+25Pa = ca2500
+0Pa = ca 2200
+-10Pa = 2100"
+LV949 (udledt),LV949,5,Max Aout: Max på analog udgang 1000=10V
+LV949 (udledt),LV949,5,"Air Volume m3h: Displays the current air volume through the damper in m³/h
+
+Normal damper 1V=500m³/h
+If the pressure over the valve is less than 25Pa, it will always display 0 m³/h
+Min and max air volume can be calibrated in register #55 and #56
+Milling can be calibrated in register #57
+
+For pressure-regulated dampers, it displays:
+0 when the pressure is not OK
+The value of register #58 when the pressure is OK
+		
+		
+Viser aktuelt luftmængden gennem spjældet i m3/h
+Almindeligt spjæld 1V=500m3/h  		
+Hvis trykket over ventilen er mindre end 25Pa vil der altid vises 0 m3/h
+Min og max luftmængde kan kaliberes i register #55 og #56
+Miling kan kaliberes i register #57
+
+Ved trykregulerede spjæld vises 
+0 når trykket ikke er i orden
+værdien af register #58 når trykket er ok
+"
+LV949 (udledt),LV949,5,"Max Presure: The value of register #8
+	
+	Værdien af register #9 
+300Pa = ca 6000
+90Pa = ca 3400
+100Pa = ca 3500"
+LV949 (udledt),LV949,6,"Min Ventil: Min ydrestilling
+	  Kan også justeres fra knapper
+	  Værdien skal være cirka 80-100"
+LV949 (udledt),LV949,6,"Damper type (from V3.29): Value of register #60 damper type From version 2.29 before not in use
+
+0 = Pressure-regulated motor 
+1 = VAV Damper (used only for replacement) only 1 hose 
+2 = Regular motor where 1V = 500m³/h 
+3 = Pressure transmitter from version 321
+4 = Pressure regulator from version 321
+		
+		
+Værdien af register #60 spjældtype
+Fra version 2.29 eller ikke i bruge
+		
+0=Trykreguleret motor 
+1=VAV Spjæld (bruges kun til udskiftning) kun 1 slange
+2=alm motor hvor 1V=500m3/h
+3=Tryktransmitter fra version 321 
+4=Trykregulator fra version 321 
+"
+LV949 (udledt),LV949,6,"MinVentil: Min. position on the potentiometer (Outer min position)
+Should be approximately 100
+The value of register #6
+		
+		
+Min position på potentimeter (ydrestilling)
+Skal være ca 100
+Det er værdien af register #6"
+LV949 (udledt),LV949,7,"Max Ventil: Max ydrestilling
+	  Kan også justeres fra knapper
+	  Værdien skal være cirka 900-1000"
+LV949 (udledt),LV949,7,"Press converted Pa (from V3.25): Normal damper 1V=500 displays the current pressure over the damper in Pa
+
+For pressure-regulated dampers, it displays the current room pressure.
+It can be calibrated in register #55 (min e.g., -10Pa) and
+in register #56, which is the scale size (e.g., from -10Pa to +90, then #56=1000)
+
+The functions in this field work from V.3.28 onwards
+		
+Normalt spjæld 1V=500 vises det aktuelle tryk over spjældet i Pa
+
+Ved trykregulerede spjæld vises det aktuelle rumtryk. 
+Det kan kaliberes i register #55 (min f.eks -10Pa) og 
+i register #56 som er størrelsen på skalaen (f.eks fra -10Pa til +90 så skal #56=1000)
+
+Funktionerne i dette felt virker først fra V.3.25
+
+"
+LV949 (udledt),LV949,7,"MaxVentil: Max. position on potentiometer (outer position)
+Should be approximately 940
+It is the value of register #7
+		
+Max position på potentimeter (ydrestilling)
+Skal være ca 940
+Det er værdien af register #7"
+LV949 (udledt),LV949,8,"Min Tryk: Min tryk
+Kan også justeres fra knapper
+Værdien skal være cirka 
+alm. 1V=500 M3/h
+25Pa = ca2500
+Test 100Pa skal der i tryk (A1) stå på ca 29
+	  
+Trykmotorer 
+0Pa = Ca. 2200
+-10Pa = ca 2100
+	  "
+LV949 (udledt),LV949,8,"Setpoint V/PA/m3h (from V3.27): Normal damper 1V=500 displays the setpoint in m³/h
+
+For pressure-regulated dampers, the setpoint is displayed in Pa, which is calibrated.
+It can be calibrated in register #55 (min e.g., -10Pa) and
+in register #56, which is the scale size (e.g., from -10Pa to +90, then #56=1000)
+The functions in this field work from V.3.28 onwards.
+
+		
+Normalt spjæld 1V=500 vises setpunktet i m3/h
+
+Trykregulerede spjæld vises setpunktet i Pa som er kaliberet
+Det kan kaliberes i register #55 (min f.eks -10Pa) og 
+i register #56 som er størrelsen på skalaen (f.eks fra -10Pa til +90 så skal #56=1000)	
+Funktionerne i dette felt virker først fra V.3.28
+		"
+LV949 (udledt),LV949,9,"Max Tryk: Max tryk
+Kan også justeres fra knapper
+Værdien skal være cirka 
+alm. 1V=500 M3/h
+300Pa = ca 6000
+Test 100Pa skal der i tryk (A1) stå ca29
+	  
+Trykmotorer 
+100Pa = Ca. 3500
+90Pa = ca. 3400
+	  "
+LV949 (udledt),LV949,9,Software Version: Software Version
+LV949 (udledt),LV949,10,"Rs485 Adr: RS485 adresse
+	  
+Serielle spjæld til Rumsug 	= 100-109 
+Serielle spæld er  trykstyrede = 110
+Serielle spjæld er Indblæsning = 120-127 (der kan max være 8)
+Serielle spæld stinkskabe =	130
+
+(Hvis du skal tilgå spjæld til stinkskabe igennem LVC BUS skal adressen i PC TOOL være 200+stinkskabsnummer)
+(Eksempel Stinkskab 1 kan spæld læses på 201, Stinkskab 2 kan læses på 202)
+HUSK ADRESSEN I SPJÆLDET SKAL VÆRE 130
+				
+Programmerede spæld Psug/laf = 26-69
+Se register #188 for funktionerne
+	  
+HUSK at alle spjæld kan læses på adresse 254"
+LV949 (udledt),LV949,12,"Intern Setpunkt: Internt setpunkt
+	  0=ingen Funktion
+	  1=Internt setpunkt (Sættes i register #23)
+	  
+	  Kan bruges både som trykmotor og alm. 1V=500m3/h
+	  Hvis det er en on/off motor(#34=1) sættes On og Off i #34-#36
+	  "
+LV949 (udledt),LV949,13,"Reg Puls Tid: Størelsen på pulser til Trykmotorer
+min 5 (jo lavere tal jo mindre pulser) 
+Pas på at de ikke bliver for små så kan motoren ikke flytte sig
+Pausen sættes i #14
+	  
+Hvis man ændre i #13/14 skal man også gøre regulatorhastighden i #15 større
+Default 10 
+Kan med fordel sættes til 7"
+LV949 (udledt),LV949,14,"Reg Pause Tid: Størelsen på pauser mellem pulser til Trykmotorer
+max 20 (jo størretal jo længere pause)
+Pulsen sættes i #13
+Pas på ved storre pauser kan motoren ikke starte.
+	  
+Hvis man ændre i #13/14 skal man også gøre regulatorhastighden i #15 større
+Default 10 
+Kan med fordel sættes til 13
+	  "
+LV949 (udledt),LV949,15,"Rampe Tid: Regulstor hastighed
+Hvor lang til regulatoren skal bruge fra lukket til åben
+
+Defoult Default 15
+Kan med fordel sættes op til 60-80 hvis der noget som svinger meget
+"
+LV949 (udledt),LV949,16,"Reg Pol: Hvilken vej skal den regulere for at opnå sit setpunkt
+1=Udsugning/undertryk eller indblæsning/overtryk
+0=Udsugning/overtryk eller indblæsning/undertryk"
+LV949 (udledt),LV949,17,"Neutral zone: Hvor mange Pa på hver side at setpunter er dødzone
+	  30=+/-3Pa"
+LV949 (udledt),LV949,18,"Tryk Avg: Milling på tryktransmitterens indgang
+	  Udgang er på til Aout er på #39
+	  
+	  "
+LV949 (udledt),LV949,19,"Reg Off Relativ: Bruges til at kunne springe til en position efter indgangsignal også omkoble til interet setpunkt.
+	  0=????
+	  1=???"
+LV949 (udledt),LV949,20,"RS485 Ctl: Valg at ingangs type på klemme3/4
+	  0= 0-10V (3- & 4+)
+	  1=RS485 (3=B & 4=A)"
+LV949 (udledt),LV949,21,Tryk Scale: Trykskalering
+LV949 (udledt),LV949,22,"Door Open Mask: DØRMASKE FOR SERIELLE SPJÆLD
+Dørkontakter på sumboksen (Binært talsystem)
+X2:30 = 16 (Dørkontakt 1 den kan flyttes i sumboksen til X1:30)
+X2:31 = 32 (Dørkontakt 2 den kan flyttes i sumboksen til X1:31)
+X2:32 = 64 (Dørkontakt 3 den kan flyttes i sumboksen til X1:32)
+X2:31 = 128 (Dørkontakt 4 den kan flyttes i sumboksen til X1:33)
+
+Læg tallene sammen for de døre som er der
+eksempel
+Dør 1og2= 16+32=48
+
+Kun dør 3 = 64
+
+Fra ver. 3.17 kan man ligge 256 til så er den fysiske dør indgang (klemme 6) ikke aktiv
+eksempel
+Dør 1og2= 16+32+256=304
+
+1 dør = 320 (Sumbos 29=2)
+2 døre = 304 (sumboks 29=1 husk lus i X1/2:32)
+3 døre = 368 (sumboks 29=1)
+4 døre = 496 (sumboks 29=4)
+"
+LV949 (udledt),LV949,23,"Setpunkt internt: Internt setpunkt
+	  trykmotor (register #60=0)
+	  100=1V=10Pa (Hvis sensoren er kalibeet 0-100Pa)
+	  Alm motor 1V=500m3/h (register 60=2
+	  100=1V=500m3/h"
+LV949 (udledt),LV949,24,Lin Funktion: Trykreg. setpunkt lin. funktion enable 0..1 (0)
+LV949 (udledt),LV949,25,Tryk Reg Delay: Trykreg. indkoblingsforsinkelse 0..1000 sek (5 sek) ved spring
+LV949 (udledt),LV949,26,Door Delay: Dørkontakt forsinkelse i sek.
+LV949 (udledt),LV949,27,"Max Delta SetpunktReg: Max delta-setpunkt for reg. udkobling 0..100,0
+	  
+Hvor stor skal 0-10V ændres før der springes. virker kun 0-10V ikke serielt
+	  
+SKAL ÆNDRES TIL 500 på serielle spjæld (#20=1)"
+LV949 (udledt),LV949,28,"Backup Funktion: Bat. backup funktion (off, lukke, åbne) 
+Hvis forsyningsspændiningen bliver lavere end den værdi som er indtastet i register #29 vil motoren 
+
+0: off
+1: lukke
+2: Åbne"
+LV949 (udledt),LV949,29,Power Fail Limit: Power fail grænse 0..30V (20V)
+LV949 (udledt),LV949,30,Tryk Reg OffDelay: Trykreg. udkoblingsforsinkelse 0..1000 sek (5 sek)
+LV949 (udledt),LV949,31,Ain Pol: Spring (Ain) polaritet 0..1 (1)
+LV949 (udledt),LV949,32,NeutralVentil: ventil neutralzone
+LV949 (udledt),LV949,33,Setp Avg: Midling af setpunktindgang
+LV949 (udledt),LV949,34,"Rs485 Data Type: RS485 datatype 
+	  
+	  0: setpunkt fra sumboksen f.eks adr100 fra A1 i sumboksen) 
+	  1: ON/OFF motor f.eks. P/sug og LAF
+	  
+	  (Luftmængde reg. #35=ON,#36=Off)"
+LV949 (udledt),LV949,35,"On Setpunkt: RS485 ON setpunkt i ON/OFF mode
+	  HUSK at #34=1
+	  
+	  100=1V=500m3/h
+	  Kan også bruges på tryk %afmac tryk
+	  Hvis 100Pa er max og #35=200= 20Pa"
+LV949 (udledt),LV949,36,"Off Setpunkt: Off setpunkt ved on off motor
+	  HUSK #34=1
+	  Normalt skal den stå til 0 dvs 0 M3/h eller 0Pa
+	  
+	  Hvis det er en tryk motor der skal lukke helt kan det være en 
+	  fordel at flytte 0punktet ril -5Pa"
+LV949 (udledt),LV949,37,Motor Slip: Regulates xyz
+LV949 (udledt),LV949,38,"Aout Data: Hvilken data leveres på Aout klemme5 (0-10V)
+	  0=tryk / m3/h (1V=500m3/h)
+	  1=Spjældposition"
+LV949 (udledt),LV949,39,"Tryk Avg Aout: Milling på Aout både tryk og luftmængde
+på normal motor 1V=500 seriellet er millingen på #58
+Ved trykmotor er det kun muligt at midle serielt direkte på tryktansmitter register#18
+	  "
+LV949 (udledt),LV949,50,"Min Input: Hvad er min lig med ved 1V=500m3/h
+	  Skal (altid) stå på 0"
+LV949 (udledt),LV949,51,"Max Input: Hvad er max =med med alm motor (1V=500m3/h)
+		Ø100	100
+		Ø125	125
+		Ø160	145
+		Ø200	240
+		Ø250	360
+		Ø315	610
+		Ø400	975
+		Det er også det max. setpunkt den kan få
+		
+		Hvis det er en CTS/0-10V motor skal den stå til 1000 men så er 1Vi ikke =500
+		"
+LV949 (udledt),LV949,52,"Min InputLuft: Hvilken luftmængde skal der gives ved Min (0V se #50)
+	  
+	  Normalt 0 men kan justeres både +/- for at få en luftmængde til at passe
+	  
+	  Ved cts indtastes min luftmængden"
+LV949 (udledt),LV949,53,"Max InputLuft: Hvilken luftmængde skal der gives ved Max (Det som står i #51)
+	  
+	  Jursteres for at få en luftmængde til at passe ved max.
+	  
+		Ø100	500
+		Ø125	625
+		Ø160	725
+		Ø200	1200
+		Ø250	1800
+		Ø315	3050
+		Ø400	4875
+
+	  
+	  Ved cts indtastes min luftmængden"
+LV949 (udledt),LV949,54,"Min VentilLuft: Konfigation af spjæld i min
+	  Skal stå til 0"
+LV949 (udledt),LV949,55,"Max VentilLuft: Konfigation af ventilstørrelse
+	  
+		Ø100	500
+		Ø125	625
+		Ø160	725
+		Ø200	1200
+		Ø250	1800
+		Ø315	3050
+		Ø400	4875	"
+LV949 (udledt),LV949,56,"Min VentilLuft Real: Justering af målt luftmængde i min. 
+	  Skal stå til 0 kan justeres både med +/-
+	  
+	  VED TRYKMOTOR KAN DEN BRUGES JUSTERE HVOR  
+	  nulpunktet ligger. f.eks -10PA - +90 PA
+	  Skal #56=-100 og #57=1000
+		"
+LV949 (udledt),LV949,57,"Max VentilLuft Real: Justering af målt luftmængde i max
+	  
+	  kan justeres så målt luftmængde passer med der udsendte
+	  
+		Ø100	500
+		Ø125	625
+		Ø160	725
+		Ø200	1200
+		Ø250	1800
+		Ø315	3050
+		Ø400	4875	
+		
+		VED TRYKMOTOR KAN DEN BRUGES TIL AT ÆNDRE VIST MÅLEOMRÅDE
+		Ved seriel trykvisning skal den stå til 1000 hvis motoren er 0-100Pa
+		Hvis der kaliberes f.eks. 0-300 PA skal den stå til 3000 "
+LV949 (udledt),LV949,58,"AirVolAvgFilter: Milling af målt luftmængde
+	  
+	  20=2sec."
+LV949 (udledt),LV949,59,"Fixed AirFlow: Ved trykregulering kan den sende denne luftmængde ud når tryk er ok
+	  Bruges ved LAFbænk me trykreguleret on/off motor"
+LV949 (udledt),LV949,60,"Pgm Type **Will change RS485 Add!**: Valg af motortype eller trykregulator/tryktransmitterens
+	  0=Trykreguleret motor (HUSK adressen ændres til 90 automatisk)
+	  1=VAV Spjæld (bruges kun til udskiftning) kun 1 slange
+	  2=alm motor hvor 1V=500m3/h (Husk adresen skifter til 100 automatisk)
+	  3=Tryktransmitter fra version 321 (adressen er 90)
+	  4=Trykregulator fra version 321 (adressen er 90)
+	  "

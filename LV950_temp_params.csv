@@ -1,0 +1,145 @@
+Enhedstype,HardwareID,Parameter ID,Beskrivelse
+LV950 Stinkskab (udledt),LV950 Stinkskab,0,Rs485 Adr: RS485 address
+LV950 Stinkskab (udledt),LV950 Stinkskab,0,AIn 1 (kl. 52): 
+LV950 Stinkskab (udledt),LV950 Stinkskab,0,kl. 54 0-10V: 
+LV950 Stinkskab (udledt),LV950 Stinkskab,0,Føler 0 (kl. 18-21): 
+LV950 Stinkskab (udledt),LV950 Stinkskab,1,"Antal analog indgange: Antal analoge indgange. F.eks lugesensor og indgange fra andre stinkskabe 0-10V eller 0-20mA (Ved valg af mA skal der sættes jumpere i)
+Valgmuligheder: 0-4 (Starter fra klemme 52)
+	
+Omhandlende klemnumre: 	Analog In kl.52-49"
+LV950 Stinkskab (udledt),LV950 Stinkskab,1,AIn 2 (kl. 51): 
+LV950 Stinkskab (udledt),LV950 Stinkskab,1,Føler 1/PIR (kl.22-25): 
+LV950 Stinkskab (udledt),LV950 Stinkskab,2,FlowNbr: Antal flowfølere (max 2)
+LV950 Stinkskab (udledt),LV950 Stinkskab,2,AIn 3 (kl. 50): 
+LV950 Stinkskab (udledt),LV950 Stinkskab,2,kl. 27 0-10V: 
+LV950 Stinkskab (udledt),LV950 Stinkskab,3,OffsetA3: Offset på A3
+LV950 Stinkskab (udledt),LV950 Stinkskab,3,AIn 4 (kl. 49): 
+LV950 Stinkskab (udledt),LV950 Stinkskab,3,kl. 26 0-10V: 
+LV950 Stinkskab (udledt),LV950 Stinkskab,4,AlarmDelay: Tid som alarmerne kan udsættes
+LV950 Stinkskab (udledt),LV950 Stinkskab,5,FlowLim_1: Alarm grænse føler 1
+LV950 Stinkskab (udledt),LV950 Stinkskab,6,FlowLim_2: Alarmgrænse føler 2
+LV950 Stinkskab (udledt),LV950 Stinkskab,21,"FlowRampeTid: Rampetid i forbindelse med flow reg efter føleren
+Lavere tal medføre hurtigere regulering"
+LV950 Stinkskab (udledt),LV950 Stinkskab,22,"FlowSetpunkt: Setpunkt for flow regulering 500 = 0,50 m/s"
+LV950 Stinkskab (udledt),LV950 Stinkskab,23,"FlowNeutralZone: Neutralzone for flowregulering 
+30=0,03 på hverside af setpunktet"
+LV950 Stinkskab (udledt),LV950 Stinkskab,24,"FlowRegEnable: Flowregulering enable
+0 = ikke aktivt
+1 = aktivt
+2 = aktivt men kan ikke regulere ned
+
+
+#21: Rampetid
+#22: Setpunkt for reg.
+#23: Neutralzone for reg.
+#24: flowreg aktiv
+#26: Flowrampe størrelse (hvis der skal reguleres modsat sæt - før tallet)
+#34: A4 min
+#81: Maxflowreg på A4
+
+"
+LV950 Stinkskab (udledt),LV950 Stinkskab,25,"PirEnable: REG 25 - Stinkskabs PIR
+0   // PIR ikke aktiv
+1   // PIR aktiv - reducer luftmængde og deaktiver DIO_X2_36.
+2   // PIR aktiv - reducer luftmængde, deaktiver DIO_X2_36 og sluk lys.
+3   // PIR aktiv - reducer luftmængde og tænd/sluk skab, sluk lys.
+4   // PIR aktiv - reducer luftmængde og tænd/sluk skab, tænd/sluk lys.
+* 5 // PIR aktiv - reducer luftmængde og tænd/sluk skab, lys slukkes ikke.
+
+11  // PIR aktiv - reducer luftmængde og deaktiver DIO_X2_36 + lyd.
+12  // PIR aktiv - reducer luftmængde, deaktiver DIO_X2_36 og sluk lys + lyd.
+13  // PIR aktiv - reducer luftmængde og tænd/sluk skab, sluk lys + lyd.
+14  // PIR aktiv - reducer luftmængde og tænd/sluk skab, tænd/sluk lys + lyd.
+* 15// PIR aktiv - reducer luftmængde og tænd/sluk skab, lys slukkes ikke.
+
+ver. 1.49
+Nye modes i register 'PirEnable' (25):
+1..9:   PIR modes uden autolukalarm
+11..19: PIR modes med autolukalarm med lyd
+21..29: PIR modes med autolukalarm uden lyd
+
+intern PIR i styrepanel : gul, grøn,brun,hvid
+ekstern PIR : Rød, ikke i brug, gul, blå. (Bemærk at der skal 12V Zeniordiode i Pir) 
+HUSK eksterne PIR skal inverteres 
+
+#88 : Tid for hvor lang tid der går før funktionen er aktiv
+#89:  Størrelsen på reduktionen i luftmængde
+#58: PIR inverteret Fra NO til NC
+
+
+Placering af jumpere"
+LV950 Stinkskab (udledt),LV950 Stinkskab,26,"FlowRampePart: FlowRampePart
+	  
+3= Count pr. opdatering - ændres til 1 ved flowreg på LVVU
+Større tal = flytter sig hurtigere
+Lavere tal = flytter sig langsommere
+
+Sættes til negativt hvis der skal være omvendt regulering"
+LV950 Stinkskab (udledt),LV950 Stinkskab,32,????: 
+LV950 Stinkskab (udledt),LV950 Stinkskab,33,"OffsetDinEnable: Offset muligt
+	  0=ingen Offset
+	  1 offset på klemme på klemme44 muligt"
+LV950 Stinkskab (udledt),LV950 Stinkskab,34,MinOutUdsug: Det mindste som udgang klemme 26 kan gå ned på
+LV950 Stinkskab (udledt),LV950 Stinkskab,35,"Lys & Drift Toggle: Lysindgangs funktionen
+00:	Driftindgang toggler ikke / lysindgang toggler ikke
+01: Driftindgang toggler ikke / lysindgang toggler
+10: Driftindgang toggler / lysindgang toggler ikke
+11: Driftindgang toggler / lysindgang toggler (default)
+12: Driftindgang toggler / lysindgang toggler ikke + puls ved PIR timeout (for lys sluk).
+
+Ved funktion 00 / 01 kan det se ud som den toggler ved hurtige puls.                  
+				  
+Reg#168 puls længde ved pirtid udløb (Defoult )500 millisk = 1/2 sekund
+
+Drift indgang er kl. 37
+Lys indgang er kl. 34"
+LV950 Stinkskab (udledt),LV950 Stinkskab,37,SumBox: Bruges ikke på LV950
+LV950 Stinkskab (udledt),LV950 Stinkskab,44,DriftRel: Regulates xyz
+LV950 Stinkskab (udledt),LV950 Stinkskab,47,OffsetA1: Regulates xyz
+LV950 Stinkskab (udledt),LV950 Stinkskab,48,OffsetA2: Regulates xyz
+LV950 Stinkskab (udledt),LV950 Stinkskab,49,OffsetA4: Regulates xyz
+LV950 Stinkskab (udledt),LV950 Stinkskab,50,A4OffMin: Regulates xyz
+LV950 Stinkskab (udledt),LV950 Stinkskab,51,OffsetScale1: Regulates xyz
+LV950 Stinkskab (udledt),LV950 Stinkskab,52,OffsetScale2: Regulates xyz
+LV950 Stinkskab (udledt),LV950 Stinkskab,56,PowerUpDrift: Regulates xyz
+LV950 Stinkskab (udledt),LV950 Stinkskab,57,offset lys: Regulates xyz
+LV950 Stinkskab (udledt),LV950 Stinkskab,58,PIRinverteret: Regulates xyz
+LV950 Stinkskab (udledt),LV950 Stinkskab,59,AlarmRel: Regulates xyz
+LV950 Stinkskab (udledt),LV950 Stinkskab,64,OffsetA3Off: Regulates xyz
+LV950 Stinkskab (udledt),LV950 Stinkskab,65,SumAlarmBlitz: Regulates xyz
+LV950 Stinkskab (udledt),LV950 Stinkskab,66,OffsetScale8: Regulates xyz
+LV950 Stinkskab (udledt),LV950 Stinkskab,67,A1Rumsug: Regulates xyz
+LV950 Stinkskab (udledt),LV950 Stinkskab,68,DoutEnable: Regulates xyz
+LV950 Stinkskab (udledt),LV950 Stinkskab,69,ExtBuzzerX2_34: Regulates xyz
+LV950 Stinkskab (udledt),LV950 Stinkskab,73,LaageMax: Regulates xyz
+LV950 Stinkskab (udledt),LV950 Stinkskab,74,SwVer: Regulates xyz
+LV950 Stinkskab (udledt),LV950 Stinkskab,81,MaxFlowregRampe: Regulates xyz
+LV950 Stinkskab (udledt),LV950 Stinkskab,82,FlowregSetKor: Regulates xyz
+LV950 Stinkskab (udledt),LV950 Stinkskab,84,AoutSumAntal_1: Regulates xyz
+LV950 Stinkskab (udledt),LV950 Stinkskab,85,AoutSumAntal_2: Regulates xyz
+LV950 Stinkskab (udledt),LV950 Stinkskab,86,AoutSumAntal_3: Regulates xyz
+LV950 Stinkskab (udledt),LV950 Stinkskab,87,AoutSumAntal_4: Regulates xyz
+LV950 Stinkskab (udledt),LV950 Stinkskab,88,PIRdelay: Regulates xyz
+LV950 Stinkskab (udledt),LV950 Stinkskab,89,PIRreduktion: Regulates xyz
+LV950 Stinkskab (udledt),LV950 Stinkskab,90,AoutSumStart_1: Regulates xyz
+LV950 Stinkskab (udledt),LV950 Stinkskab,91,AoutSumStart_2: Regulates xyz
+LV950 Stinkskab (udledt),LV950 Stinkskab,92,AoutSumStart_3: Regulates xyz
+LV950 Stinkskab (udledt),LV950 Stinkskab,93,AoutSumStart_4: Regulates xyz
+LV950 Stinkskab (udledt),LV950 Stinkskab,101,MAXdelay: Regulates xyz
+LV950 Stinkskab (udledt),LV950 Stinkskab,114,"TavsAlarmAktiv: REG 114 Tavsalarm
+	  
+0 -> ingen tavs alarm funktion via DIN_X2_35 (default)
+1 -> Tavs alarm funktion via DIN_X2_35.
+2 -> Tavs alarm funktion via DIN_X2_34.  (anvendes ikke !! )
+3 -> Tavs alarm styres via Modbus reg. 212 eller fra master / sumboks via. RS485. Reg 212 = 0 -> tavs alarm
+4 -> Tavs alarm styres via Modbus reg. 105.   (anvendes ikke !! )
+5 -> Tavs alarm og sluk anlæg styres via Modbus reg. 212 eller fra master / sumboks via. RS485. Reg. 212 = 0 -> anlæg slukket.
+6 -> Tavs alarm og sluk anlæg styres via Modbus reg. 212 eller fra master / sumboks via. RS485. Reg. 212 = 1 -> anlæg slukket, Driftrelæ trykket.  (anvendes ikke !! )
+  Kun MBreg 212 håndterer driftrelæ."
+LV950 Stinkskab (udledt),LV950 Stinkskab,115,"OffsetRampetid: Hastighed (rampetid) på offset #115 er opdelt således at
+	#115 er den tid offset stiger med"
+LV950 Stinkskab (udledt),LV950 Stinkskab,152,MaxLugeflytReg: Regulates xyz
+LV950 Stinkskab (udledt),LV950 Stinkskab,168,LysSlukPuls: lyssluk pulslængde ved lysrelæ ikke toggle
+LV950 Stinkskab (udledt),LV950 Stinkskab,176,LugePosDrift: Regulates xyz
+LV950 Stinkskab (udledt),LV950 Stinkskab,181,LysOffDelay: forsinkelse af lys off efter lugelugsignal - i min
+LV950 Stinkskab (udledt),LV950 Stinkskab,189,FlowAlarmUdrift: Regulates xyz

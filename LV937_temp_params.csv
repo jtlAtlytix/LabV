@@ -1,0 +1,2257 @@
+Enhedstype,HardwareID,Parameter ID,Beskrivelse
+LV937 (udledt),LV937,0,"Rs485 Adr: REG 0 - RS485 address
+	  HUSK AT SUMBOKSEN SKAL HAVE DET HØJSTE NR. FRA 1-25
+	  Ændres via edit på komponenten"
+LV937 (udledt),LV937,0,"AIn 1 (20): Analog input 1 - Connector 20
+
+If register #37=0, then min-max = 0-1000 (fume cupboard)
+If register #37=3, then it will be 0-10V / 0-20 mA = 0-1000
+		
+Note that register #1 is the number of AIn
+Note that serial inputs are not shown here - see extended data
+
+If the increased airflow function is used #67=1 or #83=1, the last used AIn will be 0-1000 for increased airflow
+"
+LV937 (udledt),LV937,0,"Aout1 0-10V + adr 100-109: Analog output (terminal A1 0-10V or 0-20mA 
+and serial dampers with addresses 100-109
+		
+Noted. If there are serial dampers with addresses 100-109, the quantity must be entered in register #195"
+LV937 (udledt),LV937,0,"Flow sensor 0 (kl. 1-4): 
+Calibrate flow sensor 1. Press !GET MIN! to get the current constant. 
+It can then be adjusted, and if you make the number larger, it will be harder for it to go into alarm. 
+Press send - Normal setting for a fume hood is 305-345 for a flow sensor.
+
+If you press !GET MAX!, it is an amplification used if it does not succeed without amplification, choose 0-5.
+"
+LV937 (udledt),LV937,1,"Number of analog inputs: REG 1 - Antal analoge indgange. 
+F.eks lugesensor og indgange fra andre stinkskabe 0-10V eller 0-20mA (Ved valg af mA skal der sættes jumpere i)
+Valgmuligheder: 0-10 (Starter fra klemme 20)
+	
+Omhandlende klemnumre: 	Analog In kl. 20 - 11
+HUSK af ved eksternt øget luftskifte signal indgår den også selv om det er fra MODBUS/BacNet 			
+	
+Betydning for andre parameter:	
+#37 bestemmer hvordan de bruges f.eks. som sumboks
+#84 A1 Antal indgange (kan ændres fra reg#1)
+#85 A2 Antal indgange (kan ændres fra reg#1)
+#86 A3 Antal indgange (kan ændres fra reg#1)
+#87 A4 Antal indgange (kan ændres fra reg#1)
+#90 A1 Fra hvilken AI starter sumeringen 
+#91 A2 Fra hvilken AI starter sumeringen 
+#92 A3 Fra hvilken AI starter sumeringen 
+#93 A4 Fra hvilken AI starter sumeringen"
+LV937 (udledt),LV937,1,"AIn 2 (19): Analog input 2 - Connector 19
+
+If register #37=0, then min-max = 0-1000 (fume cupboard)
+If register #37=3, then it will be 0-10V / 0-20 mA = 0-1000
+		
+Note that register #1 is the number of AIn
+Note that serial inputs are not shown here - see extended data
+
+If the increased airflow function is used #67=1 or #83=1, the last used AIn will be 0-1000 for increased airflow"
+LV937 (udledt),LV937,1,"kl. A2 0-10V + adr 110-119: Analog output (terminal A2 0-10V or 0-20mA 
+and serial dampers with addresses 110-119
+		
+Noted. If there are serial dampers with addresses 110-119, the quantity must be entered in register #196"
+LV937 (udledt),LV937,1,"Flow sensor 1 (kl. 71-74): Calibrate flow sensor 2. Press !GET MIN! to get the current constant. 
+It can then be adjusted, and if you make the number larger, it will be harder for it to go into alarm. 
+Press send - Normal setting for a fume hood is 305-345 for a flow sensor.
+
+If you press !GET MAX!, it is an amplification used if it does not succeed without amplification, choose 0-5"
+LV937 (udledt),LV937,2,"FlowNbr: Reg 2 - Antal aktive flowføler
+Føler 0 : klemme 1-2-3-4  (stinkskabsføler rød,hvid,gul,blå)
+Føler 1 : klemme 71-72-73-74 (Pg9 føler: gul, grøn, brun, hvid)
+Føler 2 : klemme 81-82-83-84
+Føler 3 : klemme 91-92-93-94 - Kan Bruges til PIR
+Der er andre nr. for kort med 8 følere
+#39 For valg af 8 føler kort
+"
+LV937 (udledt),LV937,2,"AIn 3 (18): Analog input 3 - Connector 18
+
+If register #37=0, then min-max = 0-1000 (fume cupboard)
+If register #37=3, then it will be 0-10V / 0-20 mA = 0-1000
+		
+Note that register #1 is the number of AIn
+Note that serial inputs are not shown here - see extended data
+
+If the increased airflow function is used #67=1 or #83=1, the last used AIn will be 0-1000 for increased airflow"
+LV937 (udledt),LV937,2,"kl. A3 0-10V + adr 120-127: Analog output (terminal A3 0-10V or 0-20mA 
+and serial dampers with addresses 120-127
+		
+Noted. If there are serial dampers with addresses 120-127, the quantity must be entered in register #197
+Noted. Address 128 cannot be used"
+LV937 (udledt),LV937,2,"Flow sensor 2 (kl. 81-84): Calibrate flow sensor 3. Press !GET MIN! to get the current constant. 
+It can then be adjusted, and if you make the number larger, it will be harder for it to go into alarm. 
+Press send - Normal setting for a fume hood is 305-345 for a flow sensor.
+
+If you press !GET MAX!, it is an amplification used if it does not succeed without amplification, choose 0-5"
+LV937 (udledt),LV937,3,"OffsetA3: REG 3 - OFFSET A3
+0-1000 =0-10V
+#51-52-53-54-55-56 Offsetscale 1-5 (digitalt)
+#61-62 offsetscale 6-7 (digitalt)
+#66 offsetscale 8 (digitalt)
+#131 Natsæknings Scale
+
+#154-161 offsetscale 1-8 for serielle indgange  (alarmpaneler)
+
+#79  OffsetA3Enable (Binærkode for digitale offset)
+#164 OffsetA3Enable (Binærkode for serielle offset)
+
+#115 Offset tid OP
+#219 Offset tid Ned (fra. V.4322) ellers er de fælles på reg#115
+"
+LV937 (udledt),LV937,3,"AIn 4 (17): Analog input 4 - Connector 17
+
+If register #37=0, then min-max = 0-1000 (fume cupboard)
+If register #37=3, then it will be 0-10V / 0-20 mA = 0-1000
+		
+Note that register #1 is the number of AIn
+Note that serial inputs are not shown here - see extended data
+
+If the increased airflow function is used #67=1 or #83=1, the last used AIn will be 0-1000 for increased airflow"
+LV937 (udledt),LV937,3,"kl. A4 0-10V + adr 130-131: Analog output (terminal A4 0-10V or 0-20mA 
+and serial dampers with addresses 130-131
+		
+Noted. If there are serial dampers with addresses 130-139, the quantity must be entered in register #198
+Noted. Address 128 cannot be used"
+LV937 (udledt),LV937,3,"Flow sensor 3 / PIR (kl. 91-94): Calibrate flow sensor 4. Press !GET MIN! to get the current constant. 
+It can then be adjusted, and if you make the number larger, it will be harder for it to go into alarm. 
+Press send - Normal setting for a fume hood is 305-345 for a flow sensor.
+
+If you press !GET MAX!, it is an amplification used if it does not succeed without amplification, choose 0-5
+
+Can also be used for the PIR sensor for the fume hood. It becomes less sensitive if the constant is increased. 
+Normally, it should be set between 400-700
+
+"
+LV937 (udledt),LV937,4,AlarmDelay: Reg 4 - Alarm forsinkelse i sekunder
+LV937 (udledt),LV937,4,"AIn 5 (16): Analog input 5 - Connector 16
+
+If register #37=0, then min-max = 0-1000 (fume cupboard)
+If register #37=3, then it will be 0-10V / 0-20 mA = 0-1000
+		
+Note that register #1 is the number of AIn
+Note that serial inputs are not shown here - see extended data
+
+If the increased airflow function is used #67=1 or #83=1, the last used AIn will be 0-1000 for increased airflow"
+LV937 (udledt),LV937,4,Flow sensor 4 : Special use with 8-channel sensor card
+LV937 (udledt),LV937,5,"FlowLim_1: Reg 5 - Alamgrænse føler 0
+Første ciffer (3) = Flowoffsetgrænse (#63)
+Andet ciffer (2)= Alarmgrænse føler 
+
+1-2-3-4 Føler 0
+Der er andre klemnumre på 8 føler kort
+"
+LV937 (udledt),LV937,5,"AIn 6 (15): Analog input 6 - Connector 15
+
+If register #37=0, then min-max = 0-1000 (fume cupboard)
+If register #37=3, then it will be 0-10V / 0-20 mA = 0-1000
+		
+Note that register #1 is the number of AIn
+Note that serial inputs are not shown here - see extended data
+
+If the increased airflow function is used #67=1 or #83=1, the last used AIn will be 0-1000 for increased airflow"
+LV937 (udledt),LV937,5,Flow sensor 5 : Special use with 8-channel sensor card
+LV937 (udledt),LV937,6,"FlowLim_2: REG 6 - Alamgrænse føler 1
+Første ciffer (3) = Flowoffsetgrænse (#63)
+Andet ciffer (2)= Alarmgrænse føler 
+
+71-72-73-74 Føler 1
+Der er andre klemnumre på 8 føler kort xyz"
+LV937 (udledt),LV937,6,"AIn 7 (14): Analog input 7 - Connector 14
+
+If register #37=0, then min-max = 0-1000 (fume cupboard)
+If register #37=3, then it will be 0-10V / 0-20 mA = 0-1000
+		
+Note that register #1 is the number of AIn
+Note that serial inputs are not shown here - see extended data
+
+If the increased airflow function is used #67=1 or #83=1, the last used AIn will be 0-1000 for increased airflow
+
+If there is room pressure control register #29=1-4 and they are used analog, it can be the setpoint for room pressure control"
+LV937 (udledt),LV937,6,Flow sensor 6 : Special use with 8-channel sensor card
+LV937 (udledt),LV937,7,"FlowLim_3: REG 7 - Alamgrænse føler 2
+Første ciffer (3) = Flowoffsetgrænse (#63)
+Andet ciffer (2)= Alarmgrænse føler 
+
+81-82-83-84 Føler 2
+Der er andre klemnumre på 8 føler kort"
+LV937 (udledt),LV937,7,"AIn 8 (13): Analog input 8 - Connector 13
+
+If register #37=0, then min-max = 0-1000 (fume cupboard)
+If register #37=3, then it will be 0-10V / 0-20 mA = 0-1000
+		
+Note that register #1 is the number of AIn
+Note that serial inputs are not shown here - see extended data
+
+If the increased airflow function is used #67=1 or #83=1, the last used AIn will be 0-1000 for increased airflow
+
+If there is room pressure control register #29=1-4 and they are used analog, it can be the current measured pressure for room pressure control"
+LV937 (udledt),LV937,7,Flow sensor 7 /PIR: Special use with 8-channel sensor card
+LV937 (udledt),LV937,8,"FlowLim_4: REG 8 - Alamgrænse føler 3
+Første ciffer (3) = Flowoffsetgrænse (#63)
+Andet ciffer (2)= Alarmgrænse føler 
+
+91-92-93-94 Føler 3
+Der er andre klemnumre på 8 føler kort"
+LV937 (udledt),LV937,8,"AIn 9 (12): Analog input 9 - Connector 12
+
+If register #37=0, then min-max = 0-1000 (fume cupboard)
+If register #37=3, then it will be 0-10V / 0-20 mA = 0-1000
+		
+Note that register #1 is the number of AIn
+Note that serial inputs are not shown here - see extended data
+
+If the increased airflow function is used #67=1 or #83=1, the last used AIn will be 0-1000 for increased airflow"
+LV937 (udledt),LV937,9,"FlowLim_5: REG 9 - Alamgrænse føler 4
+Første ciffer (3) = Flowoffsetgrænse (#63)
+Andet ciffer (2)= Alarmgrænse føler 
+"
+LV937 (udledt),LV937,9,"AIn 10 (11): Analog input 10 - Connector 11
+
+If register #37=0, then min-max = 0-1000 (fume cupboard)
+If register #37=3, then it will be 0-10V / 0-20 mA = 0-1000
+		
+Note that register #1 is the number of AIn
+Note that serial inputs are not shown here - see extended data
+
+If the increased airflow function is used #67=1 or #83=1, the last used AIn will be 0-1000 for increased airflow"
+LV937 (udledt),LV937,10,"FlowLim_6: REG 10 - Alamgrænse føler 5
+Første ciffer (3) = Flowoffsetgrænse (#63)
+Andet ciffer (2)= Alarmgrænse føler"
+LV937 (udledt),LV937,10,Int. PIR state: Int. PIR state Green=Active Red=Deactive
+LV937 (udledt),LV937,11,"FlowLim_7: REG 11 - Alamgrænse føler 6
+Første ciffer (3) = Flowoffsetgrænse (#63)
+Andet ciffer (2)= Alarmgrænse føler"
+LV937 (udledt),LV937,12,"FlowLim_8: REG 12 - Alamgrænse føler 7
+Første ciffer (3) = Flowoffsetgrænse (#63)
+Andet ciffer (2)= Alarmgrænse føler"
+LV937 (udledt),LV937,13,FlowAuto_1: REG 13 - Ikke i brug
+LV937 (udledt),LV937,14,FlowAuto_2: REG 14 - Ikke i brug
+LV937 (udledt),LV937,15,FlowAuto_3: REG 15 - Ikke i brug
+LV937 (udledt),LV937,16,FlowAuto_4: REG 16 - Ikke i brug
+LV937 (udledt),LV937,17,FlowAuto_5: REG 17 - Ikke i brug
+LV937 (udledt),LV937,18,FlowAuto_6: REG 18 - Ikke i brug
+LV937 (udledt),LV937,19,FlowAuto_7: REG 19 - Ikke i brug
+LV937 (udledt),LV937,20,FlowAuto_8: Ikke i brug
+LV937 (udledt),LV937,21,"FlowRampeTid: REG 21 - Hastighed for flowregulering 
+(Kan også bruges med trykregulering med ekstern trykregulator)
+	  
+Lavere tal hurtigere - 3000 er virker normalt	  
+	  
+Udgang er på A4
+Flowreg på stinkskabsføler = (1-2-3-4)
+Trykreg på Ain 20 el. 19
+
+
+#22: Setpunkt for reg.
+#23: Neutralzone for reg.
+#24: flowreg aktiv
+#26: Flowrampe størrelse (hvis der skal reguleres modsat sæt - før tallet)
+#34: A4 min
+#81: Maxflowreg på A4
+"
+LV937 (udledt),LV937,22,"FlowSetpunkt: REG 22 - Setpunkt for flowregulering 
+(Kan også bruges med trykregulering med ekstern trykregulator
+Eksempel: 520=,052m/s
+	  
+Udgang er på A4
+Flowreg på stinkskabsføler = (1-2-3-4)
+Trykreg på Ain 20 el. 19
+
+
+#21: Rampetid
+#23: Neutralzone for reg.
+#24: flowreg aktiv
+#26: Flowrampe størrelse (hvis der skal reguleres modsat sæt - før tallet)
+#34: A4 min
+#81: Maxflowreg på A4
+
+	  "
+LV937 (udledt),LV937,23,"FlowNeutralZone: REG 23 -Flowregulering neutralzone
+Eksempel 30=0,03m/s
+	  
+#21: Rampetid
+#22: Setpunkt for reg.
+#23: Neutralzone for reg.
+#24: flowreg aktiv
+#26: Flowrampe størrelse (hvis der skal reguleres modsat sæt - før tallet)
+#34: A4 min
+#81: Maxflowreg på A4
+
+	  	  	  "
+LV937 (udledt),LV937,24,"FlowRegEnable: REG 24 - Flowreg / Trykreg med eksterne tryktransmitter
+Flowreg.
+0= Ingen regulering
+1=Regulere efter føler i stinkskab 
+2=Regulere efter føler i stinkskab kun positivt (Ved varme) Trykreg (KUN 950)
+11=Første analog indgang (kl. 20) Der er dørkontakt på X2:32
+12=Anden analog indgang (kl. 19) Der er dørkontakt på X2:32
+VED BRUG AF 11 eller 12 skal REG 37 være på 0
+Hvis tryktransmitteren er 0-100PA = 0-10V og der ønskes 50Pa skal setpunktet i #22= 500 
+
+
+Udgang er på A4
+Flowreg på stinkskabsføler = (1-2-3-4)
+Trykreg på Ain 20 el. 19
+
+
+#21: Rampetid
+#22: Setpunkt for reg.
+#23: Neutralzone for reg.
+#24: flowreg aktiv
+#26: Flowrampe størrelse (hvis der skal reguleres modsat sæt - før tallet)
+#34: A4 min
+#81: Maxflowreg på A4
+
+
+Virker ikke på 37=3
+PAS PÅ MED #24 på 11. Den kan flytte udgangen.
+BRUG #24 på 12 og sæt jumper i indg. 1 (kl. 20 ) HUSK #87 på 2
+"
+LV937 (udledt),LV937,25,"PirEnable: REG 25 - Funktionen af stinkskabs PIR på klemme 91-92-93-94
+
+
+0= Ingen PIR
+1= Reducere luftmængde
+2= Reducere luftmængde + slukker lys C1-C2 relæ trækker (reg#44=14)
+3= Reducere luftmængde + slukker lys+tænder  lys igen (x2:36)
+5=Reducere luftmængde + slukker ikke lyset
+
+11= Reducere luftmængde + Lyd alarm (Hurtige Bip)
+12= Reducere luftmængde + slukker ly s+ Lyd alarm (Hurtige Bip)
+13= Reducere luftmængde + slukker lys+ Lyd alarm (Hurtige Bip) + tænderlys igen
+
+Bemærk der er ande klemnumre på 8 føler kort
+klemme 91-92-93-94 
+intern PIR i styrepanel : gul, grøn,brun,hvid
+ekstern PIR : Rød, ikke i brug, gul, blå. (Bemærk at der skal 12V Zeniordiode i Pir) 
+HUSK eksterne PIR skal inverteres 
+
+#88 : Tid for hvor lang tid der går før funktionen er aktiv
+#89:  Størrelsen på reduktionen i luftmængde
+#58: PIR inverteret Fra NO til NC
+
+
+Placering af jumpere
+"
+LV937 (udledt),LV937,26,"FlowRampePart: REG 26 - Reguleringsrampe
+3= Count pr. opdatering - ændres til 1 ved flowreg på LVVU
+Større tal = flytter sig hurtigere
+Lavere tal = flytter sig langsommere
+
+Sættes til negativt hvis der skal være omvendt regulering
+"
+LV937 (udledt),LV937,27,TrykRegDelay: REG 27 - Bruges ikke
+LV937 (udledt),LV937,28,DoorDelay: REG 28 - Tid i sec. inden regulering efter dør er lukket
+LV937 (udledt),LV937,29,"TrykRegEnable: REG 29 - Setpunkt til rumtrykstyring setpukt på A2
+Sætter setpunkt = aktuelt tryk ved frysning ved døråbning
+
+0 = Ikke aktivt
+1 = Trykregulering normalt med 3 dørkontaktor (X2:30,31,32)
+2 = Trykregulering normalt med 1 dørkontakt (X2:32)
+Husk at  serielle motor har 4 dørkontakterc og register på motoren 
+F.eks. på motoren #22 = 64 så har motroen en dørkontakt)
+3 = Trykregulering uden dørkontakter.
+4= 4 dørkontakter (X2:30,31,32,33) fra version 4324  
+Fortegn ændres på MODBUS og rumpanel
+11 = Når indgang på X2:30 er on ændres fortegn til - tryk  (dørkontakter ?)
+21 = Når indgang på X2:31 er on ændres fortegn til - tryk (dørkontakter ?)
+
+12 = Når indgang på X2:30 er on ændres fortegn til - tryk  (dørkontakt X2.32)
+22 = Når indgang på X2:31 er on ændres fortegn til - tryk (dørkontakt X2:32)
+
+Udgang er på A2
+Dørkontakter kan flyttes fra X2 til X1 i register#32=5 (fra V.4324)
+
+#28: Dørforsinkelse
+#125: Intern/ekstern setpunkt (0 så er det signal fra trykvisning)
+#126 skal st til 10 ved sereielle systemer ellers bruges Ain til setpunkt og tryk
+For V.4512 se forklaring på #126
+
+#129: Forskyning af 0 Pa 
+#127: justering af setpunkt fra A1
+#128: justering af aktuelt tryk fra A1
+
+HUSK VED SERIELLE TRYK MOTORER. Dørkontaktmaske #22 på motor.
+Hexidecemal: 
+0= ingen serielle dørkontakt
+X2:30=16
+X2:31=32
+X2:32=64
+X2:33=128
++256 hvis DI (klemme 6 på motoren ikke skal i brug)
+"
+LV937 (udledt),LV937,30,TrykSpringPos: REG 30 - Ikke i brug
+LV937 (udledt),LV937,31,TrykSpringEnable: REG 31 - ikke i BRUG
+LV937 (udledt),LV937,32,"PanelEnable: REG 32 - Funktionen af X1 kort og timer funktion 
+
+0 = Ingen panel 
+1= X1 kort til stinkskabspanel - HUSK Jumpere til udgange
+2 = Offset indgang i stedet for panel
+        X1:34 offset 6   (HUSK offset lys #57=1)
+        X1:35 offset 7   
+        X1:36 offset 8  
+        X1:37 offset 9   
+        X1:30 offset 10   
+        X1:31 offset 11  
+        X1:32 offset 12  
+        X1:33 offsets 13  
+
+3 = X2 specielt med timer
+        X2:30 Indgang   (HUSK #113 toggle on) /Timer #109 
+        X2:35 Indgang  (HUSK #113 toggle on) /Timer #110
+        X2:36 Udgang  
+        X1:37 Udgang
+        X1:31 CTS (Se reg#108)
+4 = X2 specielt med timer
+        X2:30 Indgang   (HUSK #113 toggle on) /Timer #109 
+        X2:35 Indgang  (HUSK #113 toggle on) /Timer #110
+        X2:36 Udgang  
+        X1:37 Udgang
+        X1:34 Indgang   (HUSK #113 toggle on) /Timer #111
+        X1:35 Indgang  (HUSK #113 toggle on) /Timer #112
+        X2:36 Udgang  
+        X1:37 Udgang
+        X1:31 CTS (Se reg#108)
+		
+5=Flytter dørkontakter til X1 (antal efter hvad der står i #29) Version 4324
+
+X1:30 - 37
+
+#36 = X2 kort
+#113 = Toggel 
+#109-112 timer
+"
+LV937 (udledt),LV937,33,"OffsetDinEnable: REG 33 - OFFset DIN enable
+0 = Ingen offset (digitalt på DI)
+1 = Offset X2 kl. 30 = føler 2 (1) (71-72-73-74) udgang til alarm X2:37
+    Offset X2 kl. 31 = føler 3 (2)(81-82-83-84) udgang til alarm X2:36
+    Offset X2 kl. 32 = føler (3) (91-92-93-94) udgang til alarm X2:35
+
+2 = Offset X2 kl. 30 = føler 1 (0) (1-2-3-4) udgang til alarm X2:37
+2 = Offset X2 kl. 31 = føler 2 (1) (71-72-73-74) udgang til alarm X2:37
+    Offset X2 kl. 31 = føler 3 (2) (81-82-83-84) udgang til alarm X2:36
+    Offset X2 kl. 32 = føler 4 (3) (91-92-93-94) udgang til alarm X2:35
+HUSK ved 2 skal reg #94=0 (start ved føler 0)
+
+
+#32= X1 kort (kan sættes op til at der er flere DI end på X2)
+#113 = Toggel 
+#109-112 timer
+
+#51-55 = offsetscale 1-5 
+#61-62 = offsetscale 6-7 
+#66 = offsetscale 8 efterfølgende offset får samme værdi som 8
+#3 = offsetstørrelse på A3
+#47-48-49 = offsetstørrelse A1,A2,A4
+#77-78-79-80 = Binærtal for hvilke indgange som gælder på A1-A2-A3-A4 
+
+BEMÆRK: HVIS Dørkontakterne er flyttet til X1 (#32=5) virker offset 3 ikke (er fixet i V.4412)
+"
+LV937 (udledt),LV937,34,"MinOutUdsug: REG 34 - Min på A4 går aldrig under 
+
+0-1000 = 0-10V
+f.eks. 200=2V
+
+Fra V4504 se register #50
+"
+LV937 (udledt),LV937,35,"LysToggle: REG 35 - Lys relæ og drift af stinkskab
+
+
+0 = Ingen toggel
+1 = Lys toggel - Drift ingen toggel
+10= Lys toggel ikke - Drift toggel
+11=Lys toggel og drift toggel
+12=Drift toggel - Lys togger ikke puls ved Pir udløb
+
+Reg#168 puls længde ved pirtid udløb (Defoult )500 millisk = 1/2 sekund
+
+Drift indgang er kl. 37
+Lys indgang er kl. 34
+
+LYS med dimmerfunktion (potentialefrit 937)
+44=3, 57=1,35=11 (178=3 hvis det er på lille relæ)
+"
+LV937 (udledt),LV937,36,"DioX2Active: REG 36 - X2 kort installeret
+
+0 = Ingen X2kort
+1 = X2 kort installeret
+"
+LV937 (udledt),LV937,37,"SumBox: REG 37 - Hvordan bruges Analog (og serielle ssk) indgange
+
+0 = Stinkskab første indgang kl. 20 på A4 springer 13-14 og 15-16 over
+1 = Første indgang kl 20 på A4 - resten kan bruges sum sumboks (fælles SSK og sumboks)
+2 = Alle indgange er lige som en LV904 (gammel sumboks) A4 kun på Ain kl 20
+3 = Alle indgange er lige springer ikke over
+
+Flowregulereing er ikke muligt på 3
+
+#2 = antalt analoge indgange
+#84,85,86,87 Antal Indgange på A1-A2-A3-A4
+#90-91-92-93 Fra hvilken indgamg skal der startes (HUSK at det starter på indg. 0)
+HUSK at antal serielle stinskabe skal indstilles i reg 84-85-86-87
+HUSK at hvis det er serielle stinkskabe skal 90-91-92-93 stå til 10
+"
+LV937 (udledt),LV937,38,A1AlarmNiveau: REG 38 - Alarmgrænse A1
+LV937 (udledt),LV937,39,"FlowModul8Ch: REG 39 - Sættes op hvis der bruges 8 kanals føler kort
+
+0=ikke aktivt
+1= 8 følerkort
+"
+LV937 (udledt),LV937,40,"FlowAlarmBlitz: REG 40 - Kan flytte flowaralm fra SSK til Blitzlampe (udgang X2:37)
+
+0=ikke aktivt
+1= flytte flowalarm fra SSK til Blitzlampe (udgang X2:37)
+"
+LV937 (udledt),LV937,41,"PSAlarmBuzzer: REG 41 - Kan flytte P-sugsalarmer til intern lydgiver 
+
+0=ikke aktivt
+1=Flytter Psug alarm til intern lydgiver i boksen
+2=Flytter p-sugsalarm kun relæ 
+HUSK: #44=2 & #59=1 (Kan også flyttes til små relæ'er)
+	 
+#44 relæ C1:C2
+#59 Fejlrelæ funktion
+#178 Lille relæ på X1 (kl. 40-41)
+#179 Lille relæ på X2 (kl. 40-41)
+"
+LV937 (udledt),LV937,42,"PSAlarmDelay: REG 42 - Tidsforsinkelse til blitz-alarmer 
+
+Tid i sekunder fra start af P-sug/blitz lamper  til alarm er aktivt
+
+F.ekl. 71-72-73-74 Føler 1 og Ind. X2:30 forsinkelse på alarm X2:37
+"
+LV937 (udledt),LV937,43,"A1AlarmEnable: REG 43 - A1 alarm aktiv
+
+0-ikke aktiv
+1=A1 alarm aktivt
+"
+LV937 (udledt),LV937,44,"DriftRel: REG 44 - Hvordan virker C1:C2 relæ'et fra ver 4148
+
+1= Driftrelæ trækker
+2=Alarmrelæ trækker  vælger i#59 hvilke alarmer der kommer med
+3=Offset relæ trækker
+4=PIR relæ
+5=MODBUS REGISTER 209 trækker relæet fra version 4511 tidligere Høj/LAV relæ
+6=X2:30 trækker relæ (HUSK AT #36=1 & #33=1)
+7=X1:31 trækker relæ
+8=MODBUS (TAVS ALARM) relæ fra modbusregister 212 HUSK#114 til 6
+9=Relæ trækker ved energidrift (59 står på 1)
+
+11= Driftrelæ slipper
+12=Alarmrelæ slipper (vælger i#59 hvilke alarmer der kommer med)
+13=Offset relæ slipper
+14=PIR relæ slipper
+15=MODBUS REGISTER 209 slipper relæet fra version 4511 tidligere Høj/LAV relæ
+16=X2:30 slipper relæ
+17=X1:31 slipper relæ
+18= MODBUS slipper fra register ???? #114 til ????
+19=Relæ slipper ved energidrift (59 står på 1)
+
+
+HUSK hvis fejl fra alle PG9 følere skal med ud på relæ skal 41=1
+
+LYS med dimmerfunktion (potentialefrit 937)
+44=3, 57=1,35=11
+
+
+1=driftrelæ
+C1:C2 og kl. 8&9 som også skifter men med 24Vdc
+
+#59= Hvordan virker fejlrelæ
+#178= lille relæ på X1
+#179 = Lille relæ på X2
+Bemærk man kan ikke bruge samme funktion for C1/C2 og de små relæer - ændret så det er muligt fra v.4501
+"
+LV937 (udledt),LV937,45,"OffsetA1TilA3: REG 45 - OffsetA1TilA3
+0=ikke aktiv
+1=offset A1 til A3
+"
+LV937 (udledt),LV937,46,AntalPosOffset: REG 46 - Antal offset fra flowføler
+LV937 (udledt),LV937,47,"OffsetA1: REG 47 - Offset A1
+0-1000 = 0-10V
+
+eks. 100 = 1V
+
+#51-52-53-54-55-56 Offsetscale 1-5 (digitalt)
+#61-62 offsetscale 6-7 (digitalt)
+#66 offsetscale 8 (digitalt)
+#131 Natsæknings Scale
+
+#154-161 offsetscale 1-8 for serielle indgange  (alarmpaneler)
+
+#77  OffsetA1Enable (Binærkode for digitale offset)
+#162 OffsetA1Enable (Binærkode for serielle offset)
+HUSK VED 67&83 on skal alle offset være på A3
+"
+LV937 (udledt),LV937,48,"OffsetA2: REG 48 - Offset A2
+0-1000 = 0-10V
+
+eks. 100 = 1V
+
+#51-52-53-54-55-56 Offsetscale 1-5 (digitalt)
+#61-62 offsetscale 6-7 (digitalt)
+#66 offsetscale 8 (digitalt)
+#131 Natsæknings Scale
+
+#154-161 offsetscale 1-8 for serielle indgange  (alarmpaneler)
+
+#78  OffsetA2Enable (Binærkode for digitale offset)
+#163 OffsetA2Enable (Binærkode for serielle offset) 
+HUSK VED 67&83 on skal alle offset være på A3
+	  "
+LV937 (udledt),LV937,49,"OffsetA4: REG 49 - Offset A4
+
+0-1000 = 0-10V
+
+eks. 100 = 1V
+
+#51-52-53-54-55-56 Offsetscale 1-5 (digitalt)
+#61-62 offsetscale 6-7 (digitalt)
+#66 offsetscale 8 (digitalt)
+#131 Natsæknings Scale
+
+#154-161 offsetscale 1-8 for serielle indgange  (alarmpaneler)
+
+#78  OffsetA2Enable (Binærkode for digitale offset)
+#163 OffsetA2Enable (Binærkode for serielle offset)
+
+"
+LV937 (udledt),LV937,50,"A4OffMin: REG 50 - Hvad sker der når der slukkes på panel
+
+0= Går på 0V (spjæld lukker) 
+1= Går på min A4 uanset hvor lugen står
+2= (Fra V.4504) Går på 0V ved SSK OFF ellers kan den ikke gå længere ned end det som der står i #34 (gæder også I energimode)
+
+X1:37 driftindgang grøn på panel
+
+
+#34 bestemmer hvad det mindste værdi A4 kan være
+"
+LV937 (udledt),LV937,51,"OffsetScale1: REG 51 - Størrelsen på offset 1 (X2:30)
+
+0-1000 = 0-100% kan være negativt 
+
+#3 = størrelse på offeset A3
+#47 = størrelse på offeset A1
+#48 = størrelse på offeset A2
+#49 = størrelse på offeset A4
+#77-#78-#79-#80. Binærværdier for A1-A3
+
+HUSK AT Serielle offeset er flyttet til #154 -#161 
+HUSK AT DØRKONTAKTER PÅ X2:30-34 også er en offset indgang.
+"
+LV937 (udledt),LV937,52,"OffsetScale2: REG 52 - Størrelsen på offset 2 (X2:31)
+
+0-1000 = 0-100% kan være negativt 
+
+#3 = størrelse på offeset A3
+#47 = størrelse på offeset A1
+#48 = størrelse på offeset A2
+#49 = størrelse på offeset A4
+#77-#78-#79-#80. Binærværdier for A1-A3
+
+HUSK AT Serielle offeset er flyttet til #154 -#161 
+HUSK AT DØRKONTAKTER PÅ X2:30-34 også er en offset indgang."
+LV937 (udledt),LV937,53,"OffsetScale3: REG 53 - Størrelsen på offset 3 (X2:32)
+
+0-1000 = 0-100% kan være negativt 
+
+#3 = størrelse på offeset A3
+#47 = størrelse på offeset A1
+#48 = størrelse på offeset A2
+#49 = størrelse på offeset A4
+#77-#78-#79-#80. Binærværdier for A1-A3
+
+HUSK AT Serielle offeset er flyttet til #154 -#161 
+HUSK AT DØRKONTAKTER PÅ X2:30-34 også er en offset indgang.
+
+VIRKER KUN HVIS #32=4 ellers er den kommenteret ud"
+LV937 (udledt),LV937,54,"OffsetScale4: REG 54 - Størrelsen på offset 4 (X2:33)
+
+0-1000 = 0-100% kan være negativt 
+
+#3 = størrelse på offeset A3
+#47 = størrelse på offeset A1
+#48 = størrelse på offeset A2
+#49 = størrelse på offeset A4
+#77-#78-#79-#80. Binærværdier for A1-A3
+
+HUSK AT Serielle offeset er flyttet til #154 -#161 
+HUSK AT DØRKONTAKTER PÅ X2:30-34 også er en offset indgang."
+LV937 (udledt),LV937,55,"OffsetScale5: REG 55 - Størrelsen på offset 5 (X2:34)
+
+0-1000 = 0-100% kan være negativt 
+
+#3 = størrelse på offeset A3
+#47 = størrelse på offeset A1
+#48 = størrelse på offeset A2
+#49 = størrelse på offeset A4
+#77-#78-#79-#80. Binærværdier for A1-A3
+
+HUSK AT Serielle offeset er flyttet til #154 -#161 
+HUSK AT DØRKONTAKTER PÅ X2:30-34 også er en offset indgang.z"
+LV937 (udledt),LV937,56,"PowerUpDrift: REG 56 - Hvad sker der når der kommer spændning på styringen
+
+0=Starter slukket
+1=starter i drift
+"
+LV937 (udledt),LV937,57,"OffsetLysEnable (FEJL LAFBÆNK): REG 57 - Lysindgang kan bruges som offset X1:34
+Fejl på Lafbænk kommer på fællesfejl og MODBUS 302
+
+0= Ingen offset lysindgang X1:34
+1=Offset Aktiv lysingang X1:34
+2= X2:31 lysingang og X2:33 er fejlindgang for LAF (MODBUS 302& fællesfejl)
+3= Offset lysindgang X1:34 og fejl fra LAF X2:33
+
+X1:34 (LYS)
+X2:33 fejlindgang LAF
+
+#61 (X1:34) Offsetscale6  
+#54 (X2:33) Offsetscale4
+"
+LV937 (udledt),LV937,58,"Stinkskabs PIRinverteret: REG 58 - Stinkskabs PIR Inversteret
+PIR (intern Stinkskabspir) inverteret 
+
+0=Egen Pir i panel (signal NO)
+1=Inverteret PIR (Signal NC)
+
+90-91-92-93 (+24V - ? - Signal - 0V)
+
+
+#25 Pir aktivt
+#88 TID
+#89 Størrelse på reduktion
+	  "
+LV937 (udledt),LV937,59,"AlarmRel: REG 59 - Hvordan virker fejlrelæet
+
+1=Flowføler relæ slipper ved alarm
+2=Bagtrykalarm relæ slipper ved alarm
+3=Flowrelæ og bagtrykalarm slipper ved alarm
+4=
+5=Trykfejl slipperrelæ (Trykreg af rum #29>0)
+6=Slipper ved alle fejl flow, bagtryk, rumtryk)
+
+Flowfølere
+Bagtryk X1:31
+
+#44 = 2 Fejlrelæ eller #178/#179 (HVIS FUNktion skal inverteres 44=12
+#72 = fejlmargen ved trykregulering
+#180 = Tid ved trykfejl
+"
+LV937 (udledt),LV937,60,FlowInputA1: REG 60 - Viser hvad flowføleren står på A1 - min/max kan sættes i #182/183
+LV937 (udledt),LV937,61,"OffsetScale6: REG 61 - Størrelsen på offset 6 (X1:34) (Lysindgang)
+HUSK at 57=1 og at 32=2
+0-1000 = 0-100% kan være negativt 
+
+#3 = størrelse på offeset A3
+#47 = størrelse på offeset A1
+#48 = størrelse på offeset A2
+#49 = størrelse på offeset A4
+#77-#78-#79-#80. Binærværdier for A1-A3
+
+HUSK AT Serielle offeset er flyttet til #154 -#161"
+LV937 (udledt),LV937,62,"OffsetScale7: REG 62 - Størrelsen på offset 6 (X1:35) 
+HUSK at 32=2
+0-1000 = 0-100% kan være negativt 
+
+#3 = størrelse på offeset A3
+#47 = størrelse på offeset A1
+#48 = størrelse på offeset A2
+#49 = størrelse på offeset A4
+#77-#78-#79-#80. Binærværdier for A1-A3
+
+HUSK AT Serielle offeset er flyttet til #154 -#161"
+LV937 (udledt),LV937,63,"AntalFlowOffset: REG 63 -Antal flow OFFSET
+0-4 Antal følere 
+
+2=Føler 2 og 3
+4=Alle 4 følere er i brug
+
+Grænse føler 1 (0) #5
+Grænse føler 2 (1) #6
+Grænse føler 3 (2) #7
+Osv.
+Offset størrelse #51 føler 1
+Offset størrelse #52 føler 2
+Offset størrelse #53 føler 3
+"
+LV937 (udledt),LV937,64,"OffsetA3Off: REG 64 - OffsetA3Off
+Hvad der skal ligges til eller trækkes fra på A3 ved slukket styring
+
++ / - trækkes fra A3 når styringen er slukket
+Eksempen A3 min 200 (2,00V)
+#64=-200
+Når styringen er slukket trækkes 200 fra A3 og derved er der =V til sumboksen ved slukket og 2V ved min.
+HUSK at register 50=0 så går A4 også på 0V HUSK også register 34=0 
+
+"
+LV937 (udledt),LV937,65,"SumAlarmBlitz: REG 65 - Sum alarm blitz 
+
+0=OFF
+1=Alarm Blitz (X2:77)
+2=Alarm panel på SSK (X1:30)
+3=Alarm panel på SSK (X1:30)  og BLITZ (X2:37)
+
+
+X1:30 (stinkskabspanel)
+X2:37 Blitz lampe 1
+"
+LV937 (udledt),LV937,66,"OffsetScale8: REG 66 - Størrelsen på offset 8 (X1:36)
+
+0-100(0) %
+
+
+100 / 1000
+
+
+HUSK #32=2
+
+#3 = størrelse på offeset A3
+#47 = størrelse på offeset A1
+#48 = størrelse på offeset A2
+#49 = størrelse på offeset A4
+#77-#78-#79-#80. Binærværdier for A1-A3
+
+HUSK AT Serielle offeset er flyttet til #154 -#161 
+"
+LV937 (udledt),LV937,67,"A1Rumsug: REG 67 - A1 rumsug (kølesignal)
+Bruges når man ønsker at kunne hæve og sænke luftskiftet i rummet efter et
+eksternt signal - Hvis A2 skal bruges se #83
+
+0=Ingen funktion
+1=Lukker rumsuget når SSK åbner (Signalet kommer fra den næste indgang efter SSK 0-10V)
+2=Lukker først rumsuget når indblæsningen har nået max
+11= Som 1 men signalet kommer fra MODBUS #216
+12= Som 2 men signalet kommer fra MODBUS #216
+13=Som 1 men værdien kommer fra #174  (Kon ikke kobineres med MODBUS)
+14=Som 2 men værdien kommer fra #174 (Kon ikke kobineres med MODBUS)
+Analog indgange / MODBUS / #174
+Ved analoge indgange skal den næste bruges efter SSK
+
+HUSK OFFSET SKAL SÆTTES PÅ A3 (#3) så finder styringen ud af trække fra rumsug alt efter funktion
+KAN IKKE KOMBINERES MED PIR OFFSET
+HUSK DER SKAL TRÆKKES EN INDGANG FRA PÅ A3 #86 (Antal indgang -1) (eks. 2 SSK+1 temp indgang #86=2)
+#1=Antal stinskabe + temp. (gælder også ved modbus)
+#86=Antal indgang -1
+#116=Luftmængde RUMSUG i m3/h(MAX-MIN)
+#166=Luftmængde SSK i m3/h(MAX-MIN)
+#167=Luftmængde INDBLÆSNING i m3/h(MAX-MIN)
+#172=MIN HVAD A1 KAN GÅ NED PÅ
+#3=OFSETT SKAL JUSTERS HVIS MAX A3 ikke åbnes
+
+HUSK AT Register 152 skal ændres til 1050 ellers hoppe den ud af energimode
+BEMÆRK: VIRKER KUN VED #37=3
+"
+LV937 (udledt),LV937,68,"DoutEnable: REG 68 - Invertering af indgang
+0=OFF
+1= Indgang X2:32 invveteres kommer ud på X2:36
+"
+LV937 (udledt),LV937,69,"ExtBuzzerX2_34: REG 69 - ExtBuzzerX2_34
+0=OFF
+1=Extern alarm udgang X2:34
+
+HUSK #104 (Blitz4) = 0
+	  "
+LV937 (udledt),LV937,70,"BalanceX1_33: REG 70 - BalanceX1_33
+Bruges til at give udgang hvis trykket er ok i rum
+Udviklet til til Specelt panel til Windslewparken og AAU
+
+0=OFF
+1=udgang for balance X1:33
+
+X1:33
+
+#72 = Fejl margen på setpunkt
+"
+LV937 (udledt),LV937,71,"PsugOkX1_32: REG 71 - PsugOkX1_32
+Bruges til at give udgang hvis P-sug er ok (Prasostat indgang)
+Udviklet til til Specelt panel til Windslewparken og AAU
+
+0=OFF
+1=udgang for P-SUG OK X1:32
+
+X1:32
+"
+LV937 (udledt),LV937,72,"BalanceSetp: REG 72 - BalanceSetp
+Fejl margen i % af setpunktet i trykstyring
+
+100 = ude af drift 
+10=10% af setpunktet 100Pa dvs.  ingen fejl på 10 pa hver side af setpunket 
+
+100
+
+Sætter fejl på MODBUS REG 213 & Fælles fejl MODBUS 211
+Kan brugs på relæ 
+
+#180 = Tid i sek hvor længe der skal gå inden fejl tæller
+#44= relæfunktion c1/C2 Skal stå på 2
+#59= alarmfunktion 5 eller 6
+"
+LV937 (udledt),LV937,73,"LaageMax: REG 73 - Enkel luges max ved flere luger
+
+
+0=normal
+1=enkel luge max kan stilles
+2=Fjernes enkel luges max
+
+kan bruges med 37 på 0 eller 1
+
+Stil lugerne i max højde
+sæt 73 =1
+TRYK SET MAX. SUM
+
+HUSK DER SKAL VÆRE STIGENDE SIGNAL PÅ POTENTIMETERE
+"
+LV937 (udledt),LV937,74,"SwVer: REG Her kan læses versions nummeret
+	  
+1000  Serielle paneler uden diode der blinkker _ programmer kan ikke byttes med 2.000
+
+4148 Ændring af relæfunktioner og alarmfunktioner
+
+4200 Serielle spjæld til P-sug etc
+4206 Serielle spjæld på A1-A2-A3-A4 og BavNet funktioner
+4300 Med ekstra ciffer på udgange
+
+4.304 
+-Tilføjet håndtering af digital trykvisning i forbindelse med nyt mode i 952 Combi 
+Beskrivelse til denne funktion skal beskrives her 
+-Reg #147 sættes til antallet af digitale trykvisningspaneler  (HUSK ADR 80 på panelet) 
+-Reg #125 sættes til 0 
+
+Software rev 4.305 
+-Default for reg #135 er ændret til 0 (fra 1) 
+-Default for reg #34 er ændret til 0 (fra 37) 
+-Default for Aout4 er ændret til 0.3V - 2.0V (fra 2,0V – 6.0V) 
+
+Software rev 4.306 
+-Noget nyt relæ funktion 
+-Nyt register # 
+
+-Software rev 4.307 
+-Fejl i negativt tryk (til digital trykvisnings panel) på bussen rettet 
+
+-Software rev 4.321 
+-Setpunkt kan sættes via MODbus reg #204, hvis reg #125 er over/under 1000 
+
+-Software rev 4.322 
+-Door ændring: 
+Reg#29: Værdien 4 indikere at der er fire døre kontakter (30-33) 
+Reg#32: Værdien 5 indikere at det er X1 og ikke X2 der bliver brugt til døre detektering 
+-Tilføjet mode 23/24 på udblæsning, så MOD bus kan tilføje ekstra luft 
+
+-Software rev 4.323 
+-Ny gateway funktion mellem stinkskabstyring og motorstyring 
+Det er muligt at tilgå motorstyring gennem stinkskabstryringen på adresse -stinkskab + 200- med PC tool. 
+-Door ændring er ikke med i denne version
+
+Software rev 4.325
+	- Reister 220 til at bestemme hvilke paneler der kan sætte drift i modbus #106 (Binært)
+
+-Software rev 4.324
+-Door funktion med igen. Var faldet ud i version 4323
+
+-Software rev 4.326
+	- Vedr Modbus 401 - 425 fejl/ drift på 952 paneler
+		a. Slukket                   = 0
+		b. Fejl som tideligere	      =1
+		c. Drift                     = 2
+		d. Alarm og drift            = 3
+
+-Software rev 4.401
+	- Tilføjet nye MODbus registre grupper. Indhold er som tidligere, med 10 registre pr enhed.
+	- Gamle registre virker stadig
+
+Kategori	Grupper	Type
+1000	A1	Rumsug
+2000	A2	Trykstyret spjæld 
+3000	A3	Indblæsning
+4000	A4	Stinkskabs spjæld
+5000	 	P-sug/kemisug (LV952 panel)
+6000	 	LAF
+7000	 	Stinkskabsværdier
+ 	 	 
+
+	- Visning af lågeåbning kan ikke bliver over 150% på modbus
+
+4404 Fejlrettelser mht rumpir / modbuspir 
+
+"
+LV937 (udledt),LV937,75,"MinAinRumsug: REG 75 - Bruges med Analog kølesignal
+
+
+Skal normal stå til 0 = 0V
+Bruges kun hvis 0Vi kker er lig med min indgang fra f.eks temp
+
+I tidliggere program skal det også bruges ifm #177 er efterfølgen flyttet til #1907191 i  4.17?
+"
+LV937 (udledt),LV937,76,"MaxAinRumsug: REG 76 - Bruges med Analogkølesignal
+
+Skal normal stå til 1000 =10V
+Bruges kun hvis 10V ikker er lig med maks indgang fra f.eks temp
+Kan med fordel stilles til 900 hvis AI ikke svare til 1000
+
+I tidliggere program skal det også bruges ifm #177 er efterfølgen flyttet til #1907191 i  4.17?
+"
+LV937 (udledt),LV937,77,"OffsetA1Enable: REG 77 - BINÆR OFFSET DI til A1
+Til at beregne hvilke offset det skal være aktive på A1
+GÆLDER KUN FOR DIGITALE INDGANG - FOR OFFSET PÅ RS485 BUS SE REG162
+Værdierne skal ligges sammem for at de er med
+X2:30 = 1 Ofsset 1 (#51)
+X2:31 = 2 Ofsset 2 (#52)
+X2:32 = 4 Ofsset 3 (#53)
+X2:33 = 8 Ofsset 4 (#54)
+X2:34 = 16 Ofsset 5 (#55)
+X1:34 = 32 Ofsset 6 (#61)
+X1:35 = 64 Ofsset 7 (#62)
+X1:36 = 128 Ofsset 8 (#66)
+X1:37 = 256
+X1:30 = 512
+X1:31 = 1024
+X1:32 = 2048
+X1:33 = 4096
+X2:35 = 8192   - OFFSET PIR (#131)
+
+32767 defoult værdi
+
+#47 Størrelsen på offset A1
+#51-52-53-54-55-56 Offsetscale 1-5 (digitalt)
+#61-62 offsetscale 6-7 (digitalt)
+#66 offsetscale 8 (digitalt)
+#131 Natsæknings Scale
+	  "
+LV937 (udledt),LV937,78,"OffsetA2Enable: REG 78 - BINÆR OFFSET DI til A2
+Til at beregne hvilke offset det skal være aktive på A2
+GÆLDER KUN FOR DIGITALE INDGANG - FOR OFFSET PÅ RS485 BUS SE REG162
+Værdierne skal ligges sammem for at de er med
+X2:30 = 1 Ofsset 1 (#51)
+X2:31 = 2 Ofsset 2 (#52)
+X2:32 = 4 Ofsset 3 (#53)
+X2:33 = 8 Ofsset 4 (#54)
+X2:34 = 16 Ofsset 5 (#55)
+X1:34 = 32 Ofsset 6 (#61)
+X1:35 = 64 Ofsset 7 (#62)
+X1:36 = 128 Ofsset 8 (#66)
+X1:37 = 256
+X1:30 = 512
+X1:31 = 1024
+X1:32 = 2048
+X1:33 = 4096
+X2:35 = 8192   - OFFSET PIR (#131)
+
+32767
+
+#48 Størrelsen på offset A2
+#51-52-53-54-55-56 Offsetscale 1-5 (digitalt)
+#61-62 offsetscale 6-7 (digitalt)
+#66 offsetscale 8 (digitalt)
+#131 Natsæknings Scale
+	  "
+LV937 (udledt),LV937,79,"OffsetA3Enable: REG 79 - BINÆR OFFSET DI til A3
+Til at beregne hvilke offset det skal være aktive på A3
+GÆLDER KUN FOR DIGITALE INDGANG - FOR OFFSET PÅ RS485 BUS SE REG162
+Værdierne skal ligges sammem for at de er med
+X2:30 = 1 Ofsset 1 (#51)
+X2:31 = 2 Ofsset 2 (#52)
+X2:32 = 4 Ofsset 3 (#53)
+X2:33 = 8 Ofsset 4 (#54)
+X2:34 = 16 Ofsset 5 (#55)
+X1:34 = 32 Ofsset 6 (#61)
+X1:35 = 64 Ofsset 7 (#62)
+X1:36 = 128 Ofsset 8 (#66)
+X1:37 = 256
+X1:30 = 512
+X1:31 = 1024
+X1:32 = 2048
+X1:33 = 4096
+X2:35 = 8192   - OFFSET PIR (#131)
+
+32767
+
+#3 Størrelsen på offset A2
+#51-52-53-54-55-56 Offsetscale 1-5 (digitalt)
+#61-62 offsetscale 6-7 (digitalt)
+#66 offsetscale 8 (digitalt)
+#131 Natsæknings Scale
+
+	  "
+LV937 (udledt),LV937,80,"OffsetA4Enable: REG 80 - BINÆR OFFSET DI til A4
+Til at beregne hvilke offset det skal være aktive på A4
+GÆLDER KUN FOR DIGITALE INDGANG - FOR OFFSET PÅ RS485 BUS SE REG162
+Værdierne skal ligges sammem for at de er med
+X2:30 = 1 Ofsset 1 (#51)
+X2:31 = 2 Ofsset 2 (#52)
+X2:32 = 4 Ofsset 3 (#53)
+X2:33 = 8 Ofsset 4 (#54)
+X2:34 = 16 Ofsset 5 (#55)
+X1:34 = 32 Ofsset 6 (#61)
+X1:35 = 64 Ofsset 7 (#62)
+X1:36 = 128 Ofsset 8 (#66)
+X1:37 = 256
+X1:30 = 512
+X1:31 = 1024
+X1:32 = 2048
+X1:33 = 4096
+X2:35 = 8192   - OFFSET PIR (#131)
+
+32767
+
+#49 Størrelsen på offset A4
+#51-52-53-54-55-56 Offsetscale 1-5 (digitalt)
+#61-62 offsetscale 6-7 (digitalt)
+#66 offsetscale 8 (digitalt)
+#131 Natsæknings Scale
+
+"
+LV937 (udledt),LV937,81,"MaxFlowregRampe: REG 81 - MaxFlowregRampe
+Hvor langt flowregulatoren kan rampe op
+
+1000 = 10V
+500 = 5V
+
+#24=1 flow reg on
+#37 = 0 eller 1 
+"
+LV937 (udledt),LV937,82,"FlowregSetKor: REG 82 - Flow reg korretions faktor
+"
+LV937 (udledt),LV937,83,"A2Rumsug: REG 83 - Rumsug m kølefunktion - hævet luftskifte A2
+	  
+Bruges når man ønsker at kunne hæve og sænke luftskiftet i rummet efter et
+eksternt signal - Kan ikke bruges sammen med trykreg #29=0
+HVIS A1 bruges i stedet #67
+0=Ingen funktion
+1=Lukker rumsuget når SSK åbner (Signalet kommer fra den næste indgang efter SSK 0-10V)
+2=Lukker først rumsuget når indblæsningen har nået max
+11= Som 1 men signalet kommer fra MODBUS #216
+12= Som 2 men signalet kommer fra MODBUS #216
+13=Som 1 men værdien kommer fra #174  (Kon ikke kobineres med MODBUS)
+14=Som 2 men værdien kommer fra #174 (Kon ikke kobineres med MODBUS)
+Analog indgange / MODBUS / #174
+Ved analoge indgange skal den næste bruges efter SSK
+
+HUSK OFFSET SKAL SÆTTES PÅ A3 (#3) så finder styringen ud af trække fra rumsug alt efter funktion
+KAN IKKE KOMBINERES MED PIR OFFSET
+HUSK DER SKAL TRÆKKES EN INDGANG FRA PÅ A3 #86 (Antal indgang -1) (eks. 2 SSK+1 temp indgang #86=2)
+#1=Antal stinskabe + temp. (gælder også ved modbus)
+#86=Antal indgang -1
+#116=Luftmængde RUMSUG i m3/h(MAX-MIN)
+#166=Luftmængde SSK i m3/h(MAX-MIN)
+#167=Luftmængde INDBLÆSNING i m3/h(MAX-MIN)
+#172=MIN HVAD A1 KAN GÅ NED PÅ
+#3=OFSETT SKAL JUSTERS HVIS MAX A3 ikke åbnes
+
+
+HUSK AT Register 152 skal ændres til 1050 ellers hoppe den ud af energimode 
+	  "
+LV937 (udledt),LV937,84,"AoutSumAntal_1: REG 84 - AoutSumAntal_1
+Hvormange analoge indgang og sereielle stinkskabsindgange 
+tæller med i beregning af max og min på A1 og sereille spjæld fra 100-109
+	  
+Hvis serielle stinskabe skal tælle med skal skal #90=10"
+LV937 (udledt),LV937,85,"AoutSumAntal_2: REG 85 - AoutSumAntal_2
+Hvormange analoge indgang og sereielle stinkskabsindgange 
+tæller med i beregning af max og min på A2 og sereille spjæld fra 100-109
+	  
+Hvis serielle stinskabe skal tælle med skal skal #91=10"
+LV937 (udledt),LV937,86,"AoutSumAntal_3: REG 86 - AoutSumAntal_3
+Hvormange analoge indgang og sereielle stinkskabsindgange 
+tæller med i beregning af max og min på A3 og sereille spjæld fra 100-109
+	  
+Hvis serielle stinskabe skal tælle med skal skal #92=10
+På det serielle stinkskab skal #135=1 for at den sender signalet seriellet
+
+HUSK AT VED KØLESIGNAL SKAL DER TRÆKKES 1 fra anatlet af serielle og AI Antal
+feks. 2 SSK og 1 Kølesignal 86=2 også hvis det er serielle stinkskabe
+
+Ved serielle stinkskabe skal den være lig med antal stinskabe"
+LV937 (udledt),LV937,87,"AoutSumAntal_4: REG 87 - AoutSumAntal_4
+Hvormange analoge indgang og sereielle stinkskabsindgange 
+tæller med i beregning af max og min på A4 og sereille spjæld fra 100-109
+	  
+Hvis serielle stinskabe skal tælle med skal skal #93=10"
+LV937 (udledt),LV937,88,"PIRdelay: REG 88 - PIRdelay
+StinkskabsPIR - hvorlænge går der får stinskabet går i ENERGIDRIFT efter pir ikke mere er aktiveret
+	  
+	  600sek=10min"
+LV937 (udledt),LV937,89,"PIRreduktion: REG 89 - PIRreduktion
+Hvormange procent regucerer luftmængden når ssk går i ENERGIDRIFT
+	  "
+LV937 (udledt),LV937,90,"AoutSumStart_1: REG 90 - AoutSumStart_1
+Hvilken Analog indgang er den første der
+tæller med i beregning af max og min på A1 og sereille spjæld fra 100-109
+	  
+Hvis serielle stinskabe skal tælle med skal skal #90=10"
+LV937 (udledt),LV937,91,"AoutSumStart_2: REG 91 - AoutSumStart_2
+Hvilken Analog indgang er den første der
+tæller med i beregning af max og min på A2 og sereille spjæld fra 110-119
+	  
+Hvis serielle stinskabe skal tælle med skal skal #91=10"
+LV937 (udledt),LV937,92,"AoutSumStart_3: REG 92 - AoutSumStart_3
+Hvilken Analog indgang er den første der 
+tæller med i beregning af max og min på A3 og sereille spjæld fra 120-127
+	  
+Hvis serielle stinskabe skal tælle med skal skal #92=10"
+LV937 (udledt),LV937,93,"AoutSumStart_4: REG 93 - AoutSumStart_4
+Hvilken Analog indgang er den første der 
+tæller med i beregning af max og min på A og sereille spjæld fra 130-139
+	  
+Hvis serielle stinskabe skal tælle med skal skal #92=10"
+LV937 (udledt),LV937,94,"Blitz1FlowStart: REG 94 - Blitz1FlowStart
+Blitzlampe udgang 1 (X2:37) hvilken føler er den første der tæller med til at give alarm
+Husk den første føler indgang hedder 0 (klemmme 1-2-3-4)
+HVIS det er klemme 71-72-73-74 skal 94=1
+	  
+Antal af følere indstilles i #95
+Husk hvis #33=1 skal der være indgang på X2:30 for at give alarm 
+	  
+Hvis #33=2 flytter X2:30 til føler 0
+	  
+Register 2 skal være lig med antal følere
+#42 kan der stilles en tid inden alsrmen starter efter start på indgangen 
+	  
+	  "
+LV937 (udledt),LV937,95,"Blitz1FlowAntal: REG 95- Blitz1FlowAntal
+Antal følerer der tæller med på blitz 1 (X2:37)"
+LV937 (udledt),LV937,96,"Blitz2FlowStart: REG 96 - Blitzlampe udgang 2 (X2:36) hvilken føler er den første der tæller med til at give alarm
+Husk den første føler indgang hedder 0 (klemmme 1-2-3-4)
+HVIS det er klemme 81-82-83-84 skal 94=2
+	  
+Antal af følere indstilles i #97
+Husk hvis #33=1 skal der være indgang på X2:31 for at give alarm 
+	  
+Hvis #33=2 flytter X2:30 til føler0
+X2:31 flytter til føler1 osv.	  
+Register 2 skal være lig med antal følere
+	  
+#42 kan der stilles en tid inden alsrmen starter efter start på indgangen "
+LV937 (udledt),LV937,97,Blitz2FlowAntal: REG 97 - Antal følerer der tæller med på blitz 2 (X2:36) 
+LV937 (udledt),LV937,98,"Blitz1Mode: REG 98 - Blitz1Mode X2:37
+	  0=udgang på 0V ved alarm
+	  1=Udgang på 24V ved alarm (defoult)
+	  2=Udgangen blinker
+	  
+	  HUSK der skal jumper i udgangen ellers er den diodeudgang"
+LV937 (udledt),LV937,99,"Blitz2Mode: REG 99 - Blitz2Mode X2:36
+	  0=udgang på 0V ved alarm
+	  1=Udgang på 24V ved alarm (defoult)
+	  2=Udgangen blinker
+	  
+	  HUSK der skal jumper i udgangen ellers er den diodeudgang
+	  HVIS DER SKAL VÆRE TAVLS ALARM PÅ X2:36 skal #99=0"
+LV937 (udledt),LV937,100,HighSpeedSetp: REG 100 - Bruges ikke
+LV937 (udledt),LV937,101,"MAXdelay: REG 101 - MAXdelay
+Hvor længe i sekunder går der får max på stinkskab går i normal
+f.eks	  3600=1time
+Højst muligt (32769)	  
+	  
+0 eller 1 -> ingen timeout.
+== lige tal -> alarm aktiveres ved MAX.
+== ulige tal -> alarm aktiveres ikke ved MAX.
+Så længe DIN_MAX er aktiverer, afsluttes max ikke.
+"
+LV937 (udledt),LV937,102,"Blitz3FlowStart: REG 102 Blitz3FlowStart
+	  Blitzlampe udgang 3 (X2:37) hvilken føler er den første der tæller med til at give alarm
+	  Husk den første føler indgang hedder 0 (klemmme 1-2-3-4)
+	  HVIS det er klemme 91-92-93-94 skal 94=3
+	  
+	  Antal af følere indstilles i #103
+	  Husk hvis #33=1 skal der være indgang på X2:32 for at give alarm 
+	  
+	  Hvis #33=2 flytter X2:30 til føler0
+	X2:31 flytter til føler1 osv.	  
+	  Register 2 skal være lig med antal følere
+	  
+	  #42 kan der stilles en tid inden alsrmen starter efter start på indgangen "
+LV937 (udledt),LV937,103,"Blitz3FlowAntal: REG 103 - Blitz3FlowAntal
+	  Antal følerer der tæller med på blitz 3 (X2:35)"
+LV937 (udledt),LV937,104,"Blitz4FlowStart: REG 104 - Blitz4FlowStart
+	  Blitzlampe udgang 4 (X2:36) hvilken føler er den første der tæller med til at give alarm
+	  Husk den første føler indgang hedder 0 (klemmme 1-2-3-4)
+	  HVIS det er klemme 81-82-83-84 skal 94=2
+	  
+	  Antal af følere indstilles i #105
+	  Husk hvis #33=1 skal der være indgang på X2:32 for at give alarm 
+	  
+	  Hvis #33=2 flytter X2:30 til føler0
+	X2:31 flytter til føler1 osv.	  
+	  Register 2 skal være lig med antal følere
+	  
+	  #42 kan der stilles en tid inden alsrmen starter efter start på indgangen"
+LV937 (udledt),LV937,105,"Blitz4FlowAntal: REG 105 - Blitz4FlowAntal
+	  Antal følerer der tæller med på blitz 4 (X2:34)"
+LV937 (udledt),LV937,106,"Blitz3Mode: REG 106 - Blitz3Mode X2:32
+	  0=udgang på 0V ved alarm
+	  1=Udgang på 24V ved alarm (defoult)
+	  2=Udgangen blinker
+	  
+	  HUSK der skal jumper i udgangen ellers er den diodeudgang"
+LV937 (udledt),LV937,107,"Blitz4Mode: REG 107 - Blitz4Mode X2:34
+	  0=udgang på 0V ved alarm
+	  1=Udgang på 24V ved alarm (defoult)
+	  2=Udgangen blinker
+	  
+	  HUSK der skal jumper i udgangen ellers er den diodeudgang"
+LV937 (udledt),LV937,108,"CtsMode: REG 108 - CTS mode
+	  Bruges med register 32=3/4
+	  CTS skal levere signal på X1:31
+	  Når CTS signal på X1:31 kommer slipper alle udgange
+	  I register #108 stilles til hvad der sker når cts ikke sender signal mere
+	  0=udgangen forbliver slukket
+	  1=Udgange tænder igen
+	  2=Udgange husker havd den var før cts Signal"
+LV937 (udledt),LV937,109,"PS1timeout: REG 109 - PS1timeout
+	  Bruges med register #32=3/4 og #113=2
+	  Tid i minutter hvor længe udgangen er tændt (forsinket frafald)
+	  Indgang kl.X2:30 udgang X2:32"
+LV937 (udledt),LV937,110,"PS2timeout: REG 110 - PS2timeout
+	  Bruges med register #32=3/4 og #113=2
+	  Tid i minutter hvor længe udgangen er tændt (forsinket frafald)
+	  Indgang kl.X2:31 udgang X2:33"
+LV937 (udledt),LV937,111,"PS3timeout: REG 111 - PS3timeout
+	  Tid i minutter hvor længe udgangen er tændt (forsinket frafald)"
+LV937 (udledt),LV937,112,"PS4timeout: REG 112 - PS4timeout
+	  Tid i minutter hvor længe udgangen er tændt (forsinket frafald)"
+LV937 (udledt),LV937,113,"PSToggle: REG 113 - PSToggle
+	  Indgange toggle til f.eks. P-sug (uden alarmpanel)
+	  0=ingen toggle
+	  1=Toggle med timer
+	  2=Toggle med timer (kan ikke slukkes igen kun på tid
+	  
+	  Tid stilles i #109-#110-#111-#112"
+LV937 (udledt),LV937,114,"TavsAlarmAktiv: REG 114 - TavsAlarmAktiv
+	  Tavs alarm (Mute)
+	  0=ingen tavs alarm
+	  1=Tavs alarm X2:35 
+	  2=Tavs alarm flytter til X2=34
+	  3=Fra modbus #212 (husk at stinkskabe også skal st til 3)
+	  4=Modbus flytter til #105
+	  5=Modbus reg#212 alle udgange går på det som 
+	  register #181 står til
+	  
+	  HVIS stinkskab står til 114=5 slukker styringen ved tavsalarm
+	  
+	  6=Register trækker/slipper relæ (se ¤44 for C1-C2)
+	  (BEMÆRK at tavsalarm bliver inveteret)
+	  Fra. v4418
+	  7=Register trækker/slipper relæ (se ¤44 for C1-C2)
+	  (Tavs alarm bliver ikke inviteret)
+	  "
+LV937 (udledt),LV937,115,"OffsetRampetid: REG 115 - OffsetRampetid 
+	  Hastighed (rampetid) på offset 
+	  
+	  BEMÆRK AF FRA VERSIN V4322 er #115 er opdelt således at
+	
+		#115 er den tid offset stiger med
+		#219 er den tid offset falder med (fra. vesion4322)"
+LV937 (udledt),LV937,116,"RumsugScale: REG 116 - RumsugScale
+	  Bruges ved øget luftskifte (KØLESIGNAL #67eller83>0)
+	  Indtast værdien af forskellen mellem min & max i m3/h af rumudsugningen
+	  "
+LV937 (udledt),LV937,117,"StartSerPanel: Bruges i tidligere versioner af alarmpaneler hvor følerne er monteret i LV937
+0=Føler 1 (kl.1-4) 
+1=Føler 2 (kl.71-74)
+2=Fæler 3 (kl.81-84)
+OSV.
+
+DVS. At hvs der står #117=1 vil det panel som har adresse 26 tage data fra føler 2 
+og panel adr.27 vil tage føler 3 osv"
+LV937 (udledt),LV937,118,"AntalSerPanel: Antal af serielle alarmpaneler incl. EnergiPanel
+1. panel skal have adresse 26 og energipanelet skal have højeste adresse.
+BEMÆRK at hvis der er serielle on/off motorer skal de have de første adresser fra 26 - Se register 188
+	  
+HUSK: ENERGIMODE KAN KUN AKTVERES HVIS 118 min står til minimum 1"
+LV937 (udledt),LV937,119,EnergiPanel: Antal energipaneler - HUSK højste adresse (se evt. #118)
+LV937 (udledt),LV937,120,"EnergiModeDelay: Tid inden rum går i energimode fra seneste pir registering
+Hvis der er et energipanel styres tiden derfra i kode #7 på energipanelet
+	  
+HUSK: ENERGIMODE KAN KUN AKTVERES HVIS #118 min står til min 1
+	  "
+LV937 (udledt),LV937,121,"StinkskabAndel: Energipanel 
+Til beregning af størrelses foreskel på Stinkskabe og OffsetA1 
+	  
+BEMÆRK DENNE KODE ER UDE AF DRIFT VED ØGET LUFTSKIFTE (KØLESIGNAL) #67>0 eller #83>0
+	  
+	  Eksempel:
+1 punktsug (PS): 200 m3 (PS_m3)
+1 stinkskab (SSK): 1200 m3 (SSK_m3)
+Reg. 121 og 122: 1000 (default)
+Stinkskab (alene) 100% åbent: energipanel viser 102 % (SSK_%)
+Punksug (alene) aktiveret: energipanel viser 4 % (PS_%)
+	
+1. Udregning af værdi for reg. 121:
+( 1000 * SSK_m3 * PS_% ) / ( PS_m3 * SSK_% ) = (1000 * 1200 * 4) / (200 * 102) = 235.
+Med stinkskab åbent og punktsug aktiveret (reg. 121 = 235) viser energipanel 28 % (aktuel_visning)
+
+Efterfølgende justeres i #122 således at der kommer 100% på enegipanelet
+
+Der er et regenark under teknikker/div.instruktioner/LV937/Enegrgipanel 121&122 som kan hjælpe
+	  "
+LV937 (udledt),LV937,122,"EnergipanelMax: Til at få energipanelet til at vise 100%
+	  
+	Eksenmpel
+Med stinkskab åbent og punktsug aktiveret (reg. 121 = 235) viser energipanel 28 % (aktuel_visning)
+Energipanel ønsket visning: 100 % (ønsket_visning)
+2. Udregning af værdi for reg. 122:
+( Energipanel_aktuel_visning / Energipanel_ønsket_visning ) * 1000 = (28 / 100) * 1000 = 280.
+	  "
+LV937 (udledt),LV937,123,"MBA3Scale: Den værdi som skal vises på MODBUS #206 for MAX Luftmængde i m3/h (indblæsning)
+
+Beregnet luftmængde. 
+	  
+Ved brug af serielle spjæld (LV949_4) kan den måle luftmængden i stedet
+	  
+BEMÆRK AT VED ØGET LUFTSKIFTE (KØLESIGNAL) #67>0 eller #83>0 er det incl. offset fra P-sug/LAF.
+		
+Hvis det er uden øget luftskifte (kølesingal) skal offset ikke til tillægges
+		
+STØRRELSEN I OFFSET KOMMER FRA #186
+	  "
+LV937 (udledt),LV937,124,"MBA4Scale: Den værdi som skal vises på MODBUS #210 for MAX Luftmængde i m3/h (udsugning)
+(ER MEGET SVÆRT AT FÅ TIL AT VIRKE)
+Beregnet luftmængde. Ved brug af serielle spjæld (LV949_4) kan den måle luftmængden i stedet"
+LV937 (udledt),LV937,125,"Rum1TrykSetp: # 125 Valg af setpunkt til trykregulering 
+
+0= Setpunktet kommer fra trykvisningspanel Analogt på kl. 14
+-1=Setpunktet kommer fra trykvisningspanel Analogt på kl. 14 med minus fortegn
+
+> 0 = setpunktet f.eks. 150=15 Pa
+< -1= setpunkt f.eks -150= -15Pa
+
+10000 + setpunkt kan det ændres fra MODBUS register 204  f.eks 10150 vil den starte med 15Pa indtil MODbus ændre det (FRA VER 4320)
+-10000 - setpunkt kan det ændres fra MODBUS register 204  f.eks -10150 vil den starte med -15Pa indtil MODbus ændre det (FRA VER 4320)
+Der skal komme et signal fra modbus hvert 5. Minut ellers går den tilbage til defoult som er det man taster ind +/-10000
+
+fra v.4412 kan der sendes et nyt setpunkt fra MODBUS #204 uden det opdateres. Der skal ligger 20000 oven i setpunket 
+eksempel. udgangspunkt 20Pa skal skal der stå 20200 kan også være negativt med -20Pa skal skal der stå -20200
+
+#29 skal være lig med 1,2,3,4 (4 er fra 4326)
+#126 skal st til 10 ved sereielle systemer ellers bruges Ain til setpunkt og tryk
+Se forklaring på 3126 ved program fra V4512
+
+#127 Scalering af analog indgang med setpunkt kl. 14
+#128 Scalering af analog indgang med tryk kl. 13
+#129 Kan forskyde setpunktet og tryk (f.eks når man regulere efter nul)
+
+#147 Antale serielle trykvisnings paneler fra adresse 80
+"
+LV937 (udledt),LV937,126,"Serielt trykvisning (Rum1LuftSetp) : # 126 Serielt trykvisning - 
+
+Fortegn Modbus reg. 203 og 205 ved at skriv -1 ved analogtrykvisning
+
+Fra version 4500 - Serielt trykvisning setpunkt = 10
+
+Fra vesion 4512 - Serielt trykvisning setpunkt
+
+Hvis programversionen på trykspjældet er max 3.29 skal der stå 10, og der vil kun komme hele tal på modbus #202
+
+Hvis programversionen på trykspældet er mindst 3.30 skal der stå 100, og der vil kunne vises komme tal på modbus #202
+
+
+#29 skal være lig med 1,2,3, (4 fra ver. 2324)
+#125 Valg af setpunktindgang
+#126 skal st til 10 ved sereielle systemer ellers bruges Ain til setpunkt og tryk
+#127 Scalering af analog indgang med setpunkt kl. 14
+#128 Scalering af analog indgang med tryk kl. 13
+#129 Kan forskyde setpunktet og tryk (f.eks når man regulere efter nul)
+
+#147 Antale serielle trykvisnings paneler fra adresse 80
+
+"
+LV937 (udledt),LV937,127,"Rum2TrykSetp: Scalering af analog indgang med setpunkt kl. 14
+
+10V = 1000
+
+#29 skal være lig med 1,2,3,(4) Fra ver 2324
+#125 Valg af setpunktindgang
+#126 Setpunktet kan komme fra seriellt trykvisning
+#127 Scalering af analog indgang med setpunkt kl. 14
+#128 Scalering af analog indgang med tryk kl. 13
+#129 Kan forskyde setpunktet og tryk (f.eks når man regulere efter nul)
+
+#147 Antal serielle trykvisnings paneler fra adresse 80
+
+"
+LV937 (udledt),LV937,128,"Rum2LuftSetp: Scalering af analog indgang med tryk kl. 13
+
+10V = 1000
+#29 skal være lig med 1,2,3,(4) Fra ver 2324
+#125 Valg af setpunktindgang
+#126 Setpunktet kan komme fra seriellt trykvisning
+#127 Scalering af analog indgang med setpunkt kl. 14
+#129 Kan forskyde setpunktet og tryk (f.eks når man regulere efter nul)
+
+#147 Antale serielle trykvisnings paneler fra adresse 80
+"
+LV937 (udledt),LV937,129,"TrykFunk: Trykvisning forskydning (regulering efter f.eks 0Pa)
+
+0=ikke aktivt
+tal som fratrækkes visnng på modbus og rumpanel 
+F.eks. hvis 0 er forskydt til -10Pa skal 129=100 så vil den fratrække 10Pa på modbus på setpunkt MB204 og tryk MB202
+
+#29 skal være lig med 1,2,3,(4 fra ver 2023)
+#125 Valg af setpunktindgang
+#126 Setpunktet kan komme fra seriellt trykvisning
+#127 Scalering af analog indgang med setpunkt kl. 14
+#128 Scalering af analog indgang med tryk kl. 13
+
+#147 Antale serielle trykvisnings paneler fra adresse 80
+
+"
+LV937 (udledt),LV937,130,Ver1020SerPanel: Bruges med gamle paneler
+LV937 (udledt),LV937,131,"OffsetScalePir: Størrelsen på offset på rumpir (X2:35)
+Bemærk at offsetet for PIR kan fjernes i binær kode for OFFSET
+A1=77, A2=78, A3=79, A4=80
+Den binær værdi af rumpir er 8192
+	  "
+LV937 (udledt),LV937,132,"ModbusBaudrate: Opsætning af COM2/MODBUS
+		even(lige) partity, 1 stopbit
+		0=9600
+		1=19200
+		2=38400
+		3=57600
+		
+		ODD (Ulige) Partity, 1 stopbil
+		10=9600
+		11=19200
+		12=38400
+		13=57600
+		
+		None (ingen) Partity, 2 stopbil
+		100=9600
+		101=19200
+		102=38400
+		103=57600
+		
+		None (ingen) Partity, 1 stopbil
+		1000=9600
+		1001=19200
+		1002=38400
+		1003=57600
+		
+	  "
+LV937 (udledt),LV937,133,"MBA3Offset: Den værdi som skal vises på MODBUS #206 for MIN Luftmængde i m3/h (indblæsning)
+Beregnet luftmængde. 
+	  
+Ved brug af serielle spjæld (LV949_4) kan den måle luftmængden i stedet
+	  
+BEMÆRK AT VED ØGET LUFTSKIFTE (KØLESIGNAL) #67>0 eller #83>0 er det incl. offset fra P-sug/LAF.
+		
+Hvis det er uden øget luftskifte (kølesingal) skal offset ikke til tillægges
+		
+STØRRELSEN I OFFSET KOMMER FRA #186"
+LV937 (udledt),LV937,134,"MBA4Offset: Beregnet udsuget luftmængde er meget svær og bruge
+	  Ved brug af serielle spjæld (LV949_4) kan den måle luftmængden i stedet"
+LV937 (udledt),LV937,135,"Dspl955Name_1: Bruges til rumpanel(Skejbysygehus og gasalarmer) 
+	  
+	  Bruges også til info om stinkskabe og global drift på modbus.
+		
+1=Stinkskab (HUSK VED SERIELLE StinkskabSPJÆLD SKAL DEN STÅ TIL 1)
+2=P-SUG (med blitz ikke P-SUGSpanel)
+3=Kemiskab (blitz)
+4=Laf
+5=tryk
+6=ATS med BLITZ
+7=Brandspjæld
+8=Serrielle P-SUG (LV952)
+9=gasalarm
+10=Spring over
+
+	  "
+LV937 (udledt),LV937,136,"Dspl955Name_2: Bruges til rumpanel(Skejbysygehus og gasalarmer) Bruges også til info om stinkskabe og global drift på modbus.
+		1=Stinkskab
+		2=P-SUG (med blitz ikke P-SUGSpanel)
+		3=Kemiskab (blitz)
+		4=Laf
+		5=tryk
+		6=ATS med BLITZ
+		7=Brandspjæld
+		8=Serrielle P-SUG (LV952)
+		9=gasalarm
+		10=Spring over"
+LV937 (udledt),LV937,137,"Dspl955Name_3: Bruges til rumpanel(Skejbysygehus og gasalarmer) Bruges også til info om stinkskabe og global drift på modbus.
+		1=Stinkskab
+		2=P-SUG (med blitz ikke P-SUGSpanel)
+		3=Kemiskab (blitz)
+		4=Laf
+		5=tryk
+		6=ATS med BLITZ
+		7=Brandspjæld
+		8=Serrielle P-SUG (LV952)
+		9=gasalarm
+		10=Spring over"
+LV937 (udledt),LV937,138,"Dspl955Name_4: Bruges til rumpanel(Skejbysygehus og gasalarmer) Bruges også til info om stinkskabe og global drift på modbus.
+		1=Stinkskab
+		2=P-SUG (med blitz ikke P-SUGSpanel)
+		3=Kemiskab (blitz)
+		4=Laf
+		5=tryk
+		6=ATS med BLITZ
+		7=Brandspjæld
+		8=Serrielle P-SUG (LV952)
+		9=gasalarm
+		10=Spring over"
+LV937 (udledt),LV937,139,"Dspl955Name_5: Bruges til rumpanel(Skejbysygehus og gasalarmer) Bruges også til info om stinkskabe og global drift på modbus.
+		1=Stinkskab
+		2=P-SUG (med blitz ikke P-SUGSpanel)
+		3=Kemiskab (blitz)
+		4=Laf
+		5=tryk
+		6=ATS med BLITZ
+		7=Brandspjæld
+		8=Serrielle P-SUG (LV952)
+		9=gasalarm
+		10=Spring over"
+LV937 (udledt),LV937,140,"Dspl955Name_6: Bruges til rumpanel(Skejbysygehus og gasalarmer) Bruges også til info om stinkskabe og global drift på modbus.
+		1=Stinkskab
+		2=P-SUG (med blitz ikke P-SUGSpanel)
+		3=Kemiskab (blitz)
+		4=Laf
+		5=tryk
+		6=ATS med BLITZ
+		7=Brandspjæld
+		8=Serrielle P-SUG (LV952)
+		9=gasalarm
+		10=Spring over"
+LV937 (udledt),LV937,141,"Dspl955Name_7: Bruges til rumpanel(Skejbysygehus og gasalarmer) Bruges også til info om stinkskabe og global drift på modbus.
+		1=Stinkskab
+		2=P-SUG (med blitz ikke P-SUGSpanel)
+		3=Kemiskab (blitz)
+		4=Laf
+		5=tryk
+		6=ATS med BLITZ
+		7=Brandspjæld
+		8=Serrielle P-SUG (LV952)
+		9=gasalarm
+		10=Spring over"
+LV937 (udledt),LV937,142,"Dspl955Name_8: Bruges til rumpanel(Skejbysygehus og gasalarmer) Bruges også til info om stinkskabe og global drift på modbus.
+		1=Stinkskab
+		2=P-SUG (med blitz ikke P-SUGSpanel)
+		3=Kemiskab (blitz)
+		4=Laf
+		5=tryk
+		6=ATS med BLITZ
+		7=Brandspjæld
+		8=Serrielle P-SUG (LV952)
+		9=gasalarm
+		10=Spring over"
+LV937 (udledt),LV937,143,"AntalSerStyring: Reg 143 Antal styringer som sumboksen skal spørge på bussen
+	  HUSK Sumboksen skal have den højeste adresse
+	  Hvis sumboksen har internefølere som skal give fejl på modbus/relæ skal den også spørge sig selv"
+LV937 (udledt),LV937,144,AntalSerTrykStyring: Bruges ikke
+LV937 (udledt),LV937,145,"RS485AdrMB: Reg 145 - Adresse RS484 på COM2 (MODBUS)
+	  HUSK VED Backnet =1
+	  Ved brug af serrielt stinkskabsspjæld=0"
+LV937 (udledt),LV937,146,"Hvilke værdier vises på COM2 (modbus / Backnet / stinkskabspjæld :  Reg 146 - Fra (v. 4304) hvilke værdiger visses på MODBUS/Backnet
+	Beregnes Binært
+	A1_Værdier 	=1
+	A2_Værdier	=2
+	A4_Værdier 	=4
+	TS_Værdier	=8
+	PS_Værdier	=16
+	A3_Værdier 	=32
+	SSK værdier	=64
+	Backnet Rumværdier= 128
+	
+	HVIS DET ER STINKSKAB SKAL DEN STÅ til 0
+	Default værdi er -1"
+LV937 (udledt),LV937,147,"AntalSerTrykVisning: Antal trykvisningpaneler på bussen
+	  Kan også bruges selv om der analogepanel (kræver LV952C)
+	  Muliggør at der skrives DOOR i pannelet når en dør åbnes"
+LV937 (udledt),LV937,148,"AntalSeralarmpanel: sereielt panel brugt på skejbysygehus og til gasalarm 
+		1=0n"
+LV937 (udledt),LV937,149,"MBA3OffsetMin: Styring af luftskifte i A3 via Modbus i trykregrede rum i min 
+	  Regulering af A3 via MODBUS#114
+	  kan stilles 0-100%
+	  Regulere kun A3
+	  
+	  F.eks. 
+	  A3 min=1,0V
+	  MODBUS#114=10
+	  A3 udgang 1,0V-0,1=0,9V
+	  "
+LV937 (udledt),LV937,150,"MBA3OffsetMax: Styring af luftskifte i A3 via Modbus i trykregrede rum i max 
+	  Regulering af A3 via MODBUS#114
+	  kan stilles 0-100%
+	  Regulere kun A3
+	  
+	  F.eks. 
+	  A3 max=5,0V
+	  MODBUS#114=10
+	  A3 udgang 5,0V-0,5=4,5V"
+LV937 (udledt),LV937,151,"RumPirInverteret: RUM PIR INVERTERING
+Invertering af fysiskPIR på X2:35 er på indgangen
+Invartering af MODBUS PIR er på funktionen - den opdateres altid med (1) MB303 når der er en person tilstede
+
+0=Rum pir X2:35 indgang ikke inverteret (NC) og MODBUS PIR funktion ikke inverteret (DVS at når MB ikke opdateres med 1 vil den ikke gå i energimode)
+
+1=Rum pir X2:35 indgang inverteret (NO) og MODBUS PIR funktion ikke inverteret   (DVS at når MB ikke opdateres med 1 vil den ikke gå i energimode)
+
+2=Rum pir X2:35 indgang ikke inverteret (NC) og MODBUS PIR funktion  inverteret (DVS at når MB ikke opdateres med 1 vil den gå i energimode)
+
+3=Rum pir X2:35 indgang inverteret (NO) og MODBUS PIR funktion  inverteret (DVS at når MB ikke opdateres med 1 vil den gå i energimode)
+
+PIR PÅ MODBUS OPDATERS PÅ MB303
+Fysisk PIR KAN LÆSES PÅ MB311
+ENERGIDRIFT KAN LÆSES PÅ MB306
+DER ER EN MULTIFUNKTION PÅ MB313
+
+HUSK: ENERGIMODE KAN KUN AKTVERES HVIS #118 min står til mindst 1
+
+#170 hvor tit skal modbuspir opdateres
+Ved funktion 151=0eller1 ved fysiskpir skal #170>0 
+"
+LV937 (udledt),LV937,152,"MaxLugeflytReg: Hvor meget AnalogIndgang skal flyttes før styringen går ud af enegimode
+	  HUSK VED KØLESIGNAL 67eller83>0 skal den ændes til 1050"
+LV937 (udledt),LV937,153,LugeFlytSpring: Udgået
+LV937 (udledt),LV937,154,"PsugOffsetScale1: Størrelsen på sereielle offset 1 (Adr. 26)
+
+0-1000 kan være negativt 
+
+#3 = størrelse på offeset A3
+#47 = størrelse på offeset A1
+#48 = størrelse på offeset A2
+#49 = størrelse på offeset A4
+#162-#163-#164-#165. Binærværdier for A1-A4
+
+"
+LV937 (udledt),LV937,155,"PsugOffsetScale2: Størrelsen på sereielle offset 2 (Adr. 27)
+
+0-1000 kan være negativt 
+
+#3 = størrelse på offeset A3
+#47 = størrelse på offeset A1
+#48 = størrelse på offeset A2
+#49 = størrelse på offeset A4
+#162-#163-#164-#165. Binærværdier for A1-A4"
+LV937 (udledt),LV937,156,"PsugOffsetScale3: Størrelsen på sereielle offset 3 (Adr. 28)
+
+0-1000 kan være negativt 
+
+#3 = størrelse på offeset A3
+#47 = størrelse på offeset A1
+#48 = størrelse på offeset A2
+#49 = størrelse på offeset A4
+#162-#163-#164-#165. Binærværdier for A1-A4"
+LV937 (udledt),LV937,157,"PsugOffsetScale4: Størrelsen på sereielle offset 4 (Adr. 29)
+
+0-1000 kan være negativt 
+
+#3 = størrelse på offeset A3
+#47 = størrelse på offeset A1
+#48 = størrelse på offeset A2
+#49 = størrelse på offeset A4
+#162-#163-#164-#165. Binærværdier for A1-A4"
+LV937 (udledt),LV937,158,"PsugOffsetScale5: Størrelsen på sereielle offset 5 (Adr. 30)
+
+0-1000 kan være negativt 
+
+#3 = størrelse på offeset A3
+#47 = størrelse på offeset A1
+#48 = størrelse på offeset A2
+#49 = størrelse på offeset A4
+#162-#163-#164-#165. Binærværdier for A1-A4"
+LV937 (udledt),LV937,159,"PsugOffsetScale6: Størrelsen på sereielle offset 6 (Adr. 31)
+
+0-1000 kan være negativt 
+
+#3 = størrelse på offeset A3
+#47 = størrelse på offeset A1
+#48 = størrelse på offeset A2
+#49 = størrelse på offeset A4
+#162-#163-#164-#165. Binærværdier for A1-A4"
+LV937 (udledt),LV937,160,"PsugOffsetScale7: Størrelsen på sereielle offset 7 (Adr. 32)
+
+0-1000 kan være negativt 
+
+#3 = størrelse på offeset A3
+#47 = størrelse på offeset A1
+#48 = størrelse på offeset A2
+#49 = størrelse på offeset A4
+#162-#163-#164-#165. Binærværdier for A1-A4"
+LV937 (udledt),LV937,161,"PsugOffsetScale8: Størrelsen på sereielle offset 8 (Adr. 32-78)
+
+0-1000 kan være negativt 
+
+BEMÆRK at efterfølgende adresser vil have samme størrelse som denn
+
+#3 = størrelse på offeset A3
+#47 = størrelse på offeset A1
+#48 = størrelse på offeset A2
+#49 = størrelse på offeset A4
+#162-#163-#164-#165. Binærværdier for A1-A4"
+LV937 (udledt),LV937,162,"PsugOffsetA1Enable: BINÆR OFFSET fra sereielle offset (P-SUGs paneler) til A1
+Til at beregne hvilke offset det skal være aktive på A1
+GÆLDER KUN FOR OFFSET PÅ RS485 BUS  - FOR DIGITALE INDGANG-SE REG77
+Værdierne skal ligges sammem for at de er med
+ADR 26 = 1 Ofsset 1 (#154)
+ADR 27 = 2 Ofsset 2 (#155)
+ADR 28 = 4 Ofsset 3 (#156)
+ADR 29 = 8 Ofsset 4 (#157)
+ADR 30 = 16 Ofsset 5 (#158)
+ADR 31 = 32 Ofsset 6 (#159)
+ADR 32 = 64 Ofsset 7 (#160)
+ADR 33 = 128 Ofsset 8 (#161)
+ADR 34 = 256
+ADR 35 = 512
+ADR 36 = 1024
+ADR 37 = 2048
+ADR 38 = 4096
+ADR 39 = 8192   
+
+32767 defoult værdi
+
+#47 Størrelsen på offset A1
+#154 - 161 Offsetscale sereielle
+
+"
+LV937 (udledt),LV937,163,"PsugOffsetA2Enable: BINÆR OFFSET fra sereielle offset (P-SUGs paneler) til A2
+Til at beregne hvilke offset det skal være aktive på A2
+GÆLDER KUN FOR OFFSET PÅ RS485 BUS  - FOR DIGITALE INDGANG-SE REG78
+Værdierne skal ligges sammem for at de er med
+ADR 26 = 1 Ofsset 1 (#154)
+ADR 27 = 2 Ofsset 2 (#155)
+ADR 28 = 4 Ofsset 3 (#156)
+ADR 29 = 8 Ofsset 4 (#157)
+ADR 30 = 16 Ofsset 5 (#158)
+ADR 31 = 32 Ofsset 6 (#159)
+ADR 32 = 64 Ofsset 7 (#160)
+ADR 33 = 128 Ofsset 8 (#161)
+ADR 34 = 256
+ADR 35 = 512
+ADR 36 = 1024
+ADR 37 = 2048
+ADR 38 = 4096
+ADR 39 = 8192   
+
+32767 defoult værdi
+
+#48 Størrelsen på offset A2
+#154 - 161 Offsetscale sereielle"
+LV937 (udledt),LV937,164,"PsugOffsetA3Enable: BINÆR OFFSET fra sereielle offset (P-SUGs paneler) til A3
+	  Til at beregne hvilke offset det skal være aktive på A3
+GÆLDER KUN FOR OFFSET PÅ RS485 BUS - FOR DIGITALE INDGANG-SE REG79
+Værdierne skal ligges sammem for at de er med
+ADR 26 = 1 Ofsset 1 (#154)
+ADR 27 = 2 Ofsset 2 (#155)
+ADR 28 = 4 Ofsset 3 (#156)
+ADR 29 = 8 Ofsset 4 (#157)
+ADR 30 = 16 Ofsset 5 (#158)
+ADR 31 = 32 Ofsset 6 (#159)
+ADR 32 = 64 Ofsset 7 (#160)
+ADR 33 = 128 Ofsset 8 (#161)
+ADR 34 = 256
+ADR 35 = 512
+ADR 36 = 1024
+ADR 37 = 2048
+ADR 38 = 4096
+ADR 39 = 8192   
+
+32767 defoult værdi
+
+#3 Størrelsen på offset A3
+#154 - 161 Offsetscale sereielle"
+LV937 (udledt),LV937,165,"PsugOffsetA4Enable: BINÆR OFFSET fra sereielle offset (P-SUGs paneler) til A4
+Til at beregne hvilke offset det skal være aktive på A4
+GÆLDER KUN FOR OFFSET PÅ RS485 BUS - FOR DIGITALE INDGANG-SE REG80
+Værdierne skal ligges sammem for at de er med
+ADR 26 = 1 Ofsset 1 (#154)
+ADR 27 = 2 Ofsset 2 (#155)
+ADR 28 = 4 Ofsset 3 (#156)
+ADR 29 = 8 Ofsset 4 (#157)
+ADR 30 = 16 Ofsset 5 (#158)
+ADR 31 = 32 Ofsset 6 (#159)
+ADR 32 = 64 Ofsset 7 (#160)
+ADR 33 = 128 Ofsset 8 (#161)
+ADR 34 = 256
+ADR 35 = 512
+ADR 36 = 1024
+ADR 37 = 2048
+ADR 38 = 4096
+ADR 39 = 8192   
+
+32767 defoult værdi
+
+#4 Størrelsen på offset A4
+#154 - 161 Offsetscale sereielle"
+LV937 (udledt),LV937,166,"StinkSkabScale: Bruges i forbindelse med øgetluftskifte funktion(kølesignal) 67 eller 83>0
+	  
+	  Værdien af m3/h fra max m3/h af stinkskabe fra trukket min m3/h
+	  Eksemepel 2 stinkskabe 200-1200 m3/h indtast 2000
+	  "
+LV937 (udledt),LV937,167,"IblScale: Bruges i forbindelse med øgetluftskifte funktion(kølesignal) 67 eller 83>0
+	  
+	  Værdien af m3/h fra max m3/h af indblæsningsluftmængde (incl offset) fra trukket min m3/h
+	  Eksemepel indblæsning  200-2200 m3/h indtast 2000"
+LV937 (udledt),LV937,168,LysSlukPuls: Puls længde ved pir tid udløb
+LV937 (udledt),LV937,169,"MMPause: Tid hvorlænge komminkation på bussen er stoppet. 
+	  Indbygget i denne software"
+LV937 (udledt),LV937,170,"MBRumPirDelay: Den der i sek. max må gennemel pulser fra modbus Pir
+
+DVS at styringen ikke går i energimode hvis MODBUS #303 ikke opdateres med et (1)
+Se også #151
+		
+0=skal Modbus ikke pulse en værdi men blot sende et (1) en gang
+		
+HUSK: ENERGIMODE KAN KUN AKTVERES HVIS #118 min står til mindst 1
+
+HVIS DER KUN ER HÅRDTFORTRÅDET PIR TIL X2:35 Skal 170>1
+		"
+LV937 (udledt),LV937,171,"BacNet DeviceID første 2 ciffre 74XXXX: BacNet DeviceID første 2 ciffre 74XXXX
+	  Eftefølgende ciffre skrives i register #192
+	  
+	  Dette register har tideligere været benyttet til MODBUSrelæ - se register 44
+	  
+	  "
+LV937 (udledt),LV937,172,"A1MinOut: Den mindste værdi A1 kan komme ned på
+	  F.eks. 100 så kan A1 ikke blive mindre en 1V"
+LV937 (udledt),LV937,173,"A2MinOut: Den mindste værdi A2 kan komme ned på
+	  F.eks. 100 så kan A1 ikke blive mindre en 1V"
+LV937 (udledt),LV937,174,"RumsugSignal: Bruges med øgetluftskifte(kølesignal) HVIS 67el83=13
+	  Værdien af et fast siganl til beregning og test af kølesignal
+	  #175 kan fratrække når der er rumpir drift
+	  
+	  "
+LV937 (udledt),LV937,175,"RumsugOffset: Bruges med øgetluftskifte(kølesignal) HVIS 67el83=13
+	  
+	  værdien af #175 kan fratrække værdien af #174 når der er rumpir drift"
+LV937 (udledt),LV937,176,"LugePosDrift: Automatsik drift på stinkskabstyring når lugen åbnes.
+	  0-1000 = 0-100% Stinkskabet kan kun slukkes når lugen er lukket.
+	  Hvis der intastes et lige tal f.eks. 200 vil den røde lampe tænde når ssk er slukket
+	  Hvis der indtastes er ulige tal f.eks 2001 vil den røde lampe ikke tænde.
+	  I begge tilfælde vil styringen gå i drift når lugen åbnes mere end 20%
+	  
+	  "
+LV937 (udledt),LV937,177,"AinNoTemp: Temperaturmåling eller analog luftmængde fra klemme 5 på motoren
+	  via analog input nr. 1-10 ( input nr. bestemt af setupreg. 177 ).
+		Visning af temperatur i MODBUS reg. 307 ( visning 0..1000 / 0,0..100,0 grd.).
+		Beregning af værdier for setupreg. #190 og #191 før version 4.168 var det #75,76"
+LV937 (udledt),LV937,178,"X1RelMode: Funktionen af (lille)Relæ på X1
+	  
+1= Driftrelæ trækker
+2 = Alarmrelæ trækker  vælger i#59 hvilke alarmer der kommer med
+3=Offset relæ trækker
+4=PIR relæ
+5=MODBUS REGISTER 209 trækker relæet fra version 4511 tidligere Høj/LAV relæ
+6=X2:30 trækker relæ (HUSK AT #36=1 & #33=1)
+7=X1:31 trækker relæ
+8= MODBUS (TAVS ALARM) relæ fra modbusregister 212 HUSK#114 til 6
+9=Relæ trækker ved energidrift (59 står på 1)
+
+11= Driftrelæ slipper
+12 = Alarmrelæ slipper (vælger i#59 hvilke alarmer der kommer med
+13=Offset relæ slipper
+14=PIR relæ slipper
+15=MODBUS REGISTER 209 slipper relæet fra version 4511 tidligere Høj/LAV relæ
+16=X2:30 slipper relæ
+17=X1:31 slipper relæ
+18= MODBUS slipper fra register ???? #114 til ????
+19=Relæ slipper ved energidrift (59 står på 1)
+
+
+HUSK hvis fejl fra alle PG9 følere skal med ud på relæ skal 41=1
+
+LYS med dimmerfunktion (potentialefrit 937)
+178=3, 57=1,35=11
+
+#59= Hvordan virker fejlrelæ
+#178= lille relæ på X1
+#179 = Lille relæ på X2
+Bemærk man kan ikke bruge samme funktion for C1/C2 og de små relæer, ændret så det er muligt fra v.4501
+	  "
+LV937 (udledt),LV937,179,"X2RelMode: Funktionen af (lille)Relæ på X2kort
+	  
+1= Driftrelæ trækker
+2 = Alarmrelæ trækker  vælger i#59 hvilke alarmer der kommer med
+3=Offset relæ trækker
+4=MODBUS REGISTER 209 trækker relæet fra version 4511 tidligere Høj/LAV relæ
+5=Høj/LAV relæ
+6=X2:30 trækker relæ (HUSK AT #36=1 & #33=1)
+7=X1:31 trækker relæ
+8= MODBUS (TAVS ALARM) relæ fra modbusregister 212 HUSK#114 til 6
+9=Relæ trækker ved energidrift (59 står på 1)
+
+11= Driftrelæ slipper
+12 = Alarmrelæ slipper (vælger i#59 hvilke alarmer der kommer med
+13=Offset relæ slipper
+14=PIR relæ slipper
+15=MODBUS REGISTER 209 slipper relæet fra version 4511 tidligere Høj/LAV relæ
+16=X2:30 slipper relæ
+17=X1:31 slipper relæ
+18= MODBUS slipper fra register ???? #114 til ????
+19=Relæ slipper ved energidrift (59 står på 1)
+
+
+HUSK hvis fejl fra alle PG9 følere skal med ud på relæ skal 41=1
+
+#59= Hvordan virker fejlrelæ
+#178= lille relæ på X1
+#179 = Lille relæ på X2
+Bemærk man kan ikke bruge samme funktion for C1/C2 og de små relæer, ændret så det er muligt fra v.4501"
+LV937 (udledt),LV937,180,TrykAlarmDelay: Forsinkelse af rumtryk alarm på MODBUS / RELÆ
+LV937 (udledt),LV937,181,"MBAoutMin: 181 - MBAoutMin
+Udgangsværdi på alle udgane ifm tavsalarm dvs. alt går på 0V
+0=ikke aktivt
+>1=alle udgange går på den værdi der står i #181 når der er tavs Alarm. 
+	  
+	  EKS. #181=1  => 0,01V eller 600 => 6,0V på alle udgange
+	  HUSK #114=5
+	  "
+LV937 (udledt),LV937,182,FlowInputA1Min: Min A1 fra Føler se #60
+LV937 (udledt),LV937,183,FlowInputA1Max: Max A1 fra Føler se #60
+LV937 (udledt),LV937,184,"A3OutMax: Værdi som A3 ikke kan overstige
+	  0=ikke aktivt
+	  værdi (800) = 8V som A3 så ikke kan gå over.
+	  0-1000 = 0-10V  
+	  "
+LV937 (udledt),LV937,185,"EnergiModeOffsetAir: Den værdi der fratrækkes på MODBUS beregnet luftmængde ved energidrift
+	  f.eks -500 så fratrækkes der 500m3/h på MODBUS#206 beregnet luftmængde
+	  
+	  "
+LV937 (udledt),LV937,186,"OffsetAirPrV: Offset lufmængden på beregnet luftmængde på modbus #206
+	  Indstiller hvor stor værdien er af offsetet 
+	  f.eks 500 Så vil 1V=500m3/h
+	  
+	  Bruges ogse ifm måling af sammelede luftmængde på BUS på MODBUS#(samlet luftmængde #??) hvis 
+	  der er on/off motorer"
+LV937 (udledt),LV937,187,"GasDetectType: GAS ALARM på rumpanel (SKEJBY)
+	  X2:30 Advarsel sensor 1
+	  X2:31 Alarm sensor 1
+	  X2:32 Advarsel sensor 2
+	  X2:33 Alarm sensor 2
+	  
+	  1=ILT
+	  2=Metan
+	  3=Hydrogen
+	  4=Co2
+	  Ved føler til tilægges
+	  256=ILT plus værdi af sensor 1
+	  512=Metan plus værdi af sensor 1
+	  768=Hydrogen plus værdi af sensor 1
+	  1024Co2 plus værdi af sensor 1
+	  Eksempel
+	  Ilt på sensor 1 og methan på sensor 2
+	  1+512=513
+	  
+	  HUSK 
+	  #148=1 for et rumpanel
+	  #135= 9 GAS
+	  #136= 9 GAS hvis der er 2 sensore
+	  
+	  VISES OGSÅ PÅ MODBUS #308 Sensor 1
+	  0=OK, 1 Advarsel, 2=Alarm
+	  
+	  VISES OGSÅ PÅ MODBUS #309 Sensor 2
+	  0=OK, 1 Advarsel, 2=Alarm
+	  "
+LV937 (udledt),LV937,188,"SerPsug949Nbr: Antal serielle motorer til P-sug, LAF
+	  1.ciffer = fortæller hvilket motor der høre til første seriellepanel (Antal Laf+1)
+	  3. ciffer = fortæller det samlede antal serielle on/offmotorer
+		eksembel: 2 LAF og 2 P-sug = 304
+		2 stk LAF og 5 P-sug + 1 kemi = 308 (Kemi er med seriell mot og panel) som P-sug
+		
+		Bemærk at alle on/off motorerne skal have adresser fra 26
+		eksembel 2Laf og 2 P-sug (#188=304)
+		LAF1 motor=adr.26
+		LAF2 motor=adr.27
+		P-SUG1 motor=adr.28
+		P-SUG2 motor=adr.29
+		P-SUG1 alarmpanel=adr.30
+		P-SUG2 alarmpanel2=adr.31
+		Herefter andre P-sug og EnergiPanel
+	  "
+LV937 (udledt),LV937,189,"FlowAlarmUdrift: Flowalarm også aktivt ved slukkest skab
+	  0=ingen alarm ved slukket stinkskab
+	  1=Alarm er aktivt selv om stinkskabt er slukket"
+LV937 (udledt),LV937,190,"MinAinTempMB: Bruges med analog måling af luftmængde eller analog min temp på modbus #307
+	  DVS #177 Skal stå til hvilken Ain der kommer signal på (0-9).
+	  Her indstilles min
+	  Beregning af værdier for setupreg. 190 og 191.
+
+		Anvendte værdier i beregning:
+		MB_0V: ønsket værdi i MBreg. 307 ved 0V input ( f.eks 150 )
+		MB_10V: ønsket værdi i MBreg. 307 ved 10V input ( f.eks 300 )
+		AD_10V: kalibreringskonstant (A/D værdi ved 10V input, f.eks 925)
+		reg. 190 = - (MB_0V / (MB_10V – MB_0V)) * AD_10V
+		reg. 191 = (1023 - MB_0V) / (MB_10V – MB_0V) * AD_10V
+
+	eks. 1:
+	0..10V / 15,0..30,0grd (feks. SN921 temperaturføler)
+	reg. 190 = - ( 150 / (300-150) ) * 925 = -925
+	reg. 191 = (1023 - 150) / (300-150) * 925 = 5384
+	eks. 2:
+	0..4V / 0..2000m3 -> 0..10V / 0..5000m3
+	reg. 190 = 0
+	reg. 191 = (1023 - 0) / (5000 - 0) * 925 = 189
+	  
+	  "
+LV937 (udledt),LV937,191,"MaxAinTempMB: Bruges med analog måling af luftmængde eller analog MAX temp på modbus #307
+	  DVS #177 Skal stå til hvilken Ain der kommer signal på (0-9).
+	  Her indstilles min
+	  Beregning af værdier for setupreg. 190 og 191.
+
+		Anvendte værdier i beregning:
+		MB_0V: ønsket værdi i MBreg. 307 ved 0V input ( f.eks 150 )
+		MB_10V: ønsket værdi i MBreg. 307 ved 10V input ( f.eks 300 )
+		AD_10V: kalibreringskonstant (A/D værdi ved 10V input, f.eks 925)
+		reg. 190 = - (MB_0V / (MB_10V – MB_0V)) * AD_10V
+		reg. 191 = (1023 - MB_0V) / (MB_10V – MB_0V) * AD_10V
+
+	eks. 1:
+	0..10V / 15,0..30,0grd (feks. SN921 temperaturføler)
+	reg. 190 = - ( 150 / (300-150) ) * 925 = -925
+	reg. 191 = (1023 - 150) / (300-150) * 925 = 5384
+	eks. 2:
+	0..4V / 0..2000m3 -> 0..10V / 0..5000m3
+	reg. 190 = 0
+	reg. 191 = (1023 - 0) / (5000 - 0) * 925 = 189"
+LV937 (udledt),LV937,192,"BacNetDeviceID: BacNet DeviceID sidste 4 ciffre XX0000
+	  2 første ciffre skrives i register #171"
+LV937 (udledt),LV937,193,RS485AdrBACnet: RS485 adressen
+LV937 (udledt),LV937,194,"BACnetBaudrate: Hastigheden for Backnet
+		1=19200
+		2=38400
+		3=57600
+		4=76800
+		
+		
+	  "
+LV937 (udledt),LV937,195,A1AntalSP: Antal sereille spjæld på A1
+LV937 (udledt),LV937,196,A2AntalSP: Antal sereille spjæld på A2
+LV937 (udledt),LV937,197,A3AntalSP: Antal sereille spjæld på A3
+LV937 (udledt),LV937,198,"A4AntalSP: Antal sereille spjæld på A4
+	  HUSK at evt. stinkskabsspjæld også tæller med ud på MODBUS/Backnet
+	  	  "
+LV937 (udledt),LV937,199,TSAntalSP: Bruges ikke
+LV937 (udledt),LV937,200,SSKAntal: Antal sereille stinskabe som skal vise værdier op MODBUS/Backnet
+LV937 (udledt),LV937,201,RVDAntal: Hvormange af de 10 efterfølgende (rumværdier) registre skal vises på Backnet
+LV937 (udledt),LV937,202,BacNetVal_1: Hvilket MODBUS register skal vises som rumværdi 1 på Backnet
+LV937 (udledt),LV937,203,BacNetVal_2: Hvilket MODBUS register skal vises som rumværdi 2 på Backnet
+LV937 (udledt),LV937,204,BacNetVal_3: Hvilket MODBUS register skal vises som rumværdi 3 på Backnet
+LV937 (udledt),LV937,205,BacNetVal_4: Hvilket MODBUS register skal vises som rumværdi 4 på Backnet
+LV937 (udledt),LV937,206,BacNetVal_5: Hvilket MODBUS register skal vises som rumværdi 5 på Backnet
+LV937 (udledt),LV937,207,BacNetVal_6: Hvilket MODBUS register skal vises som rumværdi 6 på Backnet
+LV937 (udledt),LV937,208,BacNetVal_7: Hvilket MODBUS register skal vises som rumværdi 7 på Backnet
+LV937 (udledt),LV937,209,BacNetVal_8: Hvilket MODBUS register skal vises som rumværdi 8 på Backnet
+LV937 (udledt),LV937,210,BacNetVal_9: Hvilket MODBUS register skal vises som rumværdi 9 på Backnet
+LV937 (udledt),LV937,211,BacNetVal_10: Hvilket MODBUS register skal vises som rumværdi 10 på Backnet
+LV937 (udledt),LV937,212,Com2Master: Bruges når COM2 porten skal bruges til et stinkskabspjæld
+LV937 (udledt),LV937,213,MBReg310Offset: Til justering af modbus målt samlet luftmængde
+LV937 (udledt),LV937,214,MBReg310Gain: Til justering af modbus målt samlet luftmængde
+LV937 (udledt),LV937,215,MBReg312Offset: Til justering af modbus målt samlet luftmængde
+LV937 (udledt),LV937,216,MBReg312Gain: Til justering af modbus målt samlet luftmængde
+LV937 (udledt),LV937,217,"InDigSignalMask: Vælg hvike digitale indgange der kan trække et offsetrelæ - binært.
+HUSK f.eks register44=3 for relæ C1-C2
+
+DIO_X2_30		1	0x0001	1
+DIO_X2_31		1	0x0002	2
+DIO_X2_32		1	0x0004	4
+DIO_X2_33		1	0x0008	8
+DIO_X2_34		1	0x0010	16
+DIO_X2_35		1	0x0020	32
+DIO_X2_36		1	0x0040	64
+DIO_X2_37		1	0x0080	128
+DIO_X1_31		1	0x0200	512
+DIO_X1_32		1	0x0400	1024
+DIO_X1_33		1	0x0800	2048
+DIO_X1_34		1	0x1000	4096
+DIO_X1_35		1	0x2000	8192
+DIO_X1_36		1	0x4000	16384
+"
+LV937 (udledt),LV937,218,"BusSignalMask: Vælg hvike serielle panel på BUS der kan trække et offsetrelæ - binært.
+HUSK f.eks register44=3 for relæ C1-C2
+BUS	Note	Set/Clr		
+BUS_R0_00	26	0	0x0001	1
+BUS_R0_01	27	1	0x0002	2
+BUS_R0_02	28	1	0x0004	4
+BUS_R0_03	29	1	0x0008	8
+BUS_R0_04	30	1	0x0010	16
+BUS_R0_05	31	1	0x0020	32
+BUS_R0_06	32	1	0x0040	64
+BUS_R0_07	33	1	0x0080	128
+				
+BUS_R0_08	34	0	0x0100	256
+BUS_R0_09	35	0	0x0200	512
+BUS_R0_10	36	0	0x0400	1024
+BUS_R0_11	37	0	0x0800	2048
+BUS_R0_12	38	0	0x1000	4096
+BUS_R0_13	39	0	0x2000	8192
+BUS_R0_14	40	0	0x4000	16384
+"
+LV937 (udledt),LV937,219,"Rampetid ned ved offset: rampetid når offset trækker fra (fra version 4322)
+	  rampetid op se register 115"
+LV937 (udledt),LV937,220,"MODBUS reg106 hvilke paneler skal sætte et drift: Hvike serielle paneler fra adresse 26 skal sætte drift i MODBUS #106. Binær tal (fra version 4325)
+BUS	Note	Set/Clr		
+BUS_R0_00	26	0	0x0001	1
+BUS_R0_01	27	1	0x0002	2
+BUS_R0_02	28	1	0x0004	4
+BUS_R0_03	29	1	0x0008	8
+BUS_R0_04	30	1	0x0010	16
+BUS_R0_05	31	1	0x0020	32
+BUS_R0_06	32	1	0x0040	64
+BUS_R0_07	33	1	0x0080	128
+				
+BUS_R0_08	34	0	0x0100	256
+BUS_R0_09	35	0	0x0200	512
+BUS_R0_10	36	0	0x0400	1024
+BUS_R0_11	37	0	0x0800	2048
+BUS_R0_12	38	0	0x1000	4096
+BUS_R0_13	39	0	0x2000	8192
+BUS_R0_14	40	0	0x4000	16384
+"
+LV937 (udledt),LV937,221,"MODBUS registre 800 (alarmpanler): Register #nr. 221 - MODBUS registre 800 (alarmpanler)
+	  Fra: V.4416
+Tilføjet MODBUS gruppe registre i 800,810,820,830. 
+Viser data fra 400 og frem, 
+men fordelt på Kemiskabe, sugebokse, andet udsugning og punktsug. 
+HUSK at adresserne skal komme i denne rækkefølge.
+Værdien ABC = 
+A=andet (f.eks. emhætter)(800-), 
+B=Sugebokse(810-), 
+C=kemiskabe (800-)  
+resten er P-SUG(830-) 
+Eksempel : 2 kemiskabe, 1 sugeboks, 1 emhætte, 3 PSUG.
+Værdi #221=112
+Kemiskabe (adresse 26,27) kommer ud på MB 800,801
+Sugeboks (Adr. 28) kommer ud på MB 810
+Emhætte (Adr. 29) kommer ud på MB 820
+P-SUG (Adr. 30,31,32) kommer ud på MB 830,831,832
+	
+Bemærk at der ikke skal skrives nul som første ciffer
+Så hvis der kun er 1 kemi og 1 P-Sugeboks
+Skal værdien i reg #221 være 1
+Så vil Kemiskab (adr. 26) komme ud på MB 800
+og P-Sug (Adr. 27) komme på MB 830"
+LV937 (udledt),LV937,222,"MODBUS registre 106(Stinkskabe): Register 222 - Hvilke modbus adesser kan sætte drift i MB106
+	  Fra V. 4417
+SSK 01 Adr. 1 	= 1
+SSK 02 Adr. 2	= 2
+SSK 03 Adr. 3	= 4
+SSK 04 Adr. 4	= 8
+SSK 05 Adr. 5 	= 16
+SSK 06 Adr. 6	= 32
+SSK 07 Adr. 7	= 64
+SSK 08 Adr. 8	= 128
+SSK 09 Adr. 9	= 254
+SSK 10 Adr. 10	= 512
+
+Eksempel. SSK 2,4,7 skal sætte drift på MB106	  	  
+Værdi i #222=2+8+64=74
+
+Hvis værdien er 0 er kan ingen Stinskakbe sætte drift i MB106 global drift
+Defoult værdi = -1
+"
+LV937 (udledt),LV937,223,"Function of a 230V relay (LIGHT): Register 223 - Funktionen af lys Relæ
+	  Fra V. 4501
+0=Lys Relæ
+1=Trækker med C1/C2
+2=trækker med lille relæ på X1
+3=trækker med lille relæ på X2kort
+
+10=Invteret lys Relæ
+11=Inviteret i forhold til C1/C2
+12=Inverteret i forhold til lille relæ X1
+13=Inverteret i forhold til lille relæ X2
+
+Defoult værdi = 0
+"

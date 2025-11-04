@@ -1,0 +1,301 @@
+[
+  {
+    "Id": "ProtocolVer",
+    "Type": "1.00",
+    "Protocol version used": [ "1.00"]
+  },
+  {
+    "Id": "X2:30",
+    "Type": "Offset 1 (NO)",
+    "Index": 1,
+    "Bit": 1,
+    "SuggestedTypes": [ "Offset 1 (NO)", "Dørkontakt 1 (NC)"]
+  },
+  {
+    "Id": "X2:31",
+    "Type": "Offset 2 (NO)",
+    "Index": 1,
+    "Bit": 2,
+	"SuggestedTypes": [ "Offset 2 (NO)","Dørkontakt 2 (NC)", "DO Alarm Blitz 2", "DO Alarm Blitz 1" ]
+  },
+  {
+    "Id": "X2:32",
+    "Type": "Dørkontakt 1 (NC)(ved kun en dørkontakt)",
+    "Index": 1,
+    "Bit": 3,
+	"SuggestedTypes": [ "Offset 3 (NO)(PAS PÅ Vikrer kun med #32=5)", "Dørkontakt 3 (NC)", "Dørkontakt 1 (NC)(ved kun en dørkontakt)"]
+  },
+  {
+    "Id": "X2:33",
+    "Type": "Offset 4 (NO)",
+    "Index": 1,
+    "Bit": 4,
+	"SuggestedTypes": [ "Offset 4 (NO)", "Dørkontakt 4 (NC)","Fejl LAF (NO)"]
+  },
+  {
+    "Id": "X2:34",
+    "Type": "Offset 5",
+    "Index": 1,
+    "Bit": 5,
+	"SuggestedTypes": [ "Offset 5(NO)","Afstil lyd (NO)","DO Alarm Blitz 4"]
+  },
+  {
+    "Id": "X2:35",
+    "Type": "Rumpir",
+    "Index": 1,
+    "Bit": 6,
+	"SuggestedTypes": [ "Rumpir (NC)","Afstil lyd (NO)","DO Alarm Blitz 3"]
+  },
+  {
+    "Id": "X2:36",
+    "Type": "DO Alarm Blitz 2",
+    "Index": 1,
+    "Bit": 7,
+	"SuggestedTypes": [ "D0 Afstil lyd ","DO Alarm Blitz 2"]
+  },
+  {
+    "Id": "X2:37",
+    "Type": "DO Alarm Blitz 1",
+    "Index": 1,
+    "Bit": 8,
+  },
+  {
+    "Id": "X1:30",
+    "Type": "Do alarmlampe panel",
+    "Index": 1,
+    "Bit": 9,
+	"SuggestedTypes": [ "Do alarmlampe panel","Offset 10 (NO)"]
+  },
+  {
+    "Id": "X1:31",
+    "Type": "DI bagtryksalarm",
+    "Index": 1,
+    "Bit": 10,
+	"SuggestedTypes": [ "DI bagtryksalarm (NO)","Offset 11 (NO)"]
+  },
+  {
+    "Id": "X1:32",
+    "Type": "Do MAX lampe (GUL) panel",
+    "Index": 1,
+    "Bit": 11,
+	"SuggestedTypes": [ "Do MAX lampe (GUL) panel","Offset 12 (NO)"]
+  },
+  {
+    "Id": "X1:33",
+    "Type": "Do Drift lampempe (Grøn) panel",
+    "Index": 1,
+    "Bit": 12,
+	"SuggestedTypes": [ "Do Drift lampempe (Grøn) panel","Offset 13 (NO)"]
+  },
+  {
+    "Id": "X1:34",
+    "Type": "DI Lys Panel",
+    "Index": 1,
+    "Bit": 13,
+	"SuggestedTypes": [ "DI Lys Panel","Offset 6 (NO)"]
+  },
+  {
+    "Id": "X1:35",
+    "Type": "DI afstil lyd panel",
+    "Index": 1,
+    "Bit": 14,
+	"SuggestedTypes": [ "DI afstil lyd Panel","Offset 7 (NO)"]
+  },
+  {
+    "Id": "X1:36",
+    "Type": "Di max tryk Panel",
+    "Index": 1,
+    "Bit": 15,
+	"SuggestedTypes": [ "Di max tryk Panel","Offset 8 (NO)"]
+  },
+  {
+    "Id": "X1:37",
+    "Type": "DI drift panel",
+    "Index": 1,
+    "Bit": 16,
+	"SuggestedTypes": [ "DI drift panel","Offset 9 (NO)"]
+  },
+  {
+    "Id": "RC1 230V",
+    "Type": "LYS 230V",
+    "Index": 2,
+    "Bit": 1,
+	"SuggestedTypes": [ "Relæ 1 LYS 230V","Tækker sammen med C1/C2"]
+  },
+  {
+    "Id": "RC2 C1/C2",
+    "Type": "Driftrelæ",
+    "Index": 2,
+    "Bit": 2,
+	"SuggestedTypes": [ "Driftrelæ ","Alarmrelæ ","Offset relæ","PIR relæ","Høj/LAV relæ","X2:30 trækker relæ","MODBUS (TAVS ALARM)","Relæ trækker ved energidrift (59 står på 1)" ]
+  },
+  {
+    "Id": "RC3 Relæ X1-kort",
+    "Type": "PIR relæ",
+    "Index": 2,
+    "Bit": 3,
+	"SuggestedTypes": [ "Driftrelæ ","Alarmrelæ ","Offset relæ","PIR relæ","Høj/LAV relæ","X2:30 trækker relæ","MODBUS (TAVS ALARM)","Relæ trækker ved energidrift (59 står på 1)" ]
+  },
+  {
+    "Id": "RC4 Relæ X2-Kort",
+    "Type": "Alarmrelæ",
+    "Index": 2,
+    "Bit": 4,
+	"SuggestedTypes": [ "Driftrelæ ","Alarmrelæ ","Offset relæ","PIR relæ","Høj/LAV relæ","X2:30 trækker relæ","MODBUS (TAVS ALARM)","Relæ trækker ved energidrift (59 står på 1)" ]
+  },
+  {
+    "Id": "SSK1",
+    "Type": "Serielle indgange fra SSK 1",
+    "Index": 3
+  },
+  {
+    "Id": "SSK2",
+    "Type": "Serielle indgange fra SSK 2",
+    "Index": 4
+  },
+  {
+    "Id": "SSK3",
+    "Type": "Serielle indgange fra SSK 3",
+    "Index": 5
+  },
+  {
+    "Id": "SSK4",
+    "Type": "Serielle indgange fra SSK 4",
+    "Index": 6
+  },
+  {
+    "Id": "SSK5",
+    "Type": "Serielle indgange fra SSK 5",
+    "Index": 7
+  },
+  {
+    "Id": "SSK6",
+    "Type": "Serielle indgange fra SSK 6",
+    "Index": 8
+  },
+  {
+    "Id": "SSK7",
+    "Type": "Serielle indgange fra SSK 7",
+    "Index": 9
+  },
+  {
+    "Id": "SSK8",
+    "Type": "Serielle indgange fra SSK 8",
+    "Index": 10
+  },
+  {
+    "Id": "SSK9",
+    "Type": "Serielle indgange fra SSK 9",
+    "Index": 11
+  },
+  {
+    "Id": "SSK10",
+    "Type": "Serielle indgange fra SSK 10",
+    "Index": 12
+  },
+  {
+    "Id": "OUT",
+    "Type": "Udgang til visning energipanel",
+    "Index": 13
+  },
+  {
+    "Id": "IN",
+    "Type": "Indgang fra tryk seriellet",
+    "Index": 14
+  },
+  {
+    "Id": "SET",
+    "Type": "Tryksetpunkt",
+    "Index": 15
+  },
+  {
+    "Id": "DOOR1",
+    "Type": "DOOR 1",
+    "Index": 16,
+    "Bit": 5
+  },
+  {
+    "Id": "DOOR2",
+    "Type": "DOOR 2",
+    "Index": 16,
+    "Bit": 6
+  },
+  {
+    "Id": "DOOR3",
+    "Type": "DOOR 3",
+    "Index": 16,
+    "Bit": 7
+  },
+  {
+    "Id": "DOOR4",
+    "Type": "DOOR 4",
+    "Index": 16,
+    "Bit": 8
+  },
+  {
+    "Id": "MUTE",
+    "Type": "Afstillyd aktiveret",
+    "Index": 17
+  },
+  {
+    "Id": "MB#216",
+    "Type": "Indgang fra MODBUS #216 øget luftskifte",
+    "Index": 18
+  },
+  {
+    "Id": "MB#212",
+    "Type": "Indgang fra MODBUS #212 Afstillyd",
+    "Index": 19,
+    "Bit": 1
+  },
+  {
+    "Id": "MB#303",
+    "Type": "Indgang fra MODBUS #303 MODBUS PIR",
+    "Index": 19,
+    "Bit": 2
+  },
+  {
+    "Id": "MB#311",
+    "Type": "Indgang rum PIR (fra v.4504)",
+    "Index": 19,
+    "Bit": 3
+  },
+  {
+    "Id": "MB#306",
+    "Type": "Energidrift LAB (fra v.4504)",
+    "Index": 19,
+    "Bit": 4
+  },
+  {
+    "Id": "MB#211",
+    "Type": "Fællesfejl (fra v.4504)",
+    "Index": 19,
+    "Bit": 5
+  },
+  {
+    "Id": "MB#106",
+    "Type": "Global drift (fra v.4504)",
+    "Index": 19,
+    "Bit": 6
+  },
+  {
+    "Id": "MB#206",
+    "Type": "Beregnet luftmængde værdi (IND)(fra v.4504)",
+    "Index": 20
+  },
+  {
+    "Id": "MB#310",
+    "Type": "Målt luftmængde værdi samlet indblæsning(fra v.4504)",
+    "Index": 21
+  },
+  {
+    "Id": "MB#312",
+    "Type": "Målt luftmængde værdi Samlet udsugning(fra v.4504)",
+    "Index": 22
+  },
+  {
+    "Id": "PORT I/O",
+    "Type": "Hvordan er X1/X2 sat op mht ind/Udgang brug excel til beregning (fra v.4504)",
+    "Index": 23
+  }
+]

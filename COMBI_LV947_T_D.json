@@ -1,0 +1,461 @@
+{
+    "Name": "LV952C_T",
+    "Adress": 80,
+    "Setup": [
+      {
+        "Name": "Setpoint",
+        "Unit": "Pa",
+        "RegisterId": 0,
+        "Value": 10,
+        "MinValue": -100,
+        "MaxValue": 100,
+        "HelpText": "Setpunkt i Pa
+		Gælder både Aout og alarm"
+      },
+      {
+        "Name": "Aout SU0 MinOut",
+        "Unit": "0,1 V",
+        "RegisterId": 1,
+        "Value": 0,
+        "MinValue": 0,
+        "MaxValue": 10,
+        "HelpText": "set min aout, svarende til min. tryk eller min. temp."
+      },
+      {
+        "Name": "Aout SU0 MaxOut",
+        "Unit": "0,1 V",
+        "RegisterId": 2,
+        "Value": 100,
+        "MinValue": 0,
+        "MaxValue": 10,
+        "HelpText": "set max aout, svarende til max. tryk eller max. temp"
+      },
+      {
+        "Name": "Din Offset",
+        "Unit": "0,1 PA",
+        "RegisterId": 5,
+        "Value": 150,
+        "MinValue": 0,
+        "MaxValue": 1024,
+        "HelpText": "Indtast offset for aktiveret Din - i Dio mode In L og In H (f.eks. 15 PA)."
+      },
+      {
+        "Name": "Alarm mode",
+        "Unit": "",
+        "RegisterId": 8,
+        "Value": 3,
+        "MinValue": 0,
+        "MaxValue": 3,
+        "HelpText": "Alarm mode 0: ingen alarm, 1: underalarm, 2: overalarm, 3: over+underalarm."
+      },
+      {
+        "Name": "Aout SU0 Mode",
+        "Unit": "",
+        "RegisterId": 10,
+        "Value": 3,
+        "MinValue": 0,
+        "MaxValue": 10,
+        "HelpText": "Valg af Aout 1 mode (Pres. transmitter / temp. Transmitter / setpunkt transmitter / regulator)"
+      },
+      {
+        "Name": "Aout SU0 Min",
+        "Unit": "Pa",
+        "RegisterId": 11,
+        "Value": 0,
+        "MinValue": 0,
+        "MaxValue": 100,
+        "HelpText": "Indtast min: Tryk (f.eks. 0 Pa) / temp. (f.eks. 0 C)"
+      },
+      {
+        "Name": "Aout SU0 Max",
+        "Unit": "Pa",
+        "RegisterId": 12,
+        "Value": 100,
+        "MinValue": 0,
+        "MaxValue": 1000,
+        "HelpText": "Indtast max: Tryk (f.eks. 100 Pa) / temp. (f.eks. 50 C)"
+      },
+      {
+        "Name": "Unit",
+        "Unit": "",
+        "RegisterId": 13,
+        "Value": 587,
+        "MinValue": 0,
+        "MaxValue": 1024,
+        "HelpText": "0=OFF, 1=C, 2=PA, 3=P, 4=H"
+      },
+      {
+        "Name": "Aout SU1 Mode",
+        "Unit": "V",
+        "RegisterId": 15,
+        "Value": 0,
+        "MinValue": 0,
+        "MaxValue": 100,
+        "HelpText": "Kalibering af Aout min "
+      },
+      {
+        "Name": "Aout SU1 Min",
+        "Unit": "",
+        "RegisterId": 16,
+        "Value": 671,
+        "MinValue": 0,
+        "MaxValue": 1024,
+        "HelpText": "Regulates xyz"
+      },
+      {
+        "Name": "Aout SU1 Max",
+        "Unit": "",
+        "RegisterId": 17,
+        "Value": 92,
+        "MinValue": 0,
+        "MaxValue": 1024,
+        "HelpText": "Regulates xyz"
+      },
+	{
+        "Name": "Limit voltage alarm (Batt)",
+        "Unit": "",
+        "RegisterId": 19,
+        "Value": 92,
+        "MinValue": 0,
+        "MaxValue": 1024,
+        "HelpText": "Regulates xyz"
+      },
+      {
+        "Name": "Display Mode",
+        "Unit": "",
+        "RegisterId": 20,
+        "Value": 674,
+        "MinValue": 0,
+        "MaxValue": 1024,
+        "HelpText": "Regulates xyz"
+      },
+      {
+        "Name": "Reg Mode",
+        "Unit": "",
+        "RegisterId": 21,
+        "Value": 831,
+        "MinValue": 0,
+        "MaxValue": 1024,
+        "HelpText": "Regulates xyz"
+      },
+      {
+        "Name": "Dio Mode",
+        "Unit": "",
+        "RegisterId": 22,
+        "Value": 534,
+        "MinValue": 0,
+        "MaxValue": 1024,
+        "HelpText": "22: Valg af Dio mode: 
+		(OFF (0FF) /
+		inp. alarm (In A) / 
+		inp. tavs alarm (In S) /
+		inp. 0 (In 0) /
+		inp. – offset (In L) / 
+		inp. + offset (In H) /
+		DIN = 24V -> setp=inp (In E) /
+		DIN = 0V -> setp=inp (In-E) /
+		outp. on (0 0n) / outp. off (0 0F).
+"
+      },
+      {
+        "Name": "Reg Limit",
+        "Unit": "Pa",
+        "RegisterId": 23,
+        "Value": 50,
+        "MinValue": 0,
+        "MaxValue": 1024,
+        "HelpText": "Alarmgrænser i Pa
+		
+Se register 8 for om den skal give alarm både over / underalarm
+	
+Se register 28 for tid unden alarm"
+      },
+      {
+        "Name": "Reg Sec Window",
+        "Unit": "Pa",
+        "RegisterId": 24,
+        "Value": 2,
+        "MinValue": 0,
+        "MaxValue": 1024,
+        "HelpText": "Indtast min. visning for display (f.eks. 2 Pa)."
+      },
+      {
+        "Name": "Rs485 Adr",
+        "Unit": "",
+        "RegisterId": 25,
+        "Value": 80,
+        "MinValue": 0,
+        "MaxValue": 1,
+		"SpecialCase": "Adress",
+        "HelpText": "RS485 adresse"
+      },
+      {
+        "Name": "Dspl Led Light",
+        "Unit": "",
+        "RegisterId": 26,
+        "Value": 93,
+        "MinValue": 0,
+        "MaxValue": 1024,
+        "HelpText": "Regulates xyz"
+      },
+      {
+        "Name": "Din TO",
+        "Unit": "",
+        "RegisterId": 27,
+        "Value": 5,
+        "MinValue": 0,
+        "MaxValue": 120,
+        "HelpText": "Regulates xyz"
+      },
+      {
+        "Name": "Alarm Delay",
+        "Unit": "sec",
+        "RegisterId": 28,
+        "Value": 5,
+        "MinValue": 0,
+        "MaxValue": 120,
+        "HelpText": "Tid uden for alarmgrænser uden alarm"
+      },
+      {
+        "Name": "CO2SU MinInput ???????",
+        "Unit": "",
+        "RegisterId": 30,
+        "Value": 48,
+        "MinValue": 0,
+        "MaxValue": 180,
+        "HelpText": "Regulates xyz"
+      },
+      {
+        "Name": "CO2SU.MaxInput ????????",
+        "Unit": "",
+        "RegisterId": 31,
+        "Value": 0,
+        "MinValue": 0,
+        "MaxValue": 1024,
+        "HelpText": "Regulates xyz"
+      },
+      {
+        "Name": "CO2SU Min Display",
+        "Unit": "",
+        "RegisterId": 32,
+        "Value": 1,
+        "MinValue": 0,
+        "MaxValue": 1,
+        "HelpText": "Regulates xyz"
+      },
+      {
+        "Name": "CO2SU Max Display",
+        "Unit": "",
+        "RegisterId": 33,
+        "Value": 33,
+        "MinValue": 0,
+        "MaxValue": 100,
+        "HelpText": "Regulates xyz"
+      },
+      {
+        "Name": "Avg Nbr",
+        "Unit": "",
+        "RegisterId": 34,
+        "Value": 53,
+        "MinValue": 0,
+        "MaxValue": 1024,
+        "HelpText": "Regulates xyz"
+      },
+      {
+        "Name": "Calib CO2SU Max Input",
+        "Unit": "",
+        "RegisterId": 35,
+        "Value": 220,
+        "MinValue": 0,
+        "MaxValue": 1024,
+        "HelpText": "Regulates xyz"
+      },
+      {
+        "Name": "Access Level",
+        "Unit": "",
+        "RegisterId": 37,
+        "Value": 768,
+        "MinValue": 0,
+        "MaxValue": 1024,
+        "HelpText": "Regulates xyz"
+      }, 
+      {
+        "Name": "Version",
+        "Unit": "",
+        "RegisterId": 39,
+        "Value": 0,
+        "MinValue": 0,
+        "MaxValue": 60000,
+        "HelpText": "Version"
+      },    
+      {
+        "Name": "Module Type",
+        "Unit": "",
+        "RegisterId": 40,
+        "Value": 376,
+        "MinValue": 0,
+        "MaxValue": 1024,
+        "HelpText": "0=SN947_E, 1=SN947_T, 2=SN952. 3 SN947_D"
+      }
+    ],
+	"InfoWindow1": {
+    "Name": "AIN",
+    "Setup": [
+      {
+        "Name": "Panel type (registe 40)",
+        "RegisterId": 0,
+        "Value": 0,
+        "HelpText": ""
+      },
+      {
+        "Name": "Door",
+        "RegisterId": 1,
+        "Value": 0,
+        "HelpText": ""
+      },
+      {
+        "Name": "Not in use",
+        "RegisterId": 2,
+        "Value": 0,
+        "HelpText": ""
+      },
+      {
+        "Name": "Disp.",
+        "RegisterId": 3,
+        "Value": 0,
+        "HelpText": ""
+      },
+      {
+        "Name": "Disp.",
+        "RegisterId": 4,
+        "Value": 0,
+        "HelpText": ""
+      },
+      {
+        "Name": "Disp.",
+        "RegisterId": 5,
+        "Value": 0,
+        "HelpText": ""
+      },
+      {
+        "Name": "Disp.",
+        "RegisterId": 6,
+        "Value": 0,
+        "HelpText": ""
+      },
+      {
+        "Name": "Disp.",
+        "RegisterId": 7,
+        "Value": 0,
+        "HelpText": ""
+      },
+      {
+        "Name": "Disp.",
+        "RegisterId": 8,
+        "Value": 0,
+        "HelpText": ""
+      },
+      {
+        "Name": "Software Version",
+        "RegisterId": 9,
+        "Value": 0,
+        "HelpText": ""
+      }
+    ]
+  },
+  "InfoWindow2": {
+    "Name": "AOUT",
+    "Setup": [
+      {
+        "Name": "Analog out 0..10,0V",
+        "RegisterId": 0,
+        "Value": 0,
+        "HelpText": ""
+      },
+      {
+        "Name": "Display",
+        "RegisterId": 1,
+        "Value": 0,
+        "HelpText": ""
+      },
+      {
+        "Name": "Disp.",
+        "RegisterId": 2,
+        "Value": 0,
+        "HelpText": ""
+      },
+      {
+        "Name": "Disp.",
+        "RegisterId": 3,
+        "Value": 0,
+        "HelpText": ""
+      }
+    ]
+  },
+  "InfoWindow3": {
+    "Name": "FLOW",
+    "Setup": [
+      {
+        "Name": "Not in use",
+        "RegisterId": 0,
+        "Value": 0,
+        "HelpText": ""
+      },
+      {
+        "Name": "DIOMODE (register 22)",
+        "RegisterId": 1,
+        "Value": 0,
+        "HelpText": ""
+      },
+      {
+        "Name": "Alarm limits(register 23)",
+        "RegisterId": 2,
+        "Value": 0,
+        "HelpText": ""
+      },
+      {
+        "Name": "Alarm delay (register 28)",
+        "RegisterId": 3,
+        "Value": 0,
+        "HelpText": ""
+      },
+      {
+        "Name": "Setpoint (register 0)",
+        "RegisterId": 4,
+        "Value": 0,
+        "HelpText": ""
+      },
+      {
+        "Name": "Disp.",
+        "RegisterId": 5,
+        "Value": 0,
+        "HelpText": ""
+      },
+      {
+        "Name": "Disp.",
+        "RegisterId": 6,
+        "Value": 0,
+        "HelpText": ""
+      },
+      {
+        "Name": "Disp.",
+        "RegisterId": 7,
+        "Value": 0,
+        "HelpText": ""
+      }
+    ]
+  },
+	
+    "Note": "Klemmer
+1=0V (GRD)
+2=Supply +24V DC
+3=Digital outp
+4=Sensor heat (12V)
+5=Sensor flow 
+6=Sensor ref
+7=Sensor GRD
+8=Aout 0-10V
+9=Digital In
+10=RS485 A
+11=RS485 B"
+  }

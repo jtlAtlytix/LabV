@@ -1,0 +1,604 @@
+{
+  "Name": "LV949",
+  "Adress": 100,
+  "Setup": [
+    {
+      "Name": "PC Setpunkt",
+      "Unit": "",
+      "RegisterId": 0,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "TEST setpunkt"
+    },
+    {
+      "Name": "Min Setpunkt",
+      "Unit": "",
+      "RegisterId": 1,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Kallibering af tryk - bruges ikke"
+    },
+    {
+      "Name": "Max Setpunkt",
+      "Unit": "",
+      "RegisterId": 2,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Kallibering af tryk - bruges ikke"
+    },
+    {
+      "Name": "Max Setpunkt Ventil",
+      "Unit": "",
+      "RegisterId": 3,
+      "Value": 50,
+      "MinValue": 0,
+      "MaxValue": 1000,
+      "HelpText": "Til at konfigurer størrelsen på et spjæld så 1V=500m3/h \r\n\tDenne kode har indflydelse på (Tryk  ok lampe og bagtryksalarm)\r\n\tFor luftmængde er det kode #51  \r\n\t  \r\n\tØ100\t100\r\n\tØ125\t125\r\n\tØ160\t145\r\n\tØ200\t240\r\n\tØ250\t360\r\n\tØ315\t610\r\n\tØ400\t975\r\n"
+    },
+    {
+      "Name": "Min Aout",
+      "Unit": "V",
+      "RegisterId": 4,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 500,
+      "HelpText": "Min Aout 0V"
+    },
+    {
+      "Name": "Max Aout",
+      "Unit": "V",
+      "RegisterId": 5,
+      "Value": 1000,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Max på analog udgang 1000=10V"
+    },
+    {
+      "Name": "Min Ventil",
+      "Unit": "",
+      "RegisterId": 6,
+      "Value": 986,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Min ydrestilling\r\n\t  Kan også justeres fra knapper\r\n\t  Værdien skal være cirka 80-100"
+    },
+    {
+      "Name": "Max Ventil",
+      "RegisterId": 7,
+      "Value": 909,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Max ydrestilling\r\n\t  Kan også justeres fra knapper\r\n\t  Værdien skal være cirka 900-1000"
+    },
+    {
+      "Name": "Min Tryk",
+      "Unit": "",
+      "RegisterId": 8,
+      "Value": 179,
+      "MinValue": 0,
+      "MaxValue": 32767,
+      "HelpText": "Min tryk\r\nKan også justeres fra knapper\r\nVærdien skal være cirka \r\nalm. 1V=500 M3/h\r\n25Pa = ca2500\r\nTest 100Pa skal der i tryk (A1) stå på ca 29\r\n\t  \r\nTrykmotorer \r\n0Pa = Ca. 2200\r\n-10Pa = ca 2100\r\n\t  "
+    },
+    {
+      "Name": "Max Tryk",
+      "Unit": "",
+      "RegisterId": 9,
+      "Value": 194,
+      "MinValue": 0,
+      "MaxValue": 32767,
+      "HelpText": "Max tryk\r\nKan også justeres fra knapper\r\nVærdien skal være cirka \r\nalm. 1V=500 M3/h\r\n300Pa = ca 6000\r\nTest 100Pa skal der i tryk (A1) stå ca29\r\n\t  \r\nTrykmotorer \r\n100Pa = Ca. 3500\r\n90Pa = ca. 3400\r\n\t  "
+    },
+    {
+      "Name": "Rs485 Adr",
+      "Unit": "",
+      "RegisterId": 10,
+      "Value": 913,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "SpecialCase": "Adress",
+      "HelpText": "RS485 adresse\r\n\t  \r\nSerielle spjæld til Rumsug \t= 100-109 \r\nSerielle spæld er  trykstyrede = 110\r\nSerielle spjæld er Indblæsning = 120-127 (der kan max være 8)\r\nSerielle spæld stinkskabe =\t130\r\n\r\n(Hvis du skal tilgå spjæld til stinkskabe igennem LVC BUS skal adressen i PC TOOL være 200+stinkskabsnummer)\r\n(Eksempel Stinkskab 1 kan spæld læses på 201, Stinkskab 2 kan læses på 202)\r\nHUSK ADRESSEN I SPJÆLDET SKAL VÆRE 130\r\n\t\t\t\t\r\nProgrammerede spæld Psug/laf = 26-69\r\nSe register #188 for funktionerne\r\n\t  \r\nHUSK at alle spjæld kan læses på adresse 254"
+    },
+    {
+      "Name": "Intern Setpunkt",
+      "Unit": "",
+      "RegisterId": 12,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1,
+      "HelpText": "Internt setpunkt\r\n\t  0=ingen Funktion\r\n\t  1=Internt setpunkt (Sættes i register #23)\r\n\t  \r\n\t  Kan bruges både som trykmotor og alm. 1V=500m3/h\r\n\t  Hvis det er en on/off motor(#34=1) sættes On og Off i #34-#36\r\n\t  "
+    },
+    {
+      "Name": "Reg Puls Tid",
+      "Unit": "0,1s",
+      "RegisterId": 13,
+      "Value": 10,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Størelsen på pulser til Trykmotorer\r\nmin 5 (jo lavere tal jo mindre pulser) \r\nPas på at de ikke bliver for små så kan motoren ikke flytte sig\r\nPausen sættes i #14\r\n\t  \r\nHvis man ændre i #13/14 skal man også gøre regulatorhastighden i #15 større\r\nDefault 10 \r\nKan med fordel sættes til 7"
+    },
+    {
+      "Name": "Reg Pause Tid",
+      "Unit": "0,1s",
+      "RegisterId": 14,
+      "Value": 10,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Størelsen på pauser mellem pulser til Trykmotorer\r\nmax 20 (jo størretal jo længere pause)\r\nPulsen sættes i #13\r\nPas på ved storre pauser kan motoren ikke starte.\r\n\t  \r\nHvis man ændre i #13/14 skal man også gøre regulatorhastighden i #15 større\r\nDefault 10 \r\nKan med fordel sættes til 13\r\n\t  "
+    },
+    {
+      "Name": "Rampe Tid",
+      "Unit": "s",
+      "RegisterId": 15,
+      "Value": 15,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Regulstor hastighed\r\nHvor lang til regulatoren skal bruge fra lukket til åben\r\n\r\nDefoult Default 15\r\nKan med fordel sættes op til 60-80 hvis der noget som svinger meget\r\n"
+    },
+    {
+      "Name": "Reg Pol",
+      "Unit": "",
+      "RegisterId": 16,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1,
+      "HelpText": "Hvilken vej skal den regulere for at opnå sit setpunkt\r\n1=Udsugning/undertryk eller indblæsning/overtryk\r\n0=Udsugning/overtryk eller indblæsning/undertryk"
+    },
+    {
+      "Name": "Neutral zone",
+      "Unit": "0,1pa",
+      "RegisterId": 17,
+      "Value": 3,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Hvor mange Pa på hver side at setpunter er dødzone\r\n\t  30=+/-3Pa"
+    },
+    {
+      "Name": "Tryk Avg",
+      "Unit": "0,1s",
+      "RegisterId": 18,
+      "Value": 4,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Milling på tryktransmitterens indgang\r\n\t  Udgang er på til Aout er på #39\r\n\t  \r\n\t  "
+    },
+    {
+      "Name": "Reg Off Relativ",
+      "Unit": "",
+      "RegisterId": 19,
+      "Value": 245,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Bruges til at kunne springe til en position efter indgangsignal også omkoble til interet setpunkt.\r\n\t  0=????\r\n\t  1=???"
+    },
+    {
+      "Name": "RS485 Ctl",
+      "Unit": "",
+      "RegisterId": 20,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1,
+      "HelpText": "Valg at ingangs type på klemme3/4\r\n\t  0= 0-10V (3- & 4+)\r\n\t  1=RS485 (3=B & 4=A)"
+    },
+    {
+      "Name": "Tryk Scale",
+      "Unit": "",
+      "RegisterId": 21,
+      "Value": 831,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Trykskalering"
+    },
+    {
+      "Name": "Door Open Mask",
+      "Unit": "",
+      "RegisterId": 22,
+      "Value": 255,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "DØRMASKE FOR SERIELLE SPJÆLD\r\nDørkontakter på sumboksen (Binært talsystem)\r\nX2:30 = 16 (Dørkontakt 1 den kan flyttes i sumboksen til X1:30)\r\nX2:31 = 32 (Dørkontakt 2 den kan flyttes i sumboksen til X1:31)\r\nX2:32 = 64 (Dørkontakt 3 den kan flyttes i sumboksen til X1:32)\r\nX2:31 = 128 (Dørkontakt 4 den kan flyttes i sumboksen til X1:33)\r\n\r\nLæg tallene sammen for de døre som er der\r\neksempel\r\nDør 1og2= 16+32=48\r\n\r\nKun dør 3 = 64\r\n\r\nFra ver. 3.17 kan man ligge 256 til så er den fysiske dør indgang (klemme 6) ikke aktiv\r\neksempel\r\nDør 1og2= 16+32+256=304\r\n\r\n1 dør = 320 (Sumbos 29=2)\r\n2 døre = 304 (sumboks 29=1 husk lus i X1/2:32)\r\n3 døre = 368 (sumboks 29=1)\r\n4 døre = 496 (sumboks 29=4)\r\n"
+    },
+    {
+      "Name": "Setpunkt internt",
+      "Unit": "0,1V",
+      "RegisterId": 23,
+      "Value": 100,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Internt setpunkt\r\n\t  trykmotor (register #60=0)\r\n\t  100=1V=10Pa (Hvis sensoren er kalibeet 0-100Pa)\r\n\t  Alm motor 1V=500m3/h (register 60=2\r\n\t  100=1V=500m3/h"
+    },
+    {
+      "Name": "Lin Funktion",
+      "Unit": "",
+      "RegisterId": 24,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Trykreg. setpunkt lin. funktion enable 0..1 (0)"
+    },
+    {
+      "Name": "Tryk Reg Delay",
+      "Unit": "s",
+      "RegisterId": 25,
+      "Value": 5,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Trykreg. indkoblingsforsinkelse 0..1000 sek (5 sek) ved spring"
+    },
+    {
+      "Name": "Door Delay",
+      "Unit": "s",
+      "RegisterId": 26,
+      "Value": 5,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Dørkontakt forsinkelse i sek."
+    },
+    {
+      "Name": "Max Delta SetpunktReg",
+      "Unit": "",
+      "RegisterId": 27,
+      "Value": 25,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Max delta-setpunkt for reg. udkobling 0..100,0\r\n\t  \r\nHvor stor skal 0-10V ændres før der springes. virker kun 0-10V ikke serielt\r\n\t  \r\nSKAL ÆNDRES TIL 500 på serielle spjæld (#20=1)"
+    },
+    {
+      "Name": "Backup Funktion",
+      "Unit": "",
+      "RegisterId": 28,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 2,
+      "HelpText": "Bat. backup funktion (off, lukke, åbne) \r\nHvis forsyningsspændiningen bliver lavere end den værdi som er indtastet i register #29 vil motoren \r\n\r\n0: off\r\n1: lukke\r\n2: Åbne"
+    },
+    {
+      "Name": "Power Fail Limit",
+      "Unit": "V",
+      "RegisterId": 29,
+      "Value": 20,
+      "MinValue": 0,
+      "MaxValue": 24,
+      "HelpText": "Power fail grænse 0..30V (20V)"
+    },
+    {
+      "Name": "Tryk Reg OffDelay",
+      "Unit": "",
+      "RegisterId": 30,
+      "Value": 48,
+      "MinValue": 0,
+      "MaxValue": 180,
+      "HelpText": "Trykreg. udkoblingsforsinkelse 0..1000 sek (5 sek)"
+    },
+    {
+      "Name": "Ain Pol",
+      "Unit": "",
+      "RegisterId": 31,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1,
+      "HelpText": "Spring (Ain) polaritet 0..1 (1)"
+    },
+    {
+      "Name": "NeutralVentil",
+      "Unit": "",
+      "RegisterId": 32,
+      "Value": 1,
+      "MinValue": 0,
+      "MaxValue": 32767,
+      "HelpText": "ventil neutralzone"
+    },
+    {
+      "Name": "Setp Avg",
+      "Unit": "",
+      "RegisterId": 33,
+      "Value": 33,
+      "MinValue": 0,
+      "MaxValue": 100,
+      "HelpText": "Midling af setpunktindgang"
+    },
+    {
+      "Name": "Rs485 Data Type",
+      "Unit": "",
+      "RegisterId": 34,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1,
+      "HelpText": "RS485 datatype \r\n\t  \r\n\t  0: setpunkt fra sumboksen f.eks adr100 fra A1 i sumboksen) \r\n\t  1: ON/OFF motor f.eks. P/sug og LAF\r\n\t  \r\n\t  (Luftmængde reg. #35=ON,#36=Off)"
+    },
+    {
+      "Name": "On Setpunkt",
+      "Unit": "",
+      "RegisterId": 35,
+      "Value": 1000,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "RS485 ON setpunkt i ON/OFF mode\r\n\t  HUSK at #34=1\r\n\t  \r\n\t  100=1V=500m3/h\r\n\t  Kan også bruges på tryk %afmac tryk\r\n\t  Hvis 100Pa er max og #35=200= 20Pa"
+    },
+    {
+      "Name": "Off Setpunkt",
+      "Unit": "",
+      "RegisterId": 36,
+      "Value": 55,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Off setpunkt ved on off motor\r\n\t  HUSK #34=1\r\n\t  Normalt skal den stå til 0 dvs 0 M3/h eller 0Pa\r\n\t  \r\n\t  Hvis det er en tryk motor der skal lukke helt kan det være en \r\n\t  fordel at flytte 0punktet ril -5Pa"
+    },
+    {
+      "Name": "Motor Slip",
+      "Unit": "",
+      "RegisterId": 37,
+      "Value": 768,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Regulates xyz"
+    },
+    {
+      "Name": "Aout Data",
+      "Unit": "",
+      "RegisterId": 38,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1,
+      "HelpText": "Hvilken data leveres på Aout klemme5 (0-10V)\r\n\t  0=tryk / m3/h (1V=500m3/h)\r\n\t  1=Spjældposition"
+    },
+    {
+      "Name": "Tryk Avg Aout",
+      "Unit": "0,1s",
+      "RegisterId": 39,
+      "Value": 20,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Milling på Aout både tryk og luftmængde\r\npå normal motor 1V=500 seriellet er millingen på #58\r\nVed trykmotor er det kun muligt at midle serielt direkte på tryktansmitter register#18\r\n\t  "
+    },
+    {
+      "Name": "Min Input",
+      "Unit": "",
+      "RegisterId": 50,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Hvad er min lig med ved 1V=500m3/h\r\n\t  Skal (altid) stå på 0"
+    },
+    {
+      "Name": "Max Input",
+      "Unit": "",
+      "RegisterId": 51,
+      "Value": 190,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Hvad er max =med med alm motor (1V=500m3/h)\r\n\t\tØ100\t100\r\n\t\tØ125\t125\r\n\t\tØ160\t145\r\n\t\tØ200\t240\r\n\t\tØ250\t360\r\n\t\tØ315\t610\r\n\t\tØ400\t975\r\n\t\tDet er også det max. setpunkt den kan få\r\n\t\t\r\n\t\tHvis det er en CTS/0-10V motor skal den stå til 1000 men så er 1Vi ikke =500\r\n\t\t"
+    },
+    {
+      "Name": "Min InputLuft",
+      "Unit": "",
+      "RegisterId": 52,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Hvilken luftmængde skal der gives ved Min (0V se #50)\r\n\t  \r\n\t  Normalt 0 men kan justeres både +/- for at få en luftmængde til at passe\r\n\t  \r\n\t  Ved cts indtastes min luftmængden"
+    },
+    {
+      "Name": "Max InputLuft",
+      "Unit": "",
+      "RegisterId": 53,
+      "Value": 1800,
+      "MinValue": 0,
+      "MaxValue": 32768,
+      "HelpText": "Hvilken luftmængde skal der gives ved Max (Det som står i #51)\r\n\t  \r\n\t  Jursteres for at få en luftmængde til at passe ved max.\r\n\t  \r\n\t\tØ100\t500\r\n\t\tØ125\t625\r\n\t\tØ160\t725\r\n\t\tØ200\t1200\r\n\t\tØ250\t1800\r\n\t\tØ315\t3050\r\n\t\tØ400\t4875\r\n\r\n\t  \r\n\t  Ved cts indtastes min luftmængden"
+    },
+    {
+      "Name": "Min VentilLuft",
+      "Unit": "",
+      "RegisterId": 54,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 32768,
+      "HelpText": "Konfigation af spjæld i min\r\n\t  Skal stå til 0"
+    },
+    {
+      "Name": "Max VentilLuft",
+      "Unit": "",
+      "RegisterId": 55,
+      "Value": 1800,
+      "MinValue": 0,
+      "MaxValue": 32768,
+      "HelpText": "Konfigation af ventilstørrelse\r\n\t  \r\n\t\tØ100\t500\r\n\t\tØ125\t625\r\n\t\tØ160\t725\r\n\t\tØ200\t1200\r\n\t\tØ250\t1800\r\n\t\tØ315\t3050\r\n\t\tØ400\t4875\t"
+    },
+    {
+      "Name": "Min VentilLuft Real",
+      "Unit": "",
+      "RegisterId": 56,
+      "Value": 0,
+      "MinValue": -50,
+      "MaxValue": 32768,
+      "HelpText": "Justering af målt luftmængde i min. \r\n\t  Skal stå til 0 kan justeres både med +/-\r\n\t  \r\n\t  VED TRYKMOTOR KAN DEN BRUGES JUSTERE HVOR  \r\n\t  nulpunktet ligger. f.eks -10PA - +90 PA\r\n\t  Skal #56=-100 og #57=1000\r\n\t\t"
+    },
+    {
+      "Name": "Max VentilLuft Real",
+      "Unit": "",
+      "RegisterId": 57,
+      "Value": 1800,
+      "MinValue": 0,
+      "MaxValue": 32768,
+      "HelpText": "Justering af målt luftmængde i max\r\n\t  \r\n\t  kan justeres så målt luftmængde passer med der udsendte\r\n\t  \r\n\t\tØ100\t500\r\n\t\tØ125\t625\r\n\t\tØ160\t725\r\n\t\tØ200\t1200\r\n\t\tØ250\t1800\r\n\t\tØ315\t3050\r\n\t\tØ400\t4875\t\r\n\t\t\r\n\t\tVED TRYKMOTOR KAN DEN BRUGES TIL AT ÆNDRE VIST MÅLEOMRÅDE\r\n\t\tVed seriel trykvisning skal den stå til 1000 hvis motoren er 0-100Pa\r\n\t\tHvis der kaliberes f.eks. 0-300 PA skal den stå til 3000 "
+    },
+    {
+      "Name": "AirVolAvgFilter",
+      "Unit": "0,1s",
+      "RegisterId": 58,
+      "Value": 20,
+      "MinValue": 0,
+      "MaxValue": 1024,
+      "HelpText": "Milling af målt luftmængde\r\n\t  \r\n\t  20=2sec."
+    },
+    {
+      "Name": "Fixed AirFlow",
+      "Unit": "",
+      "RegisterId": 59,
+      "Value": 0,
+      "MinValue": 0,
+      "MaxValue": 10000,
+      "HelpText": "Ved trykregulering kan den sende denne luftmængde ud når tryk er ok\r\n\t  Bruges ved LAFbænk me trykreguleret on/off motor"
+    },
+    {
+      "Name": "Pgm Type **Will change RS485 Add!**",
+      "Unit": "",
+      "RegisterId": 60,
+      "Value": 2,
+      "MinValue": 0,
+      "MaxValue": 10,
+      "HelpText": "Valg af motortype eller trykregulator/tryktransmitterens\r\n\t  0=Trykreguleret motor (HUSK adressen ændres til 90 automatisk)\r\n\t  1=VAV Spjæld (bruges kun til udskiftning) kun 1 slange\r\n\t  2=alm motor hvor 1V=500m3/h (Husk adresen skifter til 100 automatisk)\r\n\t  3=Tryktransmitter fra version 321 (adressen er 90)\r\n\t  4=Trykregulator fra version 321 (adressen er 90)\r\n\t  "
+    }
+  ],
+  "InfoWindow1": {
+    "Name": "AIN",
+    "Setup": [
+      {
+        "Name": "pressure (Tryk) 0..100%",
+        "RegisterId": 0,
+        "Value": 0,
+        "HelpText": "Measurement of pressure 0-100%\r\n\r\nStandard damper (1V=500m³/h):\r\n\r\n0% corresponds to pressure < 25 Pa.\r\n100% corresponds to pressure ≥ 300 Pa.\r\nIf the reading is 0, there is no pressure over the damper.\r\nThere must be a minimum of 25 Pa over the damper.\r\nThe actual pressure over the damper is calculated in the field (Press converted Pa).\r\n\r\nPressure-regulated damper:\r\n\r\nDisplays 0-100% of the minimum and maximum pressure.\r\nDifferent ranges can be set, e.g., 0-100 Pa or -10 to +90 Pa.\r\nAdjustments can be made in register #56/57 for the pressure motor.\r\nTo set the minimum/maximum pressure, the buttons (SET SUM MIN) & (SET SUM MAX) can be used - the current pressure is loaded into min/max when the buttons are activated.\r\n\r\nMåling af tryk 0-100%\r\n\r\nAlmindeligt spjæld (1V=500m³/h):\r\n\r\n0% svarer til tryk < 25 Pa.\r\n100% svarer til tryk ≥ 300 Pa.\r\nHvis der står 0, er der ikke tryk over spjældet.\r\nDer skal være mindst 25 Pa over spjældet.\r\nDet aktuelle tryk over spjældet beregnes i feltet (Press converted Pa).\r\nFor at sikre en god regulering ønskes der min 50Pa over spjældet hviket betyder at der skal stå min 9 i feltet\r\n\r\nTrykreguleret spjæld:\r\n\r\nViser 0-100% af minimum og maksimum tryk.\r\nDer kan indstilles forskellige områder, f.eks. 0-100 Pa eller -10 til +90 Pa.\r\nJusteringer kan foretages i register #56/57 for trykmotor.\r\n\r\nFor at indstille min/max tryk kan tasterne (SET SUM MIN) & (SET SUM MAX) bruges - det aktuelle tryk indlæses i min/max når knapperne aktiveres.\r\n"
+      },
+      {
+        "Name": "Setpoint 0..100%",
+        "RegisterId": 1,
+        "Value": 0,
+        "HelpText": "Setpoint input \r\nNote that register #20 is selected to determine whether it is 0-10V or serial input.\r\n\r\nStandard damper (1V=500m³/h):\r\n0-100% corresponds to 0-Max on the value of register #55.\r\nExample: a Ø250 = register #55=1800, and a value of 1V=500m³/h is sent.\r\nIt should receive 100/1800*500=2.77, which corresponds to 28.\r\nFrom V3.28, the setpoint can be read in the field (Setpoint V/PA/m³/h).\r\n\r\nPressure-regulated damper:\r\n0-100% corresponds to min-max on pressure (Pressure).\r\nIf the zero point is shifted or the scale is larger than 100, the calculated setpoint can be read in the field Setpoint (V/PA/m³/h).\r\nAfter adjusting #56/57.\r\n\t\t\r\n\t\t\r\nSetpunkt indgang\r\nBemærk at register #20 vælges om det er 0-10V eller serielt indgang\t\t\r\n\t\t\r\nAlmindeligt spjæld (1V=500m³/h):\r\n0-100% svare til 0-Max på værdien af register #55\r\nEksempel et Ø250 = register #55=1800 og der feks. sendes en værdi på 1V=500m3/h\r\nSkal den modtage 100/1800*500=2,77 som svare til 28\r\nFra. V3.28 kan setpunkt aflæses i felt (Setpoint V/PA/m3h)\r\n\t\t\r\nTrykreguleret Spjæld\r\n0-100% svare til min-maks på Tryk (Pressure)\r\nHvis nulpunktet er flyttet eller skalaen er støre en 100 \r\nkan beregnet setpunkt afslæses i feltet ((Setpoint V/PA/m3h)\r\nEfter man har har justeret #56/57"
+      },
+      {
+        "Name": "Motorpos. 0..100%",
+        "RegisterId": 2,
+        "Value": 0,
+        "HelpText": "Motor position 0-100%\r\n\r\nStandard damper (1V=500m³/h):\r\n\r\nWill never open more than approximately 78% to ensure there is a minimum of 25 Pa over the damper.\r\n\r\nPressure-regulated damper:\r\n\r\nCan open 100%.\r\nThe damper does not operate if there is a 0 in the field (Digital input) just below, see register #22.\r\nAlso, note if there is the correct rotation direction in register #16\r\n\t\t\r\nMotorposition 0-100%\r\n\t\t\r\nAlmindeligt spjæld (1V=500m³/h)\r\nVil aldrig åbne mere end ca 78% for at sikre at der er min 25Pa over spjældet.\r\n\r\nTrykreguleret spjæld\r\nKan åbne 100%\r\nSpjældet køre ikke hvis der er et 0 i feltet (Digital input) lige under se register #22\r\nBemærk også om der er korrekt omløbsretning register #16\r\n"
+      },
+      {
+        "Name": "Digital Input 0..1",
+        "RegisterId": 3,
+        "Value": 0,
+        "HelpText": "Digital input is used ONLY with a pressure-regulated motor\r\n\r\n1 = Input for door signal OK (NC) and motors can move\r\n0 = No input for door and the motor cannot move\r\n\r\nFor Analog pressure motor LV949_1 (Register #20=0), only input terminal 6 causes the input to switch.\r\nFor Serial pressure motor LV949_4 (Register #20=1), both input terminal 6 and the serial mask set up in register #22 cause the input to switch.\r\n\t\t\r\n\t\r\n\t\t\r\nDigital indput bruges KUN med trykreguleret motor\r\n1=indgang for dørsignal OK (NC) og motorer kan flytte sig \r\n0=Ingen indgang for dør og motoren kan ikke flytte sig\r\n\r\nVed Analog trykmotor LV949_1 (Register #20=0) er det kun indgang klemme 6 der får indgangen til at skifter\r\nVed seriel trykmotor LV949_4 (Register #20=1) er det både indgang klemme 6 og,\r\nden serielle maske der er sat op i register #22 der får indgangen til at skifte \t"
+      },
+      {
+        "Name": "Digital Output 0..1",
+        "RegisterId": 4,
+        "Value": 0,
+        "HelpText": "Digital output terminal 5 on the motor only with normal motor 1V=500m³/h\r\n\r\n0 = Pressure over the motor OK (more than 25Pa)\r\n1 = Pressure over the motor fault (less than 25Pa) and there is output on terminal 6 on the motor.\r\n\t\t\r\n\t\t\r\nDigital output klemme 5 på motoren kun med normal motor 1V=500m3/h\r\n\r\n0=Tryk over motoren OK (mere en 25Pa)\r\n1=Tryk over motoren fejl (mindre end 25Pa) og der er udgang på klemme 6 på motoren.\r\n\r\n\t\t"
+      },
+      {
+        "Name": "Air Volume m3h",
+        "RegisterId": 5,
+        "Value": 0,
+        "HelpText": "Displays the current air volume through the damper in m³/h\r\n\r\nNormal damper 1V=500m³/h\r\nIf the pressure over the valve is less than 25Pa, it will always display 0 m³/h\r\nMin and max air volume can be calibrated in register #55 and #56\r\nMilling can be calibrated in register #57\r\n\r\nFor pressure-regulated dampers, it displays:\r\n0 when the pressure is not OK\r\nThe value of register #58 when the pressure is OK\r\n\t\t\r\n\t\t\r\nViser aktuelt luftmængden gennem spjældet i m3/h\r\nAlmindeligt spjæld 1V=500m3/h  \t\t\r\nHvis trykket over ventilen er mindre end 25Pa vil der altid vises 0 m3/h\r\nMin og max luftmængde kan kaliberes i register #55 og #56\r\nMiling kan kaliberes i register #57\r\n\r\nVed trykregulerede spjæld vises \r\n0 når trykket ikke er i orden\r\nværdien af register #58 når trykket er ok\r\n"
+      },
+      {
+        "Name": "Damper type (from V3.29)",
+        "RegisterId": 6,
+        "Value": 0,
+        "HelpText": "Value of register #60 damper type From version 2.29 before not in use\r\n\r\n0 = Pressure-regulated motor \r\n1 = VAV Damper (used only for replacement) only 1 hose \r\n2 = Regular motor where 1V = 500m³/h \r\n3 = Pressure transmitter from version 321\r\n4 = Pressure regulator from version 321\r\n\t\t\r\n\t\t\r\nVærdien af register #60 spjældtype\r\nFra version 2.29 eller ikke i bruge\r\n\t\t\r\n0=Trykreguleret motor \r\n1=VAV Spjæld (bruges kun til udskiftning) kun 1 slange\r\n2=alm motor hvor 1V=500m3/h\r\n3=Tryktransmitter fra version 321 \r\n4=Trykregulator fra version 321 \r\n"
+      },
+      {
+        "Name": "Press converted Pa (from V3.25)",
+        "RegisterId": 7,
+        "Value": 0,
+        "HelpText": "Normal damper 1V=500 displays the current pressure over the damper in Pa\r\n\r\nFor pressure-regulated dampers, it displays the current room pressure.\r\nIt can be calibrated in register #55 (min e.g., -10Pa) and\r\nin register #56, which is the scale size (e.g., from -10Pa to +90, then #56=1000)\r\n\r\nThe functions in this field work from V.3.28 onwards\r\n\t\t\r\nNormalt spjæld 1V=500 vises det aktuelle tryk over spjældet i Pa\r\n\r\nVed trykregulerede spjæld vises det aktuelle rumtryk. \r\nDet kan kaliberes i register #55 (min f.eks -10Pa) og \r\ni register #56 som er størrelsen på skalaen (f.eks fra -10Pa til +90 så skal #56=1000)\r\n\r\nFunktionerne i dette felt virker først fra V.3.25\r\n\r\n"
+      },
+      {
+        "Name": "Setpoint V/PA/m3h (from V3.27)",
+        "RegisterId": 8,
+        "Value": 0,
+        "HelpText": "Normal damper 1V=500 displays the setpoint in m³/h\r\n\r\nFor pressure-regulated dampers, the setpoint is displayed in Pa, which is calibrated.\r\nIt can be calibrated in register #55 (min e.g., -10Pa) and\r\nin register #56, which is the scale size (e.g., from -10Pa to +90, then #56=1000)\r\nThe functions in this field work from V.3.28 onwards.\r\n\r\n\t\t\r\nNormalt spjæld 1V=500 vises setpunktet i m3/h\r\n\r\nTrykregulerede spjæld vises setpunktet i Pa som er kaliberet\r\nDet kan kaliberes i register #55 (min f.eks -10Pa) og \r\ni register #56 som er størrelsen på skalaen (f.eks fra -10Pa til +90 så skal #56=1000)\t\r\nFunktionerne i dette felt virker først fra V.3.28\r\n\t\t"
+      },
+      {
+        "Name": "Software Version",
+        "RegisterId": 9,
+        "Value": 0,
+        "HelpText": "Software Version"
+      }
+    ]
+  },
+  "InfoWindow2": {
+    "Name": "AOUT",
+    "Setup": [
+      {
+        "Name": "Analog out 0..10,0V",
+        "RegisterId": 0,
+        "Value": 0,
+        "HelpText": ""
+      },
+      {
+        "Name": "Tabel Input",
+        "RegisterId": 1,
+        "Value": 0,
+        "HelpText": ""
+      },
+      {
+        "Name": "Min. Analog Output",
+        "RegisterId": 2,
+        "Value": 0,
+        "HelpText": ""
+      },
+      {
+        "Name": "Max. Analog Output",
+        "RegisterId": 3,
+        "Value": 0,
+        "HelpText": ""
+      }
+    ]
+  },
+  "InfoWindow3": {
+    "Name": "FLOW",
+    "Setup": [
+      {
+        "Name": "MinSetpunkt 0..10,00V",
+        "RegisterId": 0,
+        "Value": 0,
+        "HelpText": ""
+      },
+      {
+        "Name": "MaxSetpunkt 0..10,00V",
+        "RegisterId": 1,
+        "Value": 0,
+        "HelpText": ""
+      },
+      {
+        "Name": "MinInput 0..10,00V",
+        "RegisterId": 2,
+        "Value": 0,
+        "HelpText": ""
+      },
+      {
+        "Name": "MaxInput 0..10,00V",
+        "RegisterId": 3,
+        "Value": 0,
+        "HelpText": ""
+      },
+      {
+        "Name": "Min Pressure ",
+        "RegisterId": 4,
+        "Value": 0,
+        "HelpText": "The value of register #7\r\n\t\r\nVærdien af register #8 \r\n25Pa = ca2500\r\n0Pa = ca 2200\r\n-10Pa = 2100"
+      },
+      {
+        "Name": "Max Presure",
+        "RegisterId": 5,
+        "Value": 0,
+        "HelpText": "The value of register #8\r\n\t\r\n\tVærdien af register #9 \r\n300Pa = ca 6000\r\n90Pa = ca 3400\r\n100Pa = ca 3500"
+      },
+      {
+        "Name": "MinVentil",
+        "RegisterId": 6,
+        "Value": 0,
+        "HelpText": "Min. position on the potentiometer (Outer min position)\r\nShould be approximately 100\r\nThe value of register #6\r\n\t\t\r\n\t\t\r\nMin position på potentimeter (ydrestilling)\r\nSkal være ca 100\r\nDet er værdien af register #6"
+      },
+      {
+        "Name": "MaxVentil",
+        "RegisterId": 7,
+        "Value": 0,
+        "HelpText": "Max. position on potentiometer (outer position)\r\nShould be approximately 940\r\nIt is the value of register #7\r\n\t\t\r\nMax position på potentimeter (ydrestilling)\r\nSkal være ca 940\r\nDet er værdien af register #7"
+      }
+    ]
+  },
+  "Note": "1="
+}
